@@ -75,7 +75,7 @@ CHANGELOG.md
 ## Testing
 
 Changes to the skills are checked against a frozen set of eval cases, old
-version against new. The method is being written up in `TESTING.md`.
+version against new. See [TESTING.md](TESTING.md).
 
 ## License
 

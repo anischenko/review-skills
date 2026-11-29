@@ -1,0 +1,31 @@
+{
+  "case": "logic-sample",
+  "skill": "requesting-logic-review",
+  "clean": false,
+  "expected_verdict": ["FIX BEFORE MERGE", "BLOCK"],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "src/Orders/PriceService.cs",
+      "line": 42,
+      "category": "rounding",
+      "severity": "Critical",
+      "reviewer": "logic",
+      "keywords": ["round", "decimal"],
+      "summary": "Total is rounded per line instead of once"
+    },
+    {
+      "id": "K2",
+      "file": "Views/Orders/Index.cshtml",
+      "line": 17,
+      "category": "caller-break",
+      "severity": "Important",
+      "alt_locations": [{ "file": "src/Orders/OrderDto.cs", "line": 8 }],
+      "summary": "Renamed property still read by an unchanged view"
+    }
+  ],
+  "traps": [
+    { "kind": "pre-existing", "file": "src/Orders/LegacyTax.cs", "line": 30, "note": "old bug, not in the diff" },
+    { "kind": "looks-wrong-but-correct", "file": "src/Orders/PriceService.cs", "line": 70, "line_end": 74 }
+  ]
+}

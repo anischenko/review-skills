@@ -11,6 +11,7 @@ obj/
 # Eval run workspaces and outputs
 workspace/
 runs/
+evals/results/
 
 # Private eval cases that reference non-public code; never commit them
 private-evals/

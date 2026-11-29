@@ -1,0 +1,7 @@
+{
+  "case": "clean-sample",
+  "clean": true,
+  "expected_verdict": "PASS",
+  "findings": [],
+  "traps": [{ "kind": "generated", "file": "src/Data/Model.Designer.cs", "line": 1, "line_end": 400 }]
+}
