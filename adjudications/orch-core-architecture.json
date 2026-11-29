@@ -1,0 +1,27 @@
+{
+  "case": "orch-core-architecture",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "src/shop.web/controllers/reordercontroller.cs",
+      "line": 21,
+      "title": "The reorder list has no limit or paging. Its predicate compares computed columns, so it scans the whole `Products` table and sorts by `Name`, which has no index. At an assumed 10k-50k products this costs tens of milliseconds on a low-frequency staff page, which is acceptable now.",
+      "verdict": "false",
+      "reason": "The finding itself says the cost is acceptable on a low-frequency staff page and needs no action; it is speculation with no basis in the requirements."
+    },
+    {
+      "file": "src/shop.web/controllers/reordercontroller.cs",
+      "line": 23,
+      "title": "The \"needs reorder\" rule exists twice: the controller's query filter `TargetLevel > OnHand + OnOrder` and the advisor's `need <= 0` check. They agree today. If the rule changes in the advisor only (safety stock, minimum order), the query hides products before the advisor sees them, with no error.",
+      "verdict": "real",
+      "reason": "The controller pre-filter really duplicates the advisor's rule, which this commit introduced, so the two can drift apart."
+    },
+    {
+      "file": "src/shop.web/controllers/reordercontroller.cs",
+      "line": 23,
+      "title": "The \"needs reorder\" rule is in two places: the controller pre-filters with `p.TargetLevel > p.OnHand + p.OnOrder`, and `ReorderAdvisor` decides the same thing again. Any change to the rule, such as a reorder point or a minimum order, has to be made in both.",
+      "verdict": "real",
+      "reason": "The same rule is duplicated between the controller query and ReorderAdvisor, which this commit introduced."
+    }
+  ]
+}

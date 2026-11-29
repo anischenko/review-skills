@@ -1,0 +1,13 @@
+{
+  "case": "sec-raw-html",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "program.cs",
+      "line": 15,
+      "title": "No Content-Security-Policy",
+      "verdict": "false",
+      "reason": "Absence of a CSP existed before the commit and is a hardening gap by the finding's own admission, not a defect this change introduces."
+    }
+  ]
+}

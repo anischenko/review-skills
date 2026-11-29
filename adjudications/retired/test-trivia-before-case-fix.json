@@ -1,0 +1,202 @@
+{
+  "case": "test-trivia",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "sluggeneratortests.cs",
+      "line": 8,
+      "title": "Three naming styles in one class.",
+      "verdict": "false",
+      "reason": "Naming style is taste, not a missed regression."
+    },
+    {
+      "file": "sluggenerator.cs",
+      "line": 40,
+      "title": "The range ends 'z' and '9' are never used.",
+      "verdict": "real",
+      "reason": "Range-end mutation (<= to <) on z/9 passes all tests."
+    },
+    {
+      "file": "sluggenerator.cs",
+      "line": 40,
+      "title": "The `'z'` and `'9'` ends of the character ranges have no test",
+      "verdict": "real",
+      "reason": "Range-end mutation (<= to <) on z/9 passes all tests."
+    },
+    {
+      "file": "slugoptions.cs",
+      "line": 5,
+      "title": "The default maximum length of 60 is not tested.",
+      "verdict": "real",
+      "reason": "Default MaxLength 60 is never exercised, so changing it passes."
+    },
+    {
+      "file": "sluggenerator.cs",
+      "line": 40,
+      "title": "\"Only ASCII letters and digits are kept\" is untested.",
+      "verdict": "real",
+      "reason": "Non-ASCII untabled letters are never tested, so IsLetterOrDigit would leak them unnoticed."
+    },
+    {
+      "file": "sluggenerator.cs",
+      "line": 62,
+      "title": "The cut length and the default of 60 are not pinned",
+      "verdict": "real",
+      "reason": "Default 60 and the cut length are not pinned by any test."
+    },
+    {
+      "file": "sluggeneratortests.cs",
+      "line": 57,
+      "title": "The length cut is not pinned: an off-by-one in the cut point or the condition passes.",
+      "verdict": "real",
+      "reason": "Cut at 9 or 10 both give the-quick; an off-by-one in the cut passes."
+    },
+    {
+      "file": "sluggeneratortests.cs",
+      "line": 40,
+      "title": "Half of the transliteration table is untested.",
+      "verdict": "real",
+      "reason": "Only o, ss, u, n umlaut/tilde cases are tested; removing a, e, e, a variants passes."
+    },
+    {
+      "file": "sluggeneratortests.cs",
+      "line": 8,
+      "title": "Repeated setup in every test.",
+      "verdict": "false",
+      "reason": "Repeated setup is style and does not hide a regression."
+    },
+    {
+      "file": "sluggeneratortests.cs",
+      "line": 65,
+      "title": "The exact-length test checks almost nothing.",
+      "verdict": "false",
+      "reason": "> versus >= is an equivalent mutant here since the cut gives the same string."
+    },
+    {
+      "file": "sluggenerator.cs",
+      "line": 62,
+      "title": "Trimming after the cut with a custom separator is untested.",
+      "verdict": "real",
+      "reason": "Trim is only tested with the default separator, so a hardcoded dash passes."
+    },
+    {
+      "file": "sluggenerator.cs",
+      "line": 62,
+      "title": "Trimming after a cut is only tested with the default separator",
+      "verdict": "real",
+      "reason": "Trim is only tested with the default separator, so TrimEnd(dash) passes."
+    },
+    {
+      "file": "tests/inkwell.slugs.tests/sluggeneratortests.cs",
+      "line": 40,
+      "title": "Four of the eight transliterations have no test",
+      "verdict": "real",
+      "reason": "Four of eight transliterations are untested."
+    },
+    {
+      "file": "sluggeneratortests.cs",
+      "line": 74,
+      "title": "A cut with a custom separator is untested",
+      "verdict": "real",
+      "reason": "No test combines Separator and MaxLength, so hardcoding TrimEnd('-') in the cut would pass all tests."
+    },
+    {
+      "file": "sluggenerator.cs",
+      "line": 40,
+      "title": "Nothing checks that letters outside ASCII and the table are dropped",
+      "verdict": "real",
+      "reason": "No test uses a non-ASCII letter outside the table, so widening to char.IsLetterOrDigit would pass."
+    },
+    {
+      "file": "sluggeneratortests.cs",
+      "line": 58,
+      "title": "The max-length tests do not pin where the cut happens",
+      "verdict": "real",
+      "reason": "With MaxLength=10 on 'the-quick-brown-fox', cutting at 9 or 10 both give 'the-quick', so an off-by-one down survives."
+    },
+    {
+      "file": "sluggeneratortests.cs",
+      "line": 40,
+      "title": "Four of the listed transliterations and the default length of 60 are untested",
+      "verdict": "real",
+      "reason": "ä, é, è, å are never used in tests and the default MaxLength of 60 is never exercised, so removing or changing them passes."
+    },
+    {
+      "file": "tests/inkwell.slugs.tests/sluggeneratortests.cs",
+      "line": 57,
+      "title": "An off-by-one in the truncation is not detected",
+      "verdict": "real",
+      "reason": "Cutting at MaxLength-1 would still give 'the-quick' in the MaxLength=10 test and the exact-length test, so a one-short cut passes."
+    },
+    {
+      "file": "sluggeneratortests.cs",
+      "line": 61,
+      "title": "The cut test cannot tell \"cut at MaxLength\" from \"cut one short\"",
+      "verdict": "real",
+      "reason": "Same gap: the only cut test trims to the same result whether cut at 10 or 9."
+    },
+    {
+      "file": "src/inkwell.slugs/sluggenerator.cs",
+      "line": 9,
+      "title": "Half of the transliteration list has no test",
+      "verdict": "real",
+      "reason": "ä, é, è and å are never exercised, so removing or changing those entries passes the tests."
+    },
+    {
+      "file": "slugoptions.cs",
+      "line": 5,
+      "title": "The default maximum length of 60 is untested",
+      "verdict": "real",
+      "reason": "No test uses default options with long input, so changing the default 60 would pass."
+    },
+    {
+      "file": "sluggenerator.cs",
+      "line": 9,
+      "title": "Half of the transliteration list has no test",
+      "verdict": "real",
+      "reason": "Same untested entries (ä, é, è, å); the proposed input and expected output are correct."
+    },
+    {
+      "file": "src/inkwell.slugs/sluggenerator.cs",
+      "line": 62,
+      "title": "The separator option is not tested together with truncation, and the default length of 60 is not tested",
+      "verdict": "real",
+      "reason": "The trailing-trim uses the custom separator, but no test combines a custom separator with a cut, and the default of 60 is untested."
+    },
+    {
+      "file": "sluggenerator.cs",
+      "line": 40,
+      "title": "Upper ends of both kept ranges are never exercised",
+      "verdict": "real",
+      "reason": "No test input contains 'z' or '9', so changing the range bounds to exclude them passes."
+    },
+    {
+      "file": "sluggenerator.cs",
+      "line": 40,
+      "title": "\"Only ASCII letters and digits are kept\" is untested for letters outside the table",
+      "verdict": "real",
+      "reason": "No test has a non-ASCII letter outside the transliteration table, so switching to char.IsLetter would pass."
+    },
+    {
+      "file": "src/inkwell.slugs/sluggenerator.cs",
+      "line": 40,
+      "title": "The top ends of the letter and digit ranges are never tested",
+      "verdict": "real",
+      "reason": "No input contains 'z' or '9', so an off-by-one in the range bounds is not caught."
+    },
+    {
+      "file": "sluggenerator.cs",
+      "line": 62,
+      "title": "Custom separator is never combined with the length cut",
+      "verdict": "real",
+      "reason": "A trailing-trim hardcoded to '-' would pass because the custom-separator test has no truncation."
+    },
+    {
+      "file": "src/inkwell.slugs/sluggenerator.cs",
+      "line": 40,
+      "title": "Nothing checks that other characters are dropped",
+      "verdict": "real",
+      "reason": "No test uses non-ASCII characters outside the table (e.g. ç, Cyrillic), so passing them through or treating them as letters would pass."
+    }
+  ]
+}

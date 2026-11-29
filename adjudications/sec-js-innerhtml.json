@@ -1,0 +1,13 @@
+{
+  "case": "sec-js-innerhtml",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "",
+      "line": 0,
+      "title": "No Content-Security-Policy on the new pages",
+      "verdict": "false",
+      "reason": "Missing CSP is a general hardening gap that predates the commit (no CSP anywhere in the repo) and is not itself a defect introduced by the change."
+    }
+  ]
+}

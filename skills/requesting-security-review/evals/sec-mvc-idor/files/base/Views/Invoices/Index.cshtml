@@ -1,0 +1,19 @@
+@model List<Brightleaf.Billing.Web.Models.Invoice>
+@{
+    ViewBag.Title = "Your invoices";
+}
+<h2>Your invoices</h2>
+<table class="table">
+    <thead><tr><th>Number</th><th>Issued</th><th>Total</th><th>Status</th></tr></thead>
+    <tbody>
+    @foreach (var invoice in Model)
+    {
+        <tr>
+            <td>@Html.ActionLink(invoice.Number, "Details", new { id = invoice.Id })</td>
+            <td>@invoice.IssuedOn.ToString("yyyy-MM-dd")</td>
+            <td>@invoice.Total.ToString("C")</td>
+            <td>@(invoice.IsPaid ? "Paid" : "Open")</td>
+        </tr>
+    }
+    </tbody>
+</table>

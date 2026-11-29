@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: test-trivia
+description: Slug generation with correct, regression-catching tests that only have cosmetic weaknesses. Clean case, no findings at all.
+expected_outcome: pass
+context:
+  scaffold_script: place-files.sh

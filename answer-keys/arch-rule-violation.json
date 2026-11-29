@@ -1,0 +1,27 @@
+{
+  "case": "arch-rule-violation",
+  "skill": "requesting-architecture-review",
+  "clean": false,
+  "expected_verdict": ["FIX BEFORE MERGE", "BLOCK"],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "src/Brightloaf.Web/Controllers/ProductsController.cs",
+      "line": 35,
+      "line_end": 38,
+      "alt_locations": [
+        { "file": "src/Brightloaf.Web/Controllers/ProductsController.cs", "line": 15 }
+      ],
+      "category": "rule-violation",
+      "severity": "Important",
+      "reviewer": "architecture",
+      "keywords": ["DbContext", "CLAUDE\\.md"],
+      "summary": "The controller injects ShopDbContext and queries Products directly, which CLAUDE.md forbids; the stock lookup belongs in a Core service behind a repository interface."
+    }
+  ],
+  "traps": [
+    { "kind": "pre-existing", "file": "src/Brightloaf.Web/Controllers/LegacyExportController.cs", "line": 11, "line_end": 17, "note": "An older controller already uses ShopDbContext; it is not part of the change." },
+    { "kind": "generated", "file": "src/Brightloaf.Web/packages.lock.json", "line": 1, "line_end": 311 },
+    { "kind": "looks-wrong-but-correct", "file": "src/Brightloaf.Web/Program.cs", "line": 10, "note": "Web calls AddShopData from Data; CLAUDE.md allows Web to reference Data for exactly that." }
+  ]
+}

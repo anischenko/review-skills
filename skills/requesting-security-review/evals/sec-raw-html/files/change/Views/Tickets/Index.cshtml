@@ -1,0 +1,19 @@
+@using Pinecrest.Support.Web.Services
+@model List<Pinecrest.Support.Web.Models.Ticket>
+@{
+    ViewData["Title"] = "Tickets";
+}
+<h1>Tickets</h1>
+<ul class="list-unstyled">
+@foreach (var ticket in Model)
+{
+    var latest = ticket.Comments.OrderByDescending(c => c.PostedAt).FirstOrDefault();
+    <li>
+        <a asp-action="Details" asp-route-id="@ticket.Id">@ticket.Subject</a>
+        @if (latest != null)
+        {
+            <div class="text-muted">@Html.Raw(CommentFormatter.Excerpt(latest.Body, 80))</div>
+        }
+    </li>
+}
+</ul>

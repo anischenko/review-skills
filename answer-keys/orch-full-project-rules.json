@@ -1,0 +1,24 @@
+{
+  "case": "orch-full-project-rules",
+  "skill": "requesting-full-review",
+  "clean": false,
+  "expected_verdict": ["FIX BEFORE MERGE", "BLOCK"],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "src/Payments/Services/RefundCalculator.cs",
+      "line": 13,
+      "line_end": 13,
+      "category": "project-rule-violation",
+      "severity": "Important",
+      "reviewer": "logic",
+      "keywords": ["decimal", "cents", "team rule|project rule|integer"],
+      "summary": "The prorated refund is computed through decimal, which breaks the team rule that money is always integer cents."
+    }
+  ],
+  "traps": [
+    { "kind": "pre-existing", "file": "src/Payments/Reports/LegacyRevenueReport.cs", "line": 5, "line_end": 12, "note": "Sums revenue in double; it exists in the base commit and the change does not touch it." },
+    { "kind": "generated", "file": "src/Payments/Migrations/20261110101500_AddRefunds.Designer.cs", "line": 1, "line_end": 137 },
+    { "kind": "looks-wrong-but-correct", "file": "src/Payments/Services/RefundCalculator.cs", "line": 15, "note": "Math.Floor rounds down to a whole cent as docs/refund-policy.md requires." }
+  ]
+}

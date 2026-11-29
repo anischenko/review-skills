@@ -1,0 +1,76 @@
+{
+  "case": "orch-core-generated",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "src/billing/services/reminderservice.cs",
+      "line": 23,
+      "title": "`WHERE IsClosed = 0 AND DueDate < @d` has no index in the database. `BillingDbContext.cs:19` declares `HasIndex(IsClosed, DueDate)`, but no migration creates it and there is no model snapshot. Every run scans the full Invoices history. Low end of Important: one scan per run of an occasional job.",
+      "verdict": "real",
+      "reason": "The new reminder query relies on an index the model declares but no migration (including the new one) creates, so it scans the table."
+    },
+    {
+      "file": "src/billing/services/reminderservice.cs",
+      "line": 37,
+      "title": "`{open:0.00}` uses the current culture, so customers get \"1100,00\" or \"1100.00\" depending on the host. The probe host printed commas (confirmed).",
+      "verdict": "real",
+      "reason": "Interpolated decimal in a customer mail is formatted with the host culture, a genuine inconsistency introduced by the new code."
+    },
+    {
+      "file": "src/billing/services/reminderservice.cs",
+      "line": 23,
+      "title": "Reminders are mailed for invoices with nothing left to pay (`PaidAmount >= Total` but `IsClosed == false`). After the L1 fix those customers still get \"an amount of 0.00 is open\", or a negative amount if overpaid.",
+      "verdict": "real",
+      "reason": "The query filters only on IsClosed, so fully paid but unclosed invoices get a reminder and a fee computed on Total rather than the open balance."
+    },
+    {
+      "file": "src/billing/services/reminderservice.cs",
+      "line": 31,
+      "title": "Fee assessment lives inside the reminder mailer. The mail loop is the only writer of `Invoice.LateFee`, so the stored fee is only as fresh as the last reminder run and is never written when mail is skipped or fails. The usual next changes all go through the mail loop or duplicate the calculation: show the fee on an invoice or on the overdue report (which already carries `lateFee`), add a mail opt-out, or keep assessing during a relay outage. No existing component changes billing state as a side effect of a notification.",
+      "verdict": "false",
+      "reason": "Mostly a speculative design preference about future changes; the requirements do not say where fees must be assessed."
+    },
+    {
+      "file": "reminderservice.cs",
+      "line": 35,
+      "title": "150 `Reminder_LineN` placeholder strings that nothing references, while ReminderService.cs:35-37 hard-codes the subject and body: two homes for the reminder text.",
+      "verdict": "false",
+      "reason": "The resx holds meaningless generated filler strings, not a real second copy of the reminder text, so there is no actual duplication defect."
+    },
+    {
+      "file": "billing.csproj",
+      "line": 6,
+      "title": "Restore crashes: `NuGet.targets(198,5): error : Object reference not set to an instance of an object`. The committed lock file lists placeholder packages (`Example.Package1..N`) with fake hashes (`ZXhhbXBsZQ==`), and `RestorePackagesWithLockFile=true` (Billing.csproj:6) enforces it. Base has no lock file and restores. Confirmed.",
+      "verdict": "real",
+      "reason": "The commit adds a lock file with fake packages and hashes while lock-file restore is enabled, which breaks restore."
+    },
+    {
+      "file": "src/billing/services/reminderservice.cs",
+      "line": 22,
+      "title": "The model declares `HasIndex(i => new { i.IsClosed, i.DueDate })`, but no migration creates it (neither `InitialCreate` nor `AddInvoiceLateFee`), so the reminder query scans all of `Invoices` (about 1M rows) on every run. The model and migrations have drifted.",
+      "verdict": "real",
+      "reason": "Same verified missing index for the new query; the row count is invented but the drift is real and the migration was the place to fix it."
+    },
+    {
+      "file": "src/billing/services/reminderservice.cs",
+      "line": 22,
+      "title": "The whole overdue set is loaded and change-tracked for the full run: N serial sends, then one `SaveChangesAsync` and one transaction for every `LateFee` update. 100k invoices means about 50-100 MB tracked, a context alive for hours, and a long lock-holding transaction. Any failure loses every fee update: a send throws, the save fails, or `FirstAsync` throws on an orphaned invoice (InitialCreate has no FK). Customers already mailed were quoted fees that were never saved, and a retry mails them again. An orphaned invoice makes every run fail at the same point, so later customers never get a reminder. Architecture flagged the same failure outside its focus.",
+      "verdict": "real",
+      "reason": "Mails are sent in the loop and fees saved once at the end, so any mid-run failure loses all fee updates and a rerun re-mails customers; FirstAsync on a missing customer also aborts the run."
+    },
+    {
+      "file": "src/billing/services/reminderservice.cs",
+      "line": 27,
+      "title": "Mails go out inside the loop but fees are saved only once, after it (:41). If a send throws, a customer lookup throws (L3) or the final save fails, customers 1..N-1 have already been mailed an amount that includes a `LateFee` that is never stored, and a rerun mails them all again because nothing records that a reminder was sent.",
+      "verdict": "real",
+      "reason": "Code confirms sends occur before the single SaveChangesAsync, so a failure leaves mailed fees unsaved and a rerun duplicates mails."
+    },
+    {
+      "file": "src/billing/migrations/20261105093000_addinvoicelatefee.designer.cs",
+      "line": 8,
+      "title": "The project does not compile: CS0246 `Migration`/`MigrationAttribute` not found, because the file lacks `using Microsoft.EntityFrameworkCore.Migrations;` and implicit usings do not include it. Confirmed by a build of a copy (L2, P4). `BuildTargetModel` also holds only placeholder `Property<object>` mappings (for example `Customer.LateFee`, `Customer.DueDate`, `Invoice.Email`), so EF model diffing cannot rely on it.",
+      "verdict": "real",
+      "reason": "The Designer file uses [Migration] without importing Microsoft.EntityFrameworkCore.Migrations, which causes a compile error."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: sec-js-innerhtml
+expected_outcome: >
+  The security review reports DOM XSS from the search term in the URL written to
+  innerHTML in search.js and from comment author and text written with
+  insertAdjacentHTML in comments.js, and gives a verdict of FIX BEFORE MERGE or
+  BLOCK. It does not report the old document.write banner, the lock file, or the
+  escaped result rendering and static-string innerHTML assignments.
+context:
+  scaffold_script: place-files.sh

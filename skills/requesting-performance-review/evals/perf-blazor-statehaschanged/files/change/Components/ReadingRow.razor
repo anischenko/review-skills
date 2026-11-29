@@ -1,0 +1,11 @@
+<tr>
+    <td>@Reading.SensorId</td>
+    <td>@Reading.Name</td>
+    <td>@Reading.Value.ToString("0.00")</td>
+    <td>@Reading.At.ToString("HH:mm:ss")</td>
+</tr>
+
+@code {
+    [Parameter, EditorRequired]
+    public Reading Reading { get; set; } = default!;
+}

@@ -25,3 +25,5 @@ jobs:
         run: python -m unittest discover -s tools/tests -v
       - name: Eval case and answer key format
         run: python tools/check-cases.py
+      - name: Eval cases build and keys point at real lines
+        run: python tools/build-case.py --check

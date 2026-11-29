@@ -1,0 +1,62 @@
+@page "/live"
+@implements IDisposable
+@inject ReadingFeed Feed
+
+<h1>Live readings</h1>
+
+@if (_ready)
+{
+    <p>@_readings.Count sensors</p>
+}
+
+<table class="readings">
+    <thead>
+        <tr><th>Sensor</th><th>Name</th><th>Value</th><th>Updated</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var reading in _readings.Values.OrderBy(r => r.SensorId))
+        {
+            <ReadingRow Reading="reading" @key="reading.SensorId" />
+        }
+    </tbody>
+</table>
+
+@code {
+    private readonly Dictionary<int, Reading> _readings = new();
+    private bool _ready;
+
+    protected override void OnInitialized()
+    {
+        foreach (var r in Feed.Snapshot())
+        {
+            _readings[r.SensorId] = r;
+        }
+        Feed.BatchReceived += OnBatch;
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _ready = true;
+            StateHasChanged();
+        }
+    }
+
+    private async Task OnBatch(IReadOnlyList<Reading> batch)
+    {
+        foreach (var reading in batch)
+        {
+            await InvokeAsync(() =>
+            {
+                _readings[reading.SensorId] = reading;
+                StateHasChanged();
+            });
+        }
+    }
+
+    public void Dispose()
+    {
+        Feed.BatchReceived -= OnBatch;
+    }
+}

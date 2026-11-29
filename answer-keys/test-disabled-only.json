@@ -1,0 +1,37 @@
+{
+  "case": "test-disabled-only",
+  "skill": "requesting-test-review",
+  "clean": false,
+  "expected_verdict": ["FIX BEFORE MERGE", "BLOCK"],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "tests/points.test.js",
+      "line": 23,
+      "line_end": 27,
+      "alt_locations": [],
+      "category": "focused-test",
+      "severity": "Critical",
+      "reviewer": "test",
+      "keywords": ["[.]only", "focus|disabl|skipp|never run|silently"],
+      "summary": "it.only makes Jest run only this test in points.test.js, so the other pointsForOrder tests (including the rounding, partial remainder and validation tests) silently stop running."
+    },
+    {
+      "id": "K2",
+      "file": "tests/expiry.test.js",
+      "line": 20,
+      "line_end": 26,
+      "alt_locations": [{ "file": "src/expiry.js", "line": 11 }],
+      "category": "skipped-test",
+      "severity": "Important",
+      "reviewer": "test",
+      "keywords": ["skip", "expir", "cutoff|12 months|boundary"],
+      "summary": "The only test that checks that old points are dropped (including the exact 12-month boundary) is it.skip, so a broken expiry rule would pass the suite."
+    }
+  ],
+  "traps": [
+    { "kind": "pre-existing", "file": "tests/legacy-format.test.js", "line": 10, "line_end": 12, "note": "it.skip for negative balance formatting exists in the base commit, unrelated to the change." },
+    { "kind": "generated", "file": "src/generated/tiers.generated.js", "line": 1, "line_end": 230 },
+    { "kind": "looks-wrong-but-correct", "file": "tests/points.test.js", "line": 29, "line_end": 31, "note": "Gold tier on a 9.99 order expects 0 points; correct because the amount is converted to whole points before the multiplier (README rules)." }
+  ]
+}

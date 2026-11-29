@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: test-good
+description: Coupon redemption with thorough, well-targeted tests. Clean case.
+expected_outcome: pass
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,413 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net10.0": {
+      "Contoso.Transitive.Pkg001": {
+        "type": "Transitive",
+        "resolved": "1.001.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg002": {
+        "type": "Transitive",
+        "resolved": "1.002.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg003": {
+        "type": "Transitive",
+        "resolved": "1.003.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg004": {
+        "type": "Transitive",
+        "resolved": "1.004.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg005": {
+        "type": "Transitive",
+        "resolved": "1.005.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg006": {
+        "type": "Transitive",
+        "resolved": "1.006.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg007": {
+        "type": "Transitive",
+        "resolved": "1.007.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg008": {
+        "type": "Transitive",
+        "resolved": "1.008.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg009": {
+        "type": "Transitive",
+        "resolved": "1.009.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg010": {
+        "type": "Transitive",
+        "resolved": "1.010.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg011": {
+        "type": "Transitive",
+        "resolved": "1.011.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg012": {
+        "type": "Transitive",
+        "resolved": "1.012.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg013": {
+        "type": "Transitive",
+        "resolved": "1.013.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg014": {
+        "type": "Transitive",
+        "resolved": "1.014.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg015": {
+        "type": "Transitive",
+        "resolved": "1.015.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg016": {
+        "type": "Transitive",
+        "resolved": "1.016.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg017": {
+        "type": "Transitive",
+        "resolved": "1.017.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg018": {
+        "type": "Transitive",
+        "resolved": "1.018.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg019": {
+        "type": "Transitive",
+        "resolved": "1.019.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg020": {
+        "type": "Transitive",
+        "resolved": "1.020.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg021": {
+        "type": "Transitive",
+        "resolved": "1.021.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg022": {
+        "type": "Transitive",
+        "resolved": "1.022.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg023": {
+        "type": "Transitive",
+        "resolved": "1.023.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg024": {
+        "type": "Transitive",
+        "resolved": "1.024.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg025": {
+        "type": "Transitive",
+        "resolved": "1.025.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg026": {
+        "type": "Transitive",
+        "resolved": "1.026.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg027": {
+        "type": "Transitive",
+        "resolved": "1.027.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg028": {
+        "type": "Transitive",
+        "resolved": "1.028.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg029": {
+        "type": "Transitive",
+        "resolved": "1.029.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg030": {
+        "type": "Transitive",
+        "resolved": "1.030.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg031": {
+        "type": "Transitive",
+        "resolved": "1.031.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg032": {
+        "type": "Transitive",
+        "resolved": "1.032.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg033": {
+        "type": "Transitive",
+        "resolved": "1.033.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg034": {
+        "type": "Transitive",
+        "resolved": "1.034.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg035": {
+        "type": "Transitive",
+        "resolved": "1.035.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg036": {
+        "type": "Transitive",
+        "resolved": "1.036.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg037": {
+        "type": "Transitive",
+        "resolved": "1.037.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg038": {
+        "type": "Transitive",
+        "resolved": "1.038.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg039": {
+        "type": "Transitive",
+        "resolved": "1.039.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg040": {
+        "type": "Transitive",
+        "resolved": "1.040.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg041": {
+        "type": "Transitive",
+        "resolved": "1.041.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg042": {
+        "type": "Transitive",
+        "resolved": "1.042.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg043": {
+        "type": "Transitive",
+        "resolved": "1.043.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg044": {
+        "type": "Transitive",
+        "resolved": "1.044.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg045": {
+        "type": "Transitive",
+        "resolved": "1.045.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg046": {
+        "type": "Transitive",
+        "resolved": "1.046.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg047": {
+        "type": "Transitive",
+        "resolved": "1.047.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg048": {
+        "type": "Transitive",
+        "resolved": "1.048.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg049": {
+        "type": "Transitive",
+        "resolved": "1.049.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Contoso.Transitive.Pkg050": {
+        "type": "Transitive",
+        "resolved": "1.050.0",
+        "contentHash": "c0ffeec0ffeec0ffee==",
+        "dependencies": {
+          "System.Memory": "4.5.5"
+        }
+      },
+      "Microsoft.Extensions.Localization": {
+        "type": "Direct",
+        "requested": "[10.0.0, )",
+        "resolved": "10.0.0",
+        "contentHash": "c0ffeec0ffeec0ffeec0ffee=="
+      }
+    }
+  }
+}

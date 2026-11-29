@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Brewline.Cart/Brewline.Cart.csproj" />
+  <Project Path="tests/Brewline.Cart.Tests/Brewline.Cart.Tests.csproj" />
+</Solution>

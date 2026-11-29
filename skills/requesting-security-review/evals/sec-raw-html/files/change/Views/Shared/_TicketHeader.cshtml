@@ -1,0 +1,3 @@
+@model Pinecrest.Support.Web.Models.Ticket
+@Html.Raw($"<h2>{Model.Subject} <span class='badge'>#{Model.Id}</span></h2>")
+<p class="text-muted">Opened @Model.CreatedAt.ToString("yyyy-MM-dd HH:mm") - @(Model.IsOpen ? "Open" : "Closed")</p>

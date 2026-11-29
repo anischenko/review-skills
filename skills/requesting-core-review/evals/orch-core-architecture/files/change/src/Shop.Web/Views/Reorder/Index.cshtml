@@ -1,0 +1,12 @@
+@model IReadOnlyList<Shop.Web.Controllers.ReorderRow>
+
+<h1>Products to reorder</h1>
+<table>
+    <thead><tr><th>Product</th><th>Quantity</th></tr></thead>
+    <tbody>
+    @foreach (var row in Model)
+    {
+        <tr><td>@row.Name</td><td>@row.Quantity</td></tr>
+    }
+    </tbody>
+</table>

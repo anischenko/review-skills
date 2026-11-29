@@ -1,0 +1,27 @@
+{
+  "case": "test-hits-prod",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "tests/mailroom.livetests/invoicereminderlivetests.cs",
+      "line": 16,
+      "title": "The live test's assertion lets most regressions through, and its name promises more than it checks",
+      "verdict": "real",
+      "reason": "Asserting only a count of 1 with +2/+30 days data lets opt-out inversion, boundary and overdue regressions pass, and no unit test covers the new service."
+    },
+    {
+      "file": "tests/mailroom.livetests/invoicereminderlivetests.cs",
+      "line": 10,
+      "title": "Non-deterministic: real clock and real network",
+      "verdict": "real",
+      "reason": "The only test of the new service uses the real clock and the real provider, so its result depends on gateway acceptance and not just on the code."
+    },
+    {
+      "file": "tests/mailroom.tests/outboundmailtests.cs",
+      "line": 8,
+      "title": "The existing unit test only checks the fake",
+      "verdict": "false",
+      "reason": "This test predates the commit and is untouched, and the finding itself calls it harmless, so it describes no defect introduced by the change."
+    }
+  ]
+}

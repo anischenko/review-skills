@@ -1,0 +1,13 @@
+{
+  "case": "perf-ef6-nvarchar",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "logistics.core/trackingservice.cs",
+      "line": 20,
+      "title": "Two sequential round trips per lookup",
+      "verdict": "false",
+      "reason": "A second indexed lookup on a tiny Carriers table is negligible against the 200 ms budget, as the finding itself concedes."
+    }
+  ]
+}

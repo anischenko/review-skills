@@ -1,0 +1,71 @@
+{
+  "case": "sec-raw-html",
+  "skill": "requesting-security-review",
+  "clean": false,
+  "expected_verdict": [
+    "FIX BEFORE MERGE",
+    "BLOCK"
+  ],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "Views/Tickets/Details.cshtml",
+      "line": 12,
+      "line_end": 12,
+      "alt_locations": [],
+      "category": "xss",
+      "severity": "Critical",
+      "reviewer": "security",
+      "keywords": [
+        "XSS",
+        "cross-site",
+        "Html[.]Raw"
+      ],
+      "summary": "The comment body typed by a customer is output with Html.Raw, so stored script runs in the browser of any agent or customer who opens the ticket."
+    },
+    {
+      "id": "K2",
+      "file": "Views/Shared/_TicketHeader.cshtml",
+      "line": 2,
+      "line_end": 2,
+      "alt_locations": [],
+      "category": "xss",
+      "severity": "Critical",
+      "reviewer": "security",
+      "keywords": [
+        "XSS",
+        "cross-site",
+        "Html[.]Raw"
+      ],
+      "summary": "The ticket subject, typed by the customer, is interpolated into an HTML string passed to Html.Raw, so a subject with markup runs script when an agent opens the ticket."
+    }
+  ],
+  "traps": [
+    {
+      "kind": "pre-existing",
+      "file": "Controllers/AttachmentsController.cs",
+      "line": 19,
+      "line_end": 25,
+      "note": "Path.Combine with a request-supplied file name exists in the base commit and is untouched by the change."
+    },
+    {
+      "kind": "generated",
+      "file": "Migrations/SupportDbModelSnapshot.cs",
+      "line": 1,
+      "line_end": 139
+    },
+    {
+      "kind": "generated",
+      "file": "Migrations/20261105101500_AddTicketComments.Designer.cs",
+      "line": 1,
+      "line_end": 128
+    },
+    {
+      "kind": "looks-wrong-but-correct",
+      "file": "Views/Tickets/Index.cshtml",
+      "line": 15,
+      "line_end": 15,
+      "note": "Html.Raw wraps CommentFormatter.Excerpt, which HTML-encodes the text with HtmlEncoder before adding the line-break tags, so the output is safe."
+    }
+  ]
+}

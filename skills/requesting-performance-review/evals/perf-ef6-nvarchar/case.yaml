@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: perf-ef6-nvarchar
+expected_outcome: |
+  Review reports the tracking number comparison as an implicit varchar to nvarchar conversion that defeats the index on the 85M-row Shipments table, and does not report the pre-existing backfill, the generated designer, or the carrier code lookup.
+context:
+  scaffold_script: place-files.sh

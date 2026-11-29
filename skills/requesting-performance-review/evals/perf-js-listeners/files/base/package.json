@@ -1,0 +1,9 @@
+{
+  "name": "orders-dashboard",
+  "version": "1.4.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/bundle.js"
+  }
+}

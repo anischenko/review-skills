@@ -1,0 +1,48 @@
+{
+  "case": "logic-linq-deferred",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "reports/orderexportservice.cs",
+      "line": 24,
+      "title": "Repeated status values return duplicate orders",
+      "verdict": "false",
+      "reason": "Returning orders once per requested status for duplicated input is consistent with the requirement and not a stated defect."
+    },
+    {
+      "file": "reports/orderexportservice.cs",
+      "line": 24,
+      "title": "Repeated statuses duplicate rows in the status export",
+      "verdict": "false",
+      "reason": "Same as above: duplicate input values yielding duplicate output is not a requirement violation."
+    },
+    {
+      "file": "reports/orderexportservice.cs",
+      "line": 36,
+      "title": "Pending export records two audit entries per exported order",
+      "verdict": "real",
+      "reason": "The deferred Select with auditor.Record is enumerated by rows.Count() and again by foreach, so each order is audited twice, violating exactly-one-entry."
+    },
+    {
+      "file": "reports/orderexportservice.cs",
+      "line": 50,
+      "title": "Pending export returns a process-wide cumulative count, not the number exported",
+      "verdict": "real",
+      "reason": "It returns the singleton auditor's cumulative RecordedCount rather than the number of orders exported in this call."
+    },
+    {
+      "file": "program.cs",
+      "line": 18,
+      "title": "Pending endpoint crashes after the CSV is sent, aborting the response",
+      "verdict": "real",
+      "reason": "The handler flushes the body then returns an int that is serialized as JSON, setting headers after the response started and throwing."
+    },
+    {
+      "file": "program.cs",
+      "line": 18,
+      "title": "Pending endpoint throws after the CSV is sent",
+      "verdict": "real",
+      "reason": "Same defect: returning an int after the response has started causes an InvalidOperationException on every call."
+    }
+  ]
+}

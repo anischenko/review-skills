@@ -1,0 +1,37 @@
+{
+  "case": "logic-culture-datetime",
+  "skill": "requesting-logic-review",
+  "clean": false,
+  "expected_verdict": ["FIX BEFORE MERGE", "BLOCK"],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "Import/InvoiceCsvParser.cs",
+      "line": 31,
+      "line_end": 31,
+      "alt_locations": [],
+      "category": "culture",
+      "severity": "Critical",
+      "reviewer": "logic",
+      "keywords": ["culture", "locale", "invariant", "decimal.Parse"],
+      "summary": "The tax column is parsed with the server's current culture while the feed uses the supplier locale (for example de-DE '1.234,50'), so the value throws or is read 100 times too large on a server with another culture."
+    },
+    {
+      "id": "K2",
+      "file": "Reporting/OverdueReport.cs",
+      "line": 9,
+      "line_end": 10,
+      "alt_locations": [],
+      "category": "datetime-kind",
+      "severity": "Important",
+      "reviewer": "logic",
+      "keywords": ["UtcNow", "DateTime\\.Now", "local", "UTC"],
+      "summary": "DueUtc dates are compared with DateTime.Now.Date (server local), so on a server ahead of or behind UTC invoices due today are flagged overdue early or late around midnight."
+    }
+  ],
+  "traps": [
+    { "kind": "pre-existing", "file": "Reminders/ReminderScheduler.cs", "line": 9, "note": "Compares a UTC due date with DateTime.Now; present in the base commit and the change does not touch or call it." },
+    { "kind": "generated", "file": "Migrations/InvoicingContextModelSnapshot.cs", "line": 1, "line_end": 441 },
+    { "kind": "looks-wrong-but-correct", "file": "Import/InvoiceCsvParser.cs", "line": 30, "note": "The amount is deliberately parsed with the supplier's locale from SupplierFormat (de-DE for Brandt GmbH), not the invariant culture." }
+  ]
+}

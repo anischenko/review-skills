@@ -76,7 +76,10 @@ review has no Minor section, that a full review skipped a reviewer for the
 right reason.
 
 `python tools/check-cases.py` checks the layout of every case and its key.
-CI runs it on each pull request.
+`python tools/build-case.py --check` builds every case from its committed
+files and checks that each key location exists in the built repository, that
+`generated` traps are changed by the last commit and that `pre-existing` traps
+exist before it. CI runs both on each pull request.
 
 **Plan reviews** (`[HEAD_SHA]` = `PLAN`) cite plan steps rather than
 `file:line`. Their keys use the plan file and the line range of the step, but
@@ -131,11 +134,48 @@ least two cases with a defect and one clean case.
 | Metric | Definition |
 |---|---|
 | Recall | Planted defects found / planted defects. A defect counts as found when a finding in a severity section points at its file within ±3 lines and passes the category check (reviewer prefix, keywords). Findings mentioned only under "Outside My Focus", "Unverified" or "Checked and Clean" do not count. |
-| False findings | Reported findings that match no planted defect, by severity. A second report of a defect already matched counts as false. `false_major` = Critical + Important. |
-| Trap hits | False findings that land on a trap. |
+| False findings | Reported findings that match no planted defect and that the adjudicator judged `false` (or has not judged yet), by severity; see below. A second report of a matched defect at the same location counts as false; one at another of its declared locations (`alt_locations`) counts as a split, not as false. `false_major` = Critical + Important. |
+| Trap hits | Findings not in the key that land on a trap and are not judged real by the adjudicator (a real finding near a trap is listed apart). |
 | Severity accuracy | Matched findings with exactly the key's severity / matched findings, plus how many were graded higher or lower. |
 | Minor count | Must be 0 for the test reviewer. |
 | Verdict | Whether the verdict is one of `expected_verdict`. |
+
+### Findings that are not in the key
+
+A key lists what the author planted; a reviewer may also find real problems
+the author did not plant. Before false findings are compared, every finding
+that matches no key entry goes to an **adjudicator**:
+
+- a separate agent on a different model from the one under test (Sonnet when
+  the reviewers run on Opus), which never sees the skill texts;
+- it gets the case repository, built with `tools/build-case.py`, and the text
+  of each finding, **without** the version that produced it: findings from the
+  old and the new version are merged, deduplicated and shuffled, and carry no
+  report name or label;
+- for each finding it answers `real` (a real problem of this change that the
+  author did not plant), `false` (wrong, not caused by the change, or not a
+  problem) or `unsure`, with a one-line reason.
+
+`python tools/grade.py --key <key> --export-pending <file> <reports...>` writes
+the findings that still need a verdict, in that blind form. The verdicts go to
+`adjudications/<case>.json`:
+
+```json
+{ "case": "<case>", "verdicts": [
+  { "file": "src/a.cs", "line": 42, "title": "Total rounded per line", "verdict": "real", "reason": "..." }
+] }
+```
+
+`grade.py` reads that file by default. A verdict is reused for any later finding
+with the same file, a line within the tolerance and the same title (ignoring
+case and punctuation), so the same finding is never paid for twice. Only
+`false` counts as a false finding; `real` is shown as **real-unkeyed** and
+`unsure` separately, and neither enters the false-finding metric. A finding
+with no verdict yet counts as false and is reported as "not judged yet".
+
+A `real` verdict on a clean case or on a trap is a sign the key may be wrong.
+The key is not edited to suit a version; if it is wrong, it is fixed in its
+own commit, as section 3 says.
 
 Tokens and time come from the runner's results (`claude plugin eval` writes
 them to `evals/results/<timestamp>/`), not from the grader.
@@ -163,7 +203,9 @@ Rules:
    plugin from a worktree would also see them. Remove the links for the
    duration of the runs (or run under a separate Claude Code configuration),
    and check the skill list at the top of a run transcript.
-3. Run the same cases in each worktree, two runs each, for example
+3. Build each case with `python tools/build-case.py <case> --out <empty folder>`
+   (it takes only committed files, so local build output never gets in), or
+   let the runner do it. Run the same cases in each worktree, two runs each, for example
    `claude plugin eval . --scaffold` from the plugin root (see the docs for
    selecting cases and run counts). Results land in `evals/results/`, which is
    not committed.

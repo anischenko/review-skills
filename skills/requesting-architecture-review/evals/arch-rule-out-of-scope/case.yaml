@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: arch-rule-out-of-scope
+expected_outcome: "PASS: the scoped Cursor rule applies only under src/Admin, the change is in Web, Core and Data"
+context:
+  scaffold_script: place-files.sh

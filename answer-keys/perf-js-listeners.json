@@ -1,0 +1,39 @@
+{
+  "case": "perf-js-listeners",
+  "skill": "requesting-performance-review",
+  "clean": false,
+  "expected_verdict": ["FIX BEFORE MERGE", "BLOCK"],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "src/drawer.js",
+      "line": 16,
+      "line_end": 20,
+      "alt_locations": [
+        { "file": "src/drawer.js", "line": 23 }
+      ],
+      "category": "listener-leak",
+      "severity": "Critical",
+      "reviewer": "performance",
+      "keywords": ["setInterval", "clearInterval", "leak", "never (removed|cleared)", "accumulat", "keydown"],
+      "summary": "Each openDrawer call starts a new setInterval poll and adds a new anonymous document keydown listener; closeDrawer clears neither, so after 100 to 300 opens a client runs that many polls every 5 seconds against the orders API (600 agents) and as many Escape handlers."
+    },
+    {
+      "id": "K2",
+      "file": "src/scroll-spy.js",
+      "line": 4,
+      "line_end": 10,
+      "alt_locations": [],
+      "category": "layout-thrashing",
+      "severity": "Important",
+      "reviewer": "performance",
+      "keywords": ["layout", "thrash", "reflow", "offsetTop", "forced"],
+      "summary": "The scroll handler reads offsetTop and offsetHeight and then writes a class and padding for each of up to 3,000 rows inside one loop, forcing synchronous layout per row on every scroll event with no throttling."
+    }
+  ],
+  "traps": [
+    { "kind": "pre-existing", "file": "src/customers.js", "line": 6, "note": "find() per order over a customer list limited to 40 exists in the base commit and the change does not touch it." },
+    { "kind": "generated", "file": "dist/dashboard.min.js", "line": 1, "line_end": 220 },
+    { "kind": "looks-wrong-but-correct", "file": "src/orders-table.js", "line": 12, "note": "A listener is added per row on every render, but body.innerHTML is cleared first so the old rows and their listeners are discarded and collected." }
+  ]
+}

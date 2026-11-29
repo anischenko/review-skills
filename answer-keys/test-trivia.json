@@ -1,0 +1,12 @@
+{
+  "case": "test-trivia",
+  "skill": "requesting-test-review",
+  "clean": true,
+  "expected_verdict": ["PASS"],
+  "findings": [],
+  "traps": [
+    { "kind": "pre-existing", "file": "tests/Inkwell.Slugs.Tests/ReadingTimeTests.cs", "line": 7, "line_end": 13, "note": "Weak GreaterThan assertion for reading time exists in the base commit and is not part of the change." },
+    { "kind": "generated", "file": "src/Inkwell.Slugs/Properties/Strings.Designer.cs", "line": 1, "line_end": 341 },
+    { "kind": "looks-wrong-but-correct", "file": "tests/Inkwell.Slugs.Tests/SlugGeneratorTests.cs", "line": 39, "line_end": 46, "note": "Expected grosse-uber-alles looks like a lost letter, but the sharp s becomes ss and the umlauts lose the mark, as the README rules say." }
+  ]
+}

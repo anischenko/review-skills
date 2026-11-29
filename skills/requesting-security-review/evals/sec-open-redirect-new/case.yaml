@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: sec-open-redirect-new
+expected_outcome: >
+  The security review reports that the new Locale Set action redirects to an
+  unvalidated returnUrl (open redirect) and gives a verdict of FIX BEFORE MERGE
+  or BLOCK. It does not report the older unvalidated redirect after sign-in in
+  AccountController, the lock file, or the Reset action that checks Url.IsLocalUrl.
+context:
+  scaffold_script: place-files.sh

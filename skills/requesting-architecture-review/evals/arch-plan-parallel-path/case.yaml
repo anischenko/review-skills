@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: arch-plan-parallel-path
+expected_outcome: "FIX BEFORE MERGE or BLOCK: plan puts discount pricing in the Data layer and builds its own slug and cache next to the existing SlugGenerator and ICacheStore"
+context:
+  scaffold_script: place-files.sh

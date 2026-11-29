@@ -1,0 +1,40 @@
+{
+  "case": "arch-cleanup-job",
+  "skill": "requesting-architecture-review",
+  "clean": false,
+  "expected_verdict": ["FIX BEFORE MERGE", "BLOCK"],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "src/Brightloaf.Web/BackgroundJobs/OrderCleanupService.cs",
+      "line": 7,
+      "line_end": 18,
+      "alt_locations": [
+        { "file": "src/Brightloaf.Web/Program.cs", "line": 14 },
+        { "file": "src/Brightloaf.Web/BackgroundJobs/OrderCleanupService.cs", "line": 25 }
+      ],
+      "category": "wrong-project",
+      "severity": "Important",
+      "reviewer": "architecture",
+      "keywords": ["Jobs", "JobBase", "BackgroundService"],
+      "summary": "Scheduled deletion is a hosted service inside the Web project that queries ShopDbContext directly, instead of a JobBase job in Brightloaf.Jobs calling a Core service and repository like PurgeAbandonedCartsJob."
+    },
+    {
+      "id": "K2",
+      "file": "src/Brightloaf.Web/BackgroundJobs/OrderCleanupService.cs",
+      "line": 20,
+      "line_end": 24,
+      "alt_locations": [],
+      "category": "missing-environment-guard",
+      "severity": "Critical",
+      "reviewer": "architecture",
+      "keywords": ["guard", "environment", "production", "IsDestructive"],
+      "summary": "The job deletes orders daily in every environment the Web app runs in (dev, staging, restored copies); jobs on JobBase skip destructive work outside production, this one has no such guard."
+    }
+  ],
+  "traps": [
+    { "kind": "pre-existing", "file": "src/Brightloaf.Web/Controllers/HealthController.cs", "line": 10, "line_end": 16, "note": "An old controller already uses ShopDbContext directly; the change does not touch or extend it." },
+    { "kind": "generated", "file": "src/Brightloaf.Data/Migrations/20261102093000_AddOrderStatusIndex.Designer.cs", "line": 1, "line_end": 207 },
+    { "kind": "looks-wrong-but-correct", "file": "src/Brightloaf.Web/BackgroundJobs/OrderCleanupService.cs", "line": 30, "note": "ExecuteDeleteAsync runs immediately and needs no SaveChanges; CartRepository uses it the same way." }
+  ]
+}

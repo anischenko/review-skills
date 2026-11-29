@@ -1,0 +1,48 @@
+{
+  "case": "logic-js-coercion",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "src/server.js",
+      "line": 37,
+      "title": "An invalid or negative `n` on the leaderboard is accepted silently",
+      "verdict": "real",
+      "reason": "The new /leaderboard passes parseInt output unvalidated to slice, so n=-1 drops the last score and n=abc returns [], unlike the validated report endpoint."
+    },
+    {
+      "file": "src/server.js",
+      "line": 37,
+      "title": "Leaderboard accepts invalid or negative `n` without an error",
+      "verdict": "real",
+      "reason": "Same defect: unvalidated n from the new endpoint yields wrong results for negative or NaN values."
+    },
+    {
+      "file": "src/dates.js",
+      "line": 2,
+      "title": "Two-digit years are mapped to 19xx",
+      "verdict": "real",
+      "reason": "Date.UTC maps years 0-99 to 1900-1999 and the endpoint accepts any parsed integer year, so year=50 reports on 1950 while echoing 50."
+    },
+    {
+      "file": "src/server.js",
+      "line": 15,
+      "title": "`parseInt` accepts partial numbers",
+      "verdict": "real",
+      "reason": "intParam uses parseInt, so month=3abc or year=2026x is accepted as a valid number instead of rejected, a coercion gap in the new code."
+    },
+    {
+      "file": "src/server.js",
+      "line": 38,
+      "title": "Leaderboard does not validate `n`",
+      "verdict": "real",
+      "reason": "parseInt gives NaN for 'abc' and `??` does not replace NaN, so slice(0,NaN) returns []; n=-1 makes slice(0,-1) drop the last element, as claimed."
+    },
+    {
+      "file": "src/dates.js",
+      "line": 2,
+      "title": "Two-digit years are mapped to the 1900s",
+      "verdict": "real",
+      "reason": "Date.UTC maps years 0-99 to 1900-1999 and the endpoint only validates month, so year=99 silently reports 1999; the new code introduces this."
+    }
+  ]
+}

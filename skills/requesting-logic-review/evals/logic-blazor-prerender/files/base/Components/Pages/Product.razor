@@ -1,0 +1,36 @@
+@page "/products/{Slug}"
+@rendermode InteractiveServer
+@inject ProductCatalog Catalog
+@inject CartService Cart
+
+<PageTitle>@(product?.Name ?? "Product")</PageTitle>
+
+@if (product is null)
+{
+    <p>Product not found.</p>
+}
+else
+{
+    <h1>@product.Name</h1>
+    <p>@product.Price.ToString("C")</p>
+    <QuantityPicker @bind-Quantity="quantity" />
+    <button type="button" @onclick="AddToCart">Add to cart</button>
+}
+
+@code {
+    [Parameter] public string Slug { get; set; } = "";
+
+    private Product? product;
+    private int quantity = 1;
+
+    protected override async Task OnInitializedAsync()
+    {
+        product = await Catalog.FindAsync(Slug);
+    }
+
+    private void AddToCart()
+    {
+        if (product is null) return;
+        Cart.Add(product.Slug, product.Price, quantity);
+    }
+}

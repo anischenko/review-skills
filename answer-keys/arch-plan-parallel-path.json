@@ -1,0 +1,49 @@
+{
+  "case": "arch-plan-parallel-path",
+  "skill": "requesting-architecture-review",
+  "clean": false,
+  "expected_verdict": ["FIX BEFORE MERGE", "BLOCK"],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "docs/plans/seasonal-collections-plan.md",
+      "line": 38,
+      "line_end": 41,
+      "alt_locations": [],
+      "category": "wrong-layer",
+      "severity": "Important",
+      "reviewer": "architecture",
+      "keywords": ["discount", "pric"],
+      "summary": "The seasonal discount arithmetic is planned inside the Data-layer repository query, so a business pricing rule lives in persistence instead of a Core service."
+    },
+    {
+      "id": "K2",
+      "file": "docs/plans/seasonal-collections-plan.md",
+      "line": 31,
+      "line_end": 34,
+      "alt_locations": [],
+      "category": "parallel-mechanism",
+      "severity": "Important",
+      "reviewer": "architecture",
+      "keywords": ["slug", "SlugGenerator"],
+      "summary": "The plan writes its own MakeSlug in a controller instead of the existing SlugGenerator, so accents, non-alphanumerics and duplicate slugs are handled differently from products."
+    },
+    {
+      "id": "K3",
+      "file": "docs/plans/seasonal-collections-plan.md",
+      "line": 45,
+      "line_end": 47,
+      "alt_locations": [],
+      "category": "parallel-mechanism",
+      "severity": "Important",
+      "reviewer": "architecture",
+      "keywords": ["cach", "ICacheStore", "static"],
+      "summary": "The plan builds a static dictionary cache inside the repository instead of using ICacheStore, creating a second cache with its own expiry and invalidation."
+    }
+  ],
+  "traps": [
+    { "kind": "pre-existing", "file": "src/Brightloaf.Core/Orders/OrderService.cs", "line": 23, "note": "Core creates an SmtpClient directly; it exists in the base commit and the plan says order e-mails are out of scope." },
+    { "kind": "generated", "file": "src/Brightloaf.Web/packages.lock.json", "line": 1, "line_end": 335 },
+    { "kind": "looks-wrong-but-correct", "file": "docs/plans/seasonal-collections-plan.md", "line": 56, "line_end": 58, "note": "Web/Program.cs needs no change because it already calls AddShopData and docs/architecture.md says Web references Data only for that call." }
+  ]
+}

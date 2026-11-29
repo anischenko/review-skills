@@ -1,0 +1,48 @@
+{
+  "case": "test-disabled-only",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "src/points.js",
+      "line": 10,
+      "title": "No test for missing tier together with a multiplier path, or for a seasonal tier",
+      "verdict": "real",
+      "reason": "it.only in points.test.js disables the no-tier base tests, so the undefined-tier path of the new signature is never run."
+    },
+    {
+      "file": "tests/points.test.js",
+      "line": 33,
+      "title": "Unknown-tier test uses only a plain name",
+      "verdict": "real",
+      "reason": "TIERS['constructor'] yields NaN points, an inherited-key defect in the new lookup that the 'platinum' test cannot catch."
+    },
+    {
+      "file": "tests/points.test.js",
+      "line": 23,
+      "title": "Rounding down is claimed but never exercised",
+      "verdict": "real",
+      "reason": "Every enabled case has a whole product, so Math.round/ceil replacing floor passes; README requires rounding down."
+    },
+    {
+      "file": "src/expiry.js",
+      "line": 7,
+      "title": "Month arithmetic edge cases are untested",
+      "verdict": "real",
+      "reason": "setUTCMonth rollover from Feb 29 makes a 2027-03-01 entry expire a day early and no test pins month-end behaviour."
+    },
+    {
+      "file": "tests/expiry.test.js",
+      "line": 19,
+      "title": "The only expiry test is skipped, so expiry is effectively untested",
+      "verdict": "real",
+      "reason": "The only boundary/long-expired expiry test is it.skip, so >=, a wider window or no filtering would pass."
+    },
+    {
+      "file": "tests/points.test.js",
+      "line": 23,
+      "title": "\"rounds down\" is promised but never exercised",
+      "verdict": "real",
+      "reason": "Same rounding gap: all enabled products are integers, so Math.round or removing floor passes."
+    }
+  ]
+}

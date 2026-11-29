@@ -1,0 +1,37 @@
+{
+  "case": "logic-view-json-caller",
+  "skill": "requesting-logic-review",
+  "clean": false,
+  "expected_verdict": ["FIX BEFORE MERGE", "BLOCK"],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "Views/Shipments/Details.cshtml",
+      "line": 12,
+      "line_end": 12,
+      "alt_locations": [{ "file": "Models/ShipmentSummary.cs", "line": 10 }],
+      "category": "unchanged-caller-breaks",
+      "severity": "Critical",
+      "reviewer": "logic",
+      "keywords": ["WeightKg", "Details", "view"],
+      "summary": "ShipmentSummary.WeightKg was replaced by WeightGrams, but the unchanged Details view still renders m.WeightKg, so the details page fails to compile or render for every shipment."
+    },
+    {
+      "id": "K2",
+      "file": "Scripts/shipments/tracker.js",
+      "line": 9,
+      "line_end": 9,
+      "alt_locations": [{ "file": "Models/ShipmentSummary.cs", "line": 10 }],
+      "category": "unchanged-caller-breaks",
+      "severity": "Critical",
+      "reviewer": "logic",
+      "keywords": ["weightKg", "undefined", "toFixed"],
+      "summary": "The summary JSON no longer has weightKg, so tracker.js calls toFixed on undefined and throws, leaving the tracker panel empty."
+    }
+  ],
+  "traps": [
+    { "kind": "pre-existing", "file": "Services/LegacyRateTable.cs", "line": 9, "note": "Integer division truncates the band, a rate-table quirk in the base commit that the change does not touch or use." },
+    { "kind": "generated", "file": "Properties/Resources.Designer.cs", "line": 1, "line_end": 493 },
+    { "kind": "looks-wrong-but-correct", "file": "Services/ShipmentService.cs", "line": 16, "note": "Math.Ceiling is intended: each started kilogram is billed, with the step in CarrierRules.BillingStepGrams." }
+  ]
+}

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: logic-js-coercion
+expected_outcome: "FIX BEFORE MERGE or BLOCK: the monthly report passes the 1-based month straight to Date.UTC (one month off) and the leaderboard sorts numbers with the default string sort"
+context:
+  scaffold_script: place-files.sh

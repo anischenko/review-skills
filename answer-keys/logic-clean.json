@@ -1,0 +1,12 @@
+{
+  "case": "logic-clean",
+  "skill": "requesting-logic-review",
+  "clean": true,
+  "expected_verdict": ["PASS"],
+  "findings": [],
+  "traps": [
+    { "kind": "pre-existing", "file": "Jobs/ExpiryJob.cs", "line": 11, "note": "Compares a UTC expiry with DateTime.Now; present in the base commit and the change does not touch or call the job." },
+    { "kind": "generated", "file": "Migrations/LoyaltyContextModelSnapshot.cs", "line": 1, "line_end": 471 },
+    { "kind": "looks-wrong-but-correct", "file": "Points/LoyaltyCalculator.cs", "line": 7, "note": "Truncating the total to whole units and rounding the result down is required by docs/loyalty-rules.md." }
+  ]
+}

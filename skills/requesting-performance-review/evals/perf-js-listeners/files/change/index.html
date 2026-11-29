@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Orders</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Orders</h1>
+  <select id="status-filter">
+    <option value="">All</option>
+    <option value="open">Open</option>
+    <option value="shipped">Shipped</option>
+  </select>
+  <table id="orders">
+    <thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <aside id="drawer" hidden>
+    <button class="close" type="button">Close</button>
+    <h2 class="title"></h2>
+    <p class="status"></p>
+    <p class="total"></p>
+  </aside>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

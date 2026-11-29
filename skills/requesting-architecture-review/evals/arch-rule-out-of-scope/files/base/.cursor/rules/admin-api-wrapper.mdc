@@ -1,0 +1,9 @@
+---
+description: Admin scripts reach the backend only through adminApi
+globs: src/Admin/**
+alwaysApply: false
+---
+
+- Scripts under `src/Admin` must not call `fetch` or `XMLHttpRequest` directly.
+  Use `adminApi.request(path, options)` from `src/Admin/js/adminApi.js`; it adds
+  the CSRF header and shows the error toast.

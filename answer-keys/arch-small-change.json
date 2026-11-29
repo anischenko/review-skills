@@ -1,0 +1,12 @@
+{
+  "case": "arch-small-change",
+  "skill": "requesting-architecture-review",
+  "clean": true,
+  "expected_verdict": ["PASS"],
+  "findings": [],
+  "traps": [
+    { "kind": "pre-existing", "file": "src/routes/quotes.js", "line": 12, "line_end": 14, "note": "The recent-quotes route reads the store directly, bypassing the service layer; it is in the base commit and untouched." },
+    { "kind": "generated", "file": "public/dist/bundle.js", "line": 1, "line_end": 230 },
+    { "kind": "looks-wrong-but-correct", "file": "src/pricing/shipping.js", "line": 14, "note": "Loose == null is allowed by the eqeqeq null: ignore setting in .eslintrc.json." }
+  ]
+}

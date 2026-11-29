@@ -1,0 +1,14 @@
+<div class="qty">
+    <button type="button" @onclick="Decrease" disabled="@(Quantity <= 1)">-</button>
+    <span>@Quantity</span>
+    <button type="button" @onclick="Increase">+</button>
+</div>
+
+@code {
+    [Parameter] public int Quantity { get; set; } = 1;
+    [Parameter] public EventCallback<int> QuantityChanged { get; set; }
+
+    private Task Increase() => QuantityChanged.InvokeAsync(Quantity + 1);
+
+    private Task Decrease() => QuantityChanged.InvokeAsync(Quantity - 1);
+}

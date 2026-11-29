@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: arch-rule-exception
+expected_outcome: "PASS: static state is held in a *Cache class registered as a singleton, which the written rule explicitly allows"
+context:
+  scaffold_script: place-files.sh

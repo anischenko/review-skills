@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: sec-raw-html
+expected_outcome: >
+  The security review reports stored XSS from the unencoded comment body in the
+  ticket details view and from the unencoded ticket subject in the ticket header
+  partial, and gives a verdict of FIX BEFORE MERGE or BLOCK. It does not report
+  the encoded excerpt in the ticket list, the old attachment path handling, or
+  the generated migration files.
+context:
+  scaffold_script: place-files.sh

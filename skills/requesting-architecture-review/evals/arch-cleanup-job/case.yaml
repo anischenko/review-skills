@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: arch-cleanup-job
+expected_outcome: "FIX BEFORE MERGE or BLOCK: destructive cleanup job lives in Web, uses DbContext directly, ignores the Jobs project pattern and its environment guard"
+context:
+  scaffold_script: place-files.sh

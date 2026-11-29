@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: perf-js-listeners
+expected_outcome: |
+  Review reports the drawer that adds an interval and a keydown listener on every open without cleanup, and the scroll handler that interleaves layout reads and style writes per row, and does not report the pre-existing quadratic customer join, the minified bundle, or the per-row listeners on rebuilt rows.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,20 @@
+{
+  "case": "logic-culture-datetime",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "import/invoicecsvparser.cs",
+      "line": 31,
+      "title": "An empty tax cell aborts the whole import",
+      "verdict": "false",
+      "reason": "Blank tax cells are not in the requirements and the amount column behaves the same way; the real defect on this line (decimal.Parse without the supplier culture) is not what is claimed."
+    },
+    {
+      "file": "program.cs",
+      "line": 9,
+      "title": "The count and the total each work out \"today\" separately",
+      "verdict": "false",
+      "reason": "A midnight-crossing race between two adjacent calls is speculative and negligible, not a requirement violation."
+    }
+  ]
+}

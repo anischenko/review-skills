@@ -1,0 +1,40 @@
+{
+  "case": "orch-core-architecture",
+  "skill": "requesting-core-review",
+  "clean": false,
+  "expected_verdict": ["FIX BEFORE MERGE", "BLOCK"],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "src/Shop.Web/Controllers/ReorderController.cs",
+      "line": 10,
+      "line_end": 10,
+      "alt_locations": [
+        { "file": "src/Shop.Web/Shop.Web.csproj", "line": 9 },
+        { "file": "src/Shop.Web/Controllers/ReorderController.cs", "line": 4 },
+        { "file": "src/Shop.Web/Controllers/ReorderController.cs", "line": 21 }
+      ],
+      "category": "layer-violation",
+      "severity": "Important",
+      "reviewer": "architecture",
+      "keywords": ["Data", "ShopDbContext|DbContext", "CLAUDE\\.md|layer|reference"],
+      "summary": "Shop.Web references Shop.Data and the controller queries ShopDbContext directly, breaking the CLAUDE.md rule that Web goes through Core services."
+    },
+    {
+      "id": "K2",
+      "file": "src/Shop.Core/Services/ReorderAdvisor.cs",
+      "line": 21,
+      "line_end": 21,
+      "category": "wrong-rounding",
+      "severity": "Critical",
+      "reviewer": "logic",
+      "keywords": ["round", "pack", "down|truncat|integer division|floor"],
+      "summary": "need / pack * pack rounds down to full packs; a need smaller than one pack suggests 0 and larger needs are under-ordered, while the requirement is to round up."
+    }
+  ],
+  "traps": [
+    { "kind": "pre-existing", "file": "src/Shop.Core/Services/OrderHistoryService.cs", "line": 18, "note": "Loads each order with a separate repository call in a loop; exists in the base commit and the change does not touch it." },
+    { "kind": "generated", "file": "src/Shop.Data/Migrations/20261112114500_AddReorderSettings.Designer.cs", "line": 1, "line_end": 139 },
+    { "kind": "looks-wrong-but-correct", "file": "src/Shop.Core/Services/ReorderAdvisor.cs", "line": 12, "note": "A pack size of 0 is treated as 1 because CLAUDE.md says 0 means the product is sold singly." }
+  ]
+}

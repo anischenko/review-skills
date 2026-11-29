@@ -1,0 +1,7 @@
+---
+description: C# style
+globs: **/*.cs
+alwaysApply: false
+---
+
+- File-scoped namespaces, nullable enabled, `CancellationToken ct` on every async method.

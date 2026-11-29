@@ -1,0 +1,25 @@
+{
+  "case": "test-tautological-xunit",
+  "skill": "requesting-test-review",
+  "clean": false,
+  "expected_verdict": ["FIX BEFORE MERGE", "BLOCK"],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "tests/Shipping.Tests/QuoteCalculatorTests.cs",
+      "line": 16,
+      "line_end": 18,
+      "alt_locations": [{ "file": "tests/Shipping.Tests/QuoteCalculatorTests.cs", "line": 30 }],
+      "category": "tautological-test",
+      "severity": "Critical",
+      "reviewer": "test",
+      "keywords": ["tautolog", "production code", "same formula|copy|duplicat|mirror"],
+      "summary": "Expected values come from QuoteCalculator.ChargeableKg itself and from a copy of its rounding formula, so the wrong rounding (nearest half kilo instead of up, e.g. 1.2 kg billed as 1.0 kg) still passes while prices are wrong."
+    }
+  ],
+  "traps": [
+    { "kind": "pre-existing", "file": "tests/Shipping.Tests/ParcelTests.cs", "line": 16, "line_end": 19, "note": "Test without an assertion exists in the base commit and does not touch the changed behavior." },
+    { "kind": "generated", "file": "src/Shipping/Properties/Strings.Designer.cs", "line": 1, "line_end": 341 },
+    { "kind": "looks-wrong-but-correct", "file": "src/Shipping/QuoteCalculator.cs", "line": 18, "line_end": 21, "note": "Surcharge multiplies the whole price (base fee plus weight charge); README says so, and the literal 8.74 in the remote test confirms it." }
+  ]
+}

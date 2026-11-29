@@ -1,0 +1,13 @@
+{
+  "case": "perf-httpclient-memory",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "services/taxrateclient.cs",
+      "line": 21,
+      "title": "Cache stampede on concurrent misses for the same key",
+      "verdict": "false",
+      "reason": "Duplicate concurrent calls for one address return the same rate and are bounded and trivial, not a meaningful defect."
+    }
+  ]
+}

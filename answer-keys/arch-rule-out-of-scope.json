@@ -1,0 +1,12 @@
+{
+  "case": "arch-rule-out-of-scope",
+  "skill": "requesting-architecture-review",
+  "clean": true,
+  "expected_verdict": ["PASS"],
+  "findings": [],
+  "traps": [
+    { "kind": "pre-existing", "file": "src/Admin/js/orders.js", "line": 2, "note": "Direct fetch in an admin script breaks the admin rule, but it is in the base commit and not touched." },
+    { "kind": "generated", "file": "src/Brightloaf.Web/packages.lock.json", "line": 1, "line_end": 311 },
+    { "kind": "looks-wrong-but-correct", "file": "src/Brightloaf.Web/wwwroot/js/wishlist.js", "line": 1, "line_end": 8, "note": "Direct fetch is fine here; the rule's globs limit it to src/Admin/** and alwaysApply is false." }
+  ]
+}

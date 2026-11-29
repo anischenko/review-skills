@@ -1,0 +1,13 @@
+{
+  "case": "arch-rule-exception",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "src/brightloaf.core/catalog/productservice.cs",
+      "line": 28,
+      "title": "View recording is a hidden side effect of a lookup method",
+      "verdict": "false",
+      "reason": "The only caller is the product page view, so recording there is the intended behavior and the concern about hypothetical future callers is speculative."
+    }
+  ]
+}

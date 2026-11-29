@@ -1,0 +1,12 @@
+{
+  "case": "test-good",
+  "skill": "requesting-test-review",
+  "clean": true,
+  "expected_verdict": ["PASS"],
+  "findings": [],
+  "traps": [
+    { "kind": "pre-existing", "file": "tests/Brewline.Cart.Tests/CartTotalsTests.cs", "line": 19, "line_end": 23, "note": "Weak non-negative assertion for an empty cart exists in the base commit and is not part of the change." },
+    { "kind": "generated", "file": "src/Brewline.Cart/Properties/Strings.Designer.cs", "line": 1, "line_end": 341 },
+    { "kind": "looks-wrong-but-correct", "file": "tests/Brewline.Cart.Tests/CouponServiceTests.cs", "line": 118, "line_end": 126, "note": "Compares two production results with each other, but the first result is anchored to the literal 2.50 and the test checks that a second customer is not affected by the first redemption, so it is not tautological." }
+  ]
+}

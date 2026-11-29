@@ -1,0 +1,11 @@
+@using HarborLearning.Portal.Services
+@{
+    var current = Context.Request.Path + Context.Request.QueryString;
+}
+<nav class="language-picker">
+@foreach (var culture in SupportedCultures.All)
+{
+    <a asp-controller="Locale" asp-action="Set" asp-route-culture="@culture" asp-route-returnUrl="@current">@culture</a>
+}
+    <a asp-controller="Locale" asp-action="Reset" asp-route-returnUrl="@current">Auto</a>
+</nav>

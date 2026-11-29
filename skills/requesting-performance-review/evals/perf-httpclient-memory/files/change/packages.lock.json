@@ -1,0 +1,152 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net10.0": {
+      "Example.Pkg01": {
+        "type": "Transitive",
+        "resolved": "2.1.0",
+        "contentHash": "P7bWXa6Y+RREMq4yzViqig85WmcKtJO8"
+      },
+      "Example.Pkg02": {
+        "type": "Transitive",
+        "resolved": "3.2.0",
+        "contentHash": "AUE9nClv+9nhGQxwMiJNPSrgR13EitTs"
+      },
+      "Example.Pkg03": {
+        "type": "Transitive",
+        "resolved": "4.3.0",
+        "contentHash": "7Tie0I2Tm0WJLDZ6i6FzRT/CnCkqOqxN"
+      },
+      "Example.Pkg04": {
+        "type": "Transitive",
+        "resolved": "5.4.0",
+        "contentHash": "Tn0F5xzUb+/y5EaeF5IRloo0+d7Q1nn/"
+      },
+      "Example.Pkg05": {
+        "type": "Transitive",
+        "resolved": "1.5.0",
+        "contentHash": "QJ4ed0APlvnWsw8EAGIxBqCq7o4uCpB2"
+      },
+      "Example.Pkg06": {
+        "type": "Transitive",
+        "resolved": "2.6.0",
+        "contentHash": "T30UY0xfCTulWuQywSei3a4JPjCptCST"
+      },
+      "Example.Pkg07": {
+        "type": "Transitive",
+        "resolved": "3.7.0",
+        "contentHash": "c/dVS8ifomo4vwd2aHp1o5JNSsdBTDw6"
+      },
+      "Example.Pkg08": {
+        "type": "Transitive",
+        "resolved": "4.8.0",
+        "contentHash": "NXJd/7zN3DjIYF0L8PjjhFKYZMYWzazG"
+      },
+      "Example.Pkg09": {
+        "type": "Transitive",
+        "resolved": "5.0.0",
+        "contentHash": "qQTJx7I+78Lf5022PLpjXcEKnZ2nZ6Or"
+      },
+      "Example.Pkg10": {
+        "type": "Transitive",
+        "resolved": "1.1.0",
+        "contentHash": "cHD4R/sr3MX+HM1WwQxlmvX5On6IiQV8"
+      },
+      "Example.Pkg11": {
+        "type": "Transitive",
+        "resolved": "2.2.0",
+        "contentHash": "s9gQgvVPQgaCPnwnLbhnYNqs/yv0wrCp"
+      },
+      "Example.Pkg12": {
+        "type": "Transitive",
+        "resolved": "3.3.0",
+        "contentHash": "69yrMjTcgoYZ9sna1RvzNQmzlt4L2zPD"
+      },
+      "Example.Pkg13": {
+        "type": "Transitive",
+        "resolved": "4.4.0",
+        "contentHash": "PMLEAACp+OHzixHu0DQKCiE56fTMNE8i"
+      },
+      "Example.Pkg14": {
+        "type": "Transitive",
+        "resolved": "5.5.0",
+        "contentHash": "AhWEFoSquveQ8Ol3IRxwVg3VtshSDaTn"
+      },
+      "Example.Pkg15": {
+        "type": "Transitive",
+        "resolved": "1.6.0",
+        "contentHash": "D7poc5H5csTN/EYLdvs8l9ex62kXrALH"
+      },
+      "Example.Pkg16": {
+        "type": "Transitive",
+        "resolved": "2.7.0",
+        "contentHash": "fa0kUpKl3BfUg/48Y23F7YFgjRo0ShCr"
+      },
+      "Example.Pkg17": {
+        "type": "Transitive",
+        "resolved": "3.8.0",
+        "contentHash": "C3kkldnr6vom+3zFOpDrKWYEWd5oA5RI"
+      },
+      "Example.Pkg18": {
+        "type": "Transitive",
+        "resolved": "4.0.0",
+        "contentHash": "EMDumk7Dt8m8G1S8jX2o1XdppjGd2RYZ"
+      },
+      "Example.Pkg19": {
+        "type": "Transitive",
+        "resolved": "5.1.0",
+        "contentHash": "EL8s0th/cnyhrI9MGIn18lB+ryUHQzfu"
+      },
+      "Example.Pkg20": {
+        "type": "Transitive",
+        "resolved": "1.2.0",
+        "contentHash": "1ts91ECgNTbNMm84KlwQehU5p35SYNGo"
+      },
+      "Example.Pkg21": {
+        "type": "Transitive",
+        "resolved": "2.3.0",
+        "contentHash": "dh1fi2mGDwtg7uwpMkmQI8VLv+Aj+ltQ"
+      },
+      "Example.Pkg22": {
+        "type": "Transitive",
+        "resolved": "3.4.0",
+        "contentHash": "qe0t46ZwT7JePad9u1sjs+SP27BkUBMP"
+      },
+      "Example.Pkg23": {
+        "type": "Transitive",
+        "resolved": "4.5.0",
+        "contentHash": "wzc05eaqKySS5gCKc++hGB/GihiFo8Eq"
+      },
+      "Example.Pkg24": {
+        "type": "Transitive",
+        "resolved": "5.6.0",
+        "contentHash": "OaumV08qkk89ZxKSobr2Rwm0l4nv0sV7"
+      },
+      "Example.Pkg25": {
+        "type": "Transitive",
+        "resolved": "1.7.0",
+        "contentHash": "xgcXMqkPv3y9LUptxwFcfzdb4xLri0wK"
+      },
+      "Example.Pkg26": {
+        "type": "Transitive",
+        "resolved": "2.8.0",
+        "contentHash": "OJirdGLxWUChEuWYw1RxQrrnOSB5pwaM"
+      },
+      "Example.Pkg27": {
+        "type": "Transitive",
+        "resolved": "3.0.0",
+        "contentHash": "7q1kjtZ3MYmB4CONOY8ZBpXQo4lLrXUS"
+      },
+      "Example.Pkg28": {
+        "type": "Transitive",
+        "resolved": "4.1.0",
+        "contentHash": "aGXDzjJxI7yeAzkMI6OAJOJ81ONdV8Ng"
+      },
+      "Example.Last": {
+        "type": "Transitive",
+        "resolved": "1.0.0",
+        "contentHash": "AAAA"
+      }
+    }
+  }
+}

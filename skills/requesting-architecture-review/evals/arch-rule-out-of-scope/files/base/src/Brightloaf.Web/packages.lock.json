@@ -1,0 +1,311 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net10.0": {
+      "Example.Package.01": {
+        "type": "Transitive",
+        "resolved": "1.1.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHJBJ==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.02": {
+        "type": "Transitive",
+        "resolved": "1.2.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFIDI==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.03": {
+        "type": "Transitive",
+        "resolved": "1.3.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACDHFH==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.04": {
+        "type": "Transitive",
+        "resolved": "1.4.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADBGHG==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.05": {
+        "type": "Transitive",
+        "resolved": "1.5.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADJFJF==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.06": {
+        "type": "Transitive",
+        "resolved": "1.6.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEHFBE==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.07": {
+        "type": "Transitive",
+        "resolved": "1.0.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFFEDD==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.08": {
+        "type": "Transitive",
+        "resolved": "1.1.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGDDFC==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.09": {
+        "type": "Transitive",
+        "resolved": "1.2.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHBCHB==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.10": {
+        "type": "Transitive",
+        "resolved": "1.3.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHJBJA==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.11": {
+        "type": "Transitive",
+        "resolved": "1.4.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIHBAJ==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.12": {
+        "type": "Transitive",
+        "resolved": "1.5.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJFACI==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.13": {
+        "type": "Transitive",
+        "resolved": "1.6.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABACJEH==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.14": {
+        "type": "Transitive",
+        "resolved": "1.0.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBAIGG==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.15": {
+        "type": "Transitive",
+        "resolved": "1.1.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBIHIF==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.16": {
+        "type": "Transitive",
+        "resolved": "1.2.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABCGHAE==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.17": {
+        "type": "Transitive",
+        "resolved": "1.3.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABDEGCD==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.18": {
+        "type": "Transitive",
+        "resolved": "1.4.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABECFEC==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.19": {
+        "type": "Transitive",
+        "resolved": "1.5.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFAEGB==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.20": {
+        "type": "Transitive",
+        "resolved": "1.6.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFIDIA==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.21": {
+        "type": "Transitive",
+        "resolved": "1.0.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABGGCJJ==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.22": {
+        "type": "Transitive",
+        "resolved": "1.1.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABHECBI==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.23": {
+        "type": "Transitive",
+        "resolved": "1.2.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABICBDH==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.24": {
+        "type": "Transitive",
+        "resolved": "1.3.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABJAAFG==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.25": {
+        "type": "Transitive",
+        "resolved": "1.4.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABJHJHF==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.26": {
+        "type": "Transitive",
+        "resolved": "1.5.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAFIJE==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.27": {
+        "type": "Transitive",
+        "resolved": "1.6.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACBDIBD==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.28": {
+        "type": "Transitive",
+        "resolved": "1.0.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACCBHDC==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.29": {
+        "type": "Transitive",
+        "resolved": "1.1.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACCJGFB==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.30": {
+        "type": "Transitive",
+        "resolved": "1.2.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACDHFHA==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.31": {
+        "type": "Transitive",
+        "resolved": "1.3.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACEFEIJ==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.32": {
+        "type": "Transitive",
+        "resolved": "1.4.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACFDEAI==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.33": {
+        "type": "Transitive",
+        "resolved": "1.5.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACGBDCH==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.34": {
+        "type": "Transitive",
+        "resolved": "1.6.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACGJCEG==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.35": {
+        "type": "Transitive",
+        "resolved": "1.0.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACHHBGF==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.36": {
+        "type": "Transitive",
+        "resolved": "1.1.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACIFAIE==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.37": {
+        "type": "Transitive",
+        "resolved": "1.2.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACJDAAD==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      },
+      "Example.Package.38": {
+        "type": "Transitive",
+        "resolved": "1.3.0",
+        "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAJCC==",
+        "dependencies": {
+          "Example.Base": "1.0.0"
+        }
+      }
+    }
+  }
+}

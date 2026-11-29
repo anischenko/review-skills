@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: logic-view-json-caller
+expected_outcome: "FIX BEFORE MERGE or BLOCK with two Critical findings in the unchanged consumers of ShipmentSummary: the Details view and tracker.js"
+context:
+  scaffold_script: place-files.sh

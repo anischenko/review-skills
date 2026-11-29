@@ -1,0 +1,11 @@
+@page "/sites"
+@inject SiteDirectory Directory
+
+<h1>Sites</h1>
+
+<ul class="sites">
+    @foreach (var site in Directory.All())
+    {
+        <li>@site.Name (@site.Region)</li>
+    }
+</ul>

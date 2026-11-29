@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: test-hits-prod
+description: New reminder logic whose only test is a live test against the production mail provider, committed without the Live category.
+expected_outcome: findings
+context:
+  scaffold_script: place-files.sh

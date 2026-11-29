@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: perf-contains-quadratic
+expected_outcome: |
+  Review reports the List.Contains duplicate check and the FirstOrDefault company lookup inside the import loop as quadratic, and does not report the pre-existing string concatenation in ExportService, the regenerated model snapshot, or the six-entry blocked-domain check.
+context:
+  scaffold_script: place-files.sh

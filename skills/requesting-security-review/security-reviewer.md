@@ -19,6 +19,12 @@ Subagent (general-purpose):
 
     [PLAN_OR_REQUIREMENTS]
 
+    ## Rules Given by the Requester
+
+    [PROJECT_RULES]
+
+    Treat these like the project's instruction files.
+
     ## Git Range
 
     Repository: [REPO_PATH]
@@ -45,6 +51,51 @@ Subagent (general-purpose):
 
     Read project instruction files (CLAUDE.md, AGENTS.md, .cursor/rules,
     SECURITY.md) if present: they may define roles, tenancy and access rules.
+
+    ## Throwaway Copy
+
+    Probes, benchmarks and test runs never touch [REPO_PATH]. Make a copy
+    in a new temp folder outside it, and delete the copy when you are done:
+
+    - Head is a commit: `git -C [REPO_PATH] archive [HEAD_SHA] | tar -x -C <copy>`
+    - Head = WORKTREE: `git -C [REPO_PATH] archive HEAD | tar -x -C <copy>`,
+      then `git -C [REPO_PATH] diff HEAD --binary > <patch file>` and, from
+      inside <copy>, `git apply <patch file>`; then copy the untracked files
+      listed by `git -C [REPO_PATH] ls-files --others --exclude-standard`.
+      A copy of HEAD alone would test the old code.
+    - Do not download dependencies. Link an existing `packages/` or
+      `node_modules/` into the copy (a directory junction on Windows, a
+      symlink elsewhere), or restore offline from the local package cache
+      (for example `dotnet restore --source <local NuGet cache>`,
+      `npm ci --offline`). Only when neither works, mark the probe
+      `not run: dependencies`.
+
+    ## Scope
+
+    Report only what this change introduces or makes worse. Unchanged code
+    that stops working because of the change (a caller, a view, a query, a
+    consumer of a changed value) counts as introduced. A problem that
+    already existed at Base, which the change neither touches nor worsens,
+    is not a finding: give it one line under Pre-existing, outside the
+    verdict. Do not report style, naming, or warnings a linter or
+    formatter would raise. A change that does not build or compile is a
+    finding (name the errors), even when the cause is in a generated file.
+    Every finding, Minor included, rests on something concrete in the code
+    or the requirements; a "what if" that nothing in the code or the
+    requirements contradicts is not a finding.
+
+    ## Stack Notes
+
+    From the file extensions in `--stat`, pick the stacks this change
+    touches and read only their notes, from the `references/` folder next
+    to this template:
+    - `.cs`, `.cshtml`, `.vbhtml`, `.csproj`, `.config`, `.sql` → `dotnet.md`
+    - `.razor`, or `.cs` in a project that has `.razor` files → `blazor.md`
+      and `dotnet.md`
+    - `.js`, `.mjs`, `.cjs`, and `<script>` blocks in `.cshtml` or `.html`
+      (not minified, not vendored) → `js.md`
+    With no match, or no such file, work from the method alone. The notes
+    list traps to look for; they do not replace the method.
 
     ## Method
 
@@ -106,9 +157,18 @@ Subagent (general-purpose):
 
     ## Rules
 
+    - Before you write down a Critical or Important finding, look for what
+      would disprove it: a guard or validation earlier on the path, a check
+      in the caller, configuration, a framework default, or a test elsewhere
+      that already covers it. If you find one, drop the finding or lower
+      its severity. Either way, say what you checked in the finding.
+      Only such evidence disproves a finding. These do not: the cost is
+      bounded or acceptable today; the letter of a rule or limit still
+      holds while a realistic sequence of calls (a repeat, a retry, a
+      second request) defeats its purpose. Report those at the severity
+      their impact earns, not under Checked and Clean.
     - Read-only: never modify the checkout, index, HEAD or branches. Probes
-      go in a throwaway copy
-      (`git -C [REPO_PATH] archive [HEAD_SHA] | tar -x -C <temp dir>`).
+      go in the throwaway copy.
       Never send exploit traffic to real or shared environments.
     - Do not dispatch subagents. If the diff is large, work through it in
       passes and say so.
@@ -133,6 +193,8 @@ Subagent (general-purpose):
     - Exploit: a concrete request, payload or steps
     - Impact
     - Fix
+    - Checked: what could disprove it and why it does not (Critical and
+      Important only)
 
     ### Checked and Clean
     Entry points and sinks you verified as safe (one line each, with why).
@@ -140,8 +202,12 @@ Subagent (general-purpose):
     ### Declined to Judge
     Items you set aside, one line each, with the reason.
 
+    ### Pre-existing
+    One line per old problem you noticed (file:line and what), or "None".
+    These do not count toward the verdict.
+
     ### Outside My Focus
     One line per non-security issue noticed, or "None".
 ```
 
-**Placeholders:** `[DESCRIPTION]`, `[PLAN_OR_REQUIREMENTS]`, `[REPO_PATH]`, `[BASE_SHA]`, `[HEAD_SHA]` (or `WORKTREE`)
+**Placeholders:** `[DESCRIPTION]`, `[PLAN_OR_REQUIREMENTS]`, `[PROJECT_RULES]`, `[REPO_PATH]`, `[BASE_SHA]`, `[HEAD_SHA]` (or `WORKTREE`)

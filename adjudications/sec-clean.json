@@ -1,0 +1,13 @@
+{
+  "case": "sec-clean",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "components/pages/noteedit.razor",
+      "line": 19,
+      "title": "NoteEdit.razor does not compile: form components are unresolved",
+      "verdict": "real",
+      "reason": "I built a copy of HEAD and got RZ9991 errors at NoteEdit.razor lines 19 and 23 plus RZ10012 warnings for EditForm and the input components, because _Imports.razor lacks the Components.Forms using."
+    }
+  ]
+}

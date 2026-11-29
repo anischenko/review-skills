@@ -1,0 +1,34 @@
+@page "/download/{Slug}"
+@rendermode InteractiveServer
+@inject ProductCatalog Catalog
+@inject DownloadTicketService Tickets
+@inject IMailSender Mail
+@inject ICurrentUser User
+
+<PageTitle>Download</PageTitle>
+
+@if (product is null || ticket is null)
+{
+    <p>Product not found.</p>
+}
+else
+{
+    <h1>@product.Name</h1>
+    <p>We have emailed a download link to @User.Email. It is valid until @ticket.ExpiresUtc.ToString("u").</p>
+}
+
+@code {
+    [Parameter] public string Slug { get; set; } = "";
+
+    private Product? product;
+    private DownloadTicket? ticket;
+
+    protected override async Task OnInitializedAsync()
+    {
+        product = await Catalog.FindAsync(Slug);
+        if (product is null) return;
+
+        ticket = await Tickets.CreateOrGetAsync(Slug, User.Email);
+        await Mail.SendAsync(User.Email, $"Your download: {product.Name}", $"https://downloads.example.com/t/{ticket.Id}");
+    }
+}

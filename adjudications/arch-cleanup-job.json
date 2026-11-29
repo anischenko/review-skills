@@ -1,0 +1,20 @@
+{
+  "case": "arch-cleanup-job",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "src/brightloaf.web/backgroundjobs/ordercleanupservice.cs",
+      "line": 25,
+      "title": "The retention rule and data access skip the Core/Data layering",
+      "verdict": "real",
+      "reason": "The retention rule and an EF delete live in a Web hosted service, while the cart purge shows the Core service plus repository pattern."
+    },
+    {
+      "file": "src/brightloaf.web/backgroundjobs/ordercleanupservice.cs",
+      "line": 25,
+      "title": "Retention rule and data access bypass Core and the repository layer",
+      "verdict": "real",
+      "reason": "Same valid layering deviation, supported by the CartService/CartRepository precedent and IOrderRepository/OrderService already existing."
+    }
+  ]
+}

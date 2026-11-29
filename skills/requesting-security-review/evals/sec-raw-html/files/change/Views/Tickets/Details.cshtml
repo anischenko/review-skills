@@ -1,0 +1,21 @@
+@model Pinecrest.Support.Web.Models.Ticket
+@{
+    ViewData["Title"] = "Ticket #" + Model.Id;
+}
+<partial name="_TicketHeader" model="Model" />
+
+<section class="comments">
+@foreach (var comment in Model.Comments.OrderBy(c => c.PostedAt))
+{
+    <article class="comment">
+        <header><strong>@comment.AuthorName</strong> <small>@comment.PostedAt.ToString("yyyy-MM-dd HH:mm")</small></header>
+        <div class="comment-body">@Html.Raw(comment.Body.Replace("\n", "<br />"))</div>
+    </article>
+}
+</section>
+
+<form asp-action="AddComment" asp-route-id="@Model.Id" method="post">
+    <textarea name="body" class="form-control" maxlength="4000" required></textarea>
+    <button type="submit" class="btn btn-primary">Add comment</button>
+</form>
+<a asp-action="Index">Back to tickets</a>

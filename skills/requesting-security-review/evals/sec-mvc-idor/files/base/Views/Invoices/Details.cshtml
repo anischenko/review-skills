@@ -1,0 +1,11 @@
+@model Brightleaf.Billing.Web.Models.Invoice
+@{
+    ViewBag.Title = "Invoice " + Model.Number;
+}
+<h2>Invoice @Model.Number</h2>
+<dl class="dl-horizontal">
+    <dt>Issued</dt><dd>@Model.IssuedOn.ToString("yyyy-MM-dd")</dd>
+    <dt>Total</dt><dd>@Model.Total.ToString("C")</dd>
+    <dt>Status</dt><dd>@(Model.IsPaid ? "Paid" : "Open")</dd>
+</dl>
+@Html.ActionLink("Back to invoices", "Index")

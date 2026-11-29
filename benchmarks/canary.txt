@@ -1,0 +1,8 @@
+logic-js-coercion
+perf-contains-quadratic
+sec-mvc-idor
+arch-rule-violation
+test-tautological-xunit
+test-trivia
+orch-full-adaptive
+logic-blazor-prerender

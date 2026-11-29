@@ -1,0 +1,12 @@
+{
+  "name": "pebblecup-stats",
+  "version": "1.3.0",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

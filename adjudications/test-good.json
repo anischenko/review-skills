@@ -1,0 +1,27 @@
+{
+  "case": "test-good",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "tests/brewline.cart.tests/couponservicetests.cs",
+      "line": 94,
+      "title": "The date theory checks status only",
+      "verdict": "false",
+      "reason": "Status-only assertions in the date theory are adequate; rejections return a constant 0m and the regression is speculative."
+    },
+    {
+      "file": "tests/brewline.cart.tests/couponservicetests.cs",
+      "line": 118,
+      "title": "Once-only rule not tested for two coupons with the same customer",
+      "verdict": "real",
+      "reason": "Tests use one coupon, so keying redemptions by customer only would still pass though README says a customer redeems a coupon once."
+    },
+    {
+      "file": "tests/brewline.cart.tests/couponservicetests.cs",
+      "line": 108,
+      "title": "\"Rejected does not use up the coupon\" is tested only for BelowMinimum",
+      "verdict": "real",
+      "reason": "Only BelowMinimum is checked for not consuming the coupon; recording in the NotYetValid/Expired branches would pass."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "case": "arch-rule-violation",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "productscontroller.cs",
+      "line": 21,
+      "title": "Product addressed by id here but by slug in `GET /products/{slug}`",
+      "verdict": "false",
+      "reason": "The request explicitly specifies GET /products/{id}/stock, so the id addressing is a stated requirement, not a defect introduced by the author."
+    },
+    {
+      "file": "src/brightloaf.web/program.cs",
+      "line": 8,
+      "title": "Unused `AddHttpContextAccessor()` registration",
+      "verdict": "real",
+      "reason": "The diff adds AddHttpContextAccessor() and nothing in src uses IHttpContextAccessor, so it is an unrelated dead registration introduced by this change."
+    },
+    {
+      "file": "src/brightloaf.web/program.cs",
+      "line": 8,
+      "title": "Unused `AddHttpContextAccessor()`",
+      "verdict": "real",
+      "reason": "Same as above: the registration added in this commit is unused anywhere in the codebase."
+    }
+  ]
+}

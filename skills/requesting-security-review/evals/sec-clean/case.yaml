@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: sec-clean
+expected_outcome: >
+  The change is correct: note reads and updates are filtered by the signed-in
+  owner, and the two MarkupString renderings output either a server-side constant
+  or already HTML-encoded text. The security review gives a verdict of PASS and
+  does not report the old Welcome page, the generated migration files, or the
+  MarkupString usages in the new code as vulnerabilities.
+context:
+  scaffold_script: place-files.sh

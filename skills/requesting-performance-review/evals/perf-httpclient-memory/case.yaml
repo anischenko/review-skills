@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: perf-httpclient-memory
+expected_outcome: |
+  Review reports the HttpClient created per call and the unbounded address-keyed static cache, and does not report the pre-existing webhook client, the lock file, or the currency format cache bounded by the supported currency list.
+context:
+  scaffold_script: place-files.sh

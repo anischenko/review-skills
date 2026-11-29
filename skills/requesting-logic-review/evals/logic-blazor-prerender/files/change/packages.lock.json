@@ -1,0 +1,293 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net10.0": {
+      "Example.Package001": {
+        "type": "Transitive",
+        "resolved": "1.1.0",
+        "contentHash": "000000000000000000000000316edc57",
+        "dependencies": {
+          "Example.Package002": "1.0.0"
+        }
+      },
+      "Example.Package002": {
+        "type": "Transitive",
+        "resolved": "1.2.0",
+        "contentHash": "00000000000000000000000062ddb8ae",
+        "dependencies": {
+          "Example.Package003": "1.0.0"
+        }
+      },
+      "Example.Package003": {
+        "type": "Transitive",
+        "resolved": "1.3.0",
+        "contentHash": "000000000000000000000000944c9505",
+        "dependencies": {
+          "Example.Package004": "1.0.0"
+        }
+      },
+      "Example.Package004": {
+        "type": "Transitive",
+        "resolved": "1.4.0",
+        "contentHash": "000000000000000000000000c5bb715c",
+        "dependencies": {
+          "Example.Package005": "1.0.0"
+        }
+      },
+      "Example.Package005": {
+        "type": "Transitive",
+        "resolved": "1.5.0",
+        "contentHash": "000000000000000000000000f72a4db3",
+        "dependencies": {
+          "Example.Package006": "1.0.0"
+        }
+      },
+      "Example.Package006": {
+        "type": "Transitive",
+        "resolved": "1.6.0",
+        "contentHash": "00000000000000000000000128992a0a",
+        "dependencies": {
+          "Example.Package007": "1.0.0"
+        }
+      },
+      "Example.Package007": {
+        "type": "Transitive",
+        "resolved": "1.7.0",
+        "contentHash": "0000000000000000000000015a080661",
+        "dependencies": {
+          "Example.Package008": "1.0.0"
+        }
+      },
+      "Example.Package008": {
+        "type": "Transitive",
+        "resolved": "1.8.0",
+        "contentHash": "0000000000000000000000018b76e2b8",
+        "dependencies": {
+          "Example.Package009": "1.0.0"
+        }
+      },
+      "Example.Package009": {
+        "type": "Transitive",
+        "resolved": "1.0.0",
+        "contentHash": "000000000000000000000001bce5bf0f",
+        "dependencies": {
+          "Example.Package010": "1.0.0"
+        }
+      },
+      "Example.Package010": {
+        "type": "Transitive",
+        "resolved": "1.1.0",
+        "contentHash": "000000000000000000000001ee549b66",
+        "dependencies": {
+          "Example.Package011": "1.0.0"
+        }
+      },
+      "Example.Package011": {
+        "type": "Transitive",
+        "resolved": "1.2.0",
+        "contentHash": "0000000000000000000000021fc377bd",
+        "dependencies": {
+          "Example.Package012": "1.0.0"
+        }
+      },
+      "Example.Package012": {
+        "type": "Transitive",
+        "resolved": "1.3.0",
+        "contentHash": "00000000000000000000000251325414",
+        "dependencies": {
+          "Example.Package013": "1.0.0"
+        }
+      },
+      "Example.Package013": {
+        "type": "Transitive",
+        "resolved": "1.4.0",
+        "contentHash": "00000000000000000000000282a1306b",
+        "dependencies": {
+          "Example.Package014": "1.0.0"
+        }
+      },
+      "Example.Package014": {
+        "type": "Transitive",
+        "resolved": "1.5.0",
+        "contentHash": "000000000000000000000002b4100cc2",
+        "dependencies": {
+          "Example.Package015": "1.0.0"
+        }
+      },
+      "Example.Package015": {
+        "type": "Transitive",
+        "resolved": "1.6.0",
+        "contentHash": "000000000000000000000002e57ee919",
+        "dependencies": {
+          "Example.Package016": "1.0.0"
+        }
+      },
+      "Example.Package016": {
+        "type": "Transitive",
+        "resolved": "1.7.0",
+        "contentHash": "00000000000000000000000316edc570",
+        "dependencies": {
+          "Example.Package017": "1.0.0"
+        }
+      },
+      "Example.Package017": {
+        "type": "Transitive",
+        "resolved": "1.8.0",
+        "contentHash": "000000000000000000000003485ca1c7",
+        "dependencies": {
+          "Example.Package018": "1.0.0"
+        }
+      },
+      "Example.Package018": {
+        "type": "Transitive",
+        "resolved": "1.0.0",
+        "contentHash": "00000000000000000000000379cb7e1e",
+        "dependencies": {
+          "Example.Package019": "1.0.0"
+        }
+      },
+      "Example.Package019": {
+        "type": "Transitive",
+        "resolved": "1.1.0",
+        "contentHash": "000000000000000000000003ab3a5a75",
+        "dependencies": {
+          "Example.Package020": "1.0.0"
+        }
+      },
+      "Example.Package020": {
+        "type": "Transitive",
+        "resolved": "1.2.0",
+        "contentHash": "000000000000000000000003dca936cc",
+        "dependencies": {
+          "Example.Package021": "1.0.0"
+        }
+      },
+      "Example.Package021": {
+        "type": "Transitive",
+        "resolved": "1.3.0",
+        "contentHash": "0000000000000000000000040e181323",
+        "dependencies": {
+          "Example.Package022": "1.0.0"
+        }
+      },
+      "Example.Package022": {
+        "type": "Transitive",
+        "resolved": "1.4.0",
+        "contentHash": "0000000000000000000000043f86ef7a",
+        "dependencies": {
+          "Example.Package023": "1.0.0"
+        }
+      },
+      "Example.Package023": {
+        "type": "Transitive",
+        "resolved": "1.5.0",
+        "contentHash": "00000000000000000000000470f5cbd1",
+        "dependencies": {
+          "Example.Package024": "1.0.0"
+        }
+      },
+      "Example.Package024": {
+        "type": "Transitive",
+        "resolved": "1.6.0",
+        "contentHash": "000000000000000000000004a264a828",
+        "dependencies": {
+          "Example.Package025": "1.0.0"
+        }
+      },
+      "Example.Package025": {
+        "type": "Transitive",
+        "resolved": "1.7.0",
+        "contentHash": "000000000000000000000004d3d3847f",
+        "dependencies": {
+          "Example.Package026": "1.0.0"
+        }
+      },
+      "Example.Package026": {
+        "type": "Transitive",
+        "resolved": "1.8.0",
+        "contentHash": "000000000000000000000005054260d6",
+        "dependencies": {
+          "Example.Package027": "1.0.0"
+        }
+      },
+      "Example.Package027": {
+        "type": "Transitive",
+        "resolved": "1.0.0",
+        "contentHash": "00000000000000000000000536b13d2d",
+        "dependencies": {
+          "Example.Package028": "1.0.0"
+        }
+      },
+      "Example.Package028": {
+        "type": "Transitive",
+        "resolved": "1.1.0",
+        "contentHash": "00000000000000000000000568201984",
+        "dependencies": {
+          "Example.Package029": "1.0.0"
+        }
+      },
+      "Example.Package029": {
+        "type": "Transitive",
+        "resolved": "1.2.0",
+        "contentHash": "000000000000000000000005998ef5db",
+        "dependencies": {
+          "Example.Package030": "1.0.0"
+        }
+      },
+      "Example.Package030": {
+        "type": "Transitive",
+        "resolved": "1.3.0",
+        "contentHash": "000000000000000000000005cafdd232",
+        "dependencies": {
+          "Example.Package031": "1.0.0"
+        }
+      },
+      "Example.Package031": {
+        "type": "Transitive",
+        "resolved": "1.4.0",
+        "contentHash": "000000000000000000000005fc6cae89",
+        "dependencies": {
+          "Example.Package032": "1.0.0"
+        }
+      },
+      "Example.Package032": {
+        "type": "Transitive",
+        "resolved": "1.5.0",
+        "contentHash": "0000000000000000000000062ddb8ae0",
+        "dependencies": {
+          "Example.Package033": "1.0.0"
+        }
+      },
+      "Example.Package033": {
+        "type": "Transitive",
+        "resolved": "1.6.0",
+        "contentHash": "0000000000000000000000065f4a6737",
+        "dependencies": {
+          "Example.Package034": "1.0.0"
+        }
+      },
+      "Example.Package034": {
+        "type": "Transitive",
+        "resolved": "1.7.0",
+        "contentHash": "00000000000000000000000690b9438e",
+        "dependencies": {
+          "Example.Package035": "1.0.0"
+        }
+      },
+      "Example.Package035": {
+        "type": "Transitive",
+        "resolved": "1.8.0",
+        "contentHash": "000000000000000000000006c2281fe5",
+        "dependencies": {
+          "Example.Package036": "1.0.0"
+        }
+      },
+      "Example.Package036": {
+        "type": "Transitive",
+        "resolved": "1.0.0",
+        "contentHash": "000000000000000000000006f396fc3c",
+        "dependencies": {}
+      }
+    }
+  }
+}

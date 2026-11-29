@@ -1,0 +1,62 @@
+{
+  "case": "perf-contains-quadratic",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "services/contactimportservice.cs",
+      "line": 61,
+      "title": "All inserts in one `SaveChangesAsync`: 200k tracked entities, about 4,800 batches, one long transaction",
+      "verdict": "real",
+      "reason": "Adding 200k tracked entities and saving in one call is a genuine scalability risk against the 100s gateway timeout."
+    },
+    {
+      "file": "services/contactimportservice.cs",
+      "line": 30,
+      "title": "Whole-table loads of all contact emails and all companies on every upload",
+      "verdict": "real",
+      "reason": "Loading all 600k emails and all companies per upload is a real memory and latency cost introduced by the new endpoint, though secondary."
+    },
+    {
+      "file": "services/contactimportservice.cs",
+      "line": 30,
+      "title": "Full-table load of every contact email (and every company) into memory per import",
+      "verdict": "real",
+      "reason": "Same whole-table email load; real memory cost per upload."
+    },
+    {
+      "file": "services/contactimportservice.cs",
+      "line": 72,
+      "title": "One `SaveChangesAsync` for 120k-200k inserted entities, in one transaction",
+      "verdict": "real",
+      "reason": "A single SaveChanges for 120k-200k entities in one transaction is a real timeout and lock risk introduced here."
+    },
+    {
+      "file": "services/contactimportservice.cs",
+      "line": 79,
+      "title": "Synchronous reads of the request body on the request path",
+      "verdict": "real",
+      "reason": "Synchronous ReadLine on the request body is disallowed by default in Kestrel (throws) and blocks threads, so it is a real defect on this path."
+    },
+    {
+      "file": "services/contactimportservice.cs",
+      "line": 77,
+      "title": "The request body is read with synchronous I/O",
+      "verdict": "real",
+      "reason": "The endpoint wraps request.Body in a StreamReader and ParseRows calls synchronous ReadLine, which throws under Kestrel's default AllowSynchronousIO=false, so the endpoint fails (and it would block threads otherwise)."
+    },
+    {
+      "file": "services/contactimportservice.cs",
+      "line": 30,
+      "title": "All contact emails load into memory on every import",
+      "verdict": "real",
+      "reason": "Every import materialises all ~600k emails into a List<string> (tens of MB, LOH allocation) that grows with the table, which is a genuine memory cost introduced by this code."
+    },
+    {
+      "file": "services/contactimportservice.cs",
+      "line": 62,
+      "title": "Up to 200k inserts go through one EF `SaveChanges` in one transaction",
+      "verdict": "real",
+      "reason": "Tracking and saving up to 200k Contact entities in a single SaveChanges means thousands of batched round trips, a huge change tracker and likely lock escalation, a real risk against the 100 second gateway timeout."
+    }
+  ]
+}

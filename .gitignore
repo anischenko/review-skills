@@ -19,3 +19,6 @@ private-evals/
 # Python
 __pycache__/
 *.pyc
+
+# Crash dumps from Git Bash tools
+*.stackdump

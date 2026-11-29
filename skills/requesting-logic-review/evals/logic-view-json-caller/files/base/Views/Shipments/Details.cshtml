@@ -1,0 +1,21 @@
+@model Harbourline.Tracking.Models.ShipmentSummary
+@{
+    ViewBag.Title = "Shipment " + Model.Reference;
+}
+
+<h2>@Model.Reference</h2>
+
+<dl class="dl-horizontal">
+    <dt>@Html.DisplayNameFor(m => m.Status)</dt>
+    <dd>@Html.DisplayFor(m => m.Status)</dd>
+    <dt>Weight (kg)</dt>
+    <dd>@Html.DisplayFor(m => m.WeightKg)</dd>
+    <dt>Created</dt>
+    <dd>@Model.CreatedUtc.ToString("yyyy-MM-dd HH:mm") UTC</dd>
+</dl>
+
+<div id="tracker" data-summary-url="@Url.Action("Summary", new { id = Model.Id })"></div>
+
+@section scripts {
+    <script src="~/Scripts/shipments/tracker.js"></script>
+}

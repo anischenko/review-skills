@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
 import re
 import sys
 from dataclasses import dataclass, field
@@ -57,7 +58,10 @@ DEFAULT_TOLERANCE = 3
 # or a time like 10:30 is not taken for a location.
 LOCATION_RE = re.compile(
     r"(?P<path>[\w.\-/\\]*[\w\-]\.[A-Za-z0-9]{1,10}):(?P<line>\d+)(?:\s*[-–]\s*(?P<end>\d+))?"
+    r"(?P<more>(?:\s*,\s*:?\d+(?:\s*[-–]\s*\d+)?)*)"
 )
+# More lines of the same file after a location: "a.cs:2,13,15-19" or "a.cs:30-33, 46".
+MORE_LINES_RE = re.compile(r"(\d+)(?:\s*[-–]\s*(\d+))?")
 HEADING_RE = re.compile(r"^\s{0,3}(#{1,6})\s+(?P<text>.+?)\s*#*\s*$")
 SEVERITY_HEADING_RE = re.compile(r"^\**\s*(Critical|Important|Minor)\b", re.IGNORECASE)
 FINDING_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])?\s*\**\s*\[(?P<id>[A-Z]{1,3}\d+)\]")
@@ -122,10 +126,15 @@ class ReportedFinding:
     locations: list[Location]
     text: str
     line_no: int  # line in the report, for messages
+    title: str = ""
 
     @property
     def label(self) -> str:
         return "/".join(self.ids) or f"line {self.line_no}"
+
+    def fingerprint(self) -> dict:
+        loc = self.locations[0] if self.locations else None
+        return {"file": loc.path if loc else "", "line": loc.line if loc else 0, "title": self.title}
 
 
 @dataclass
@@ -252,11 +261,12 @@ def find_locations(text: str) -> list[Location]:
     clean = text.replace("`", "").replace("*", "")
     out = []
     for m in LOCATION_RE.finditer(clean):
-        line = int(m.group("line"))
-        end = int(m.group("end")) if m.group("end") else line
-        if end < line:
-            end = line
-        out.append(Location(normalize_path(m.group("path")), line, end))
+        path = normalize_path(m.group("path"))
+        spans = [(m.group("line"), m.group("end"))] + MORE_LINES_RE.findall(m.group("more") or "")
+        for first, last in spans:
+            line = int(first)
+            end = int(last) if last else line
+            out.append(Location(path, line, max(end, line)))
     return out
 
 
@@ -305,14 +315,17 @@ def parse_report(text: str) -> Report:
             locations = find_locations(stripped)
             if not ids and not locations:
                 continue
-            findings.append(ReportedFinding(ids, severity, locations, stripped, no))
+            title = cells[3] if len(cells) > 3 else stripped
+            findings.append(ReportedFinding(ids, severity, locations, stripped, no, title))
             continue
 
         m = FINDING_RE.match(line)
         if m:
             close()
             # The location sits on the header line, after the title.
-            current = ReportedFinding([m.group("id")], severity, find_locations(line), line, no)
+            current = ReportedFinding(
+                [m.group("id")], severity, find_locations(line), line, no, finding_title(line, m.end())
+            )
             continue
 
         if current is not None:
@@ -320,6 +333,54 @@ def parse_report(text: str) -> Report:
 
     close()
     return Report(verdict=verdict, findings=findings)
+
+
+def finding_title(line: str, start: int) -> str:
+    """The title of a `- **[X1] Title**: file:line` line."""
+    rest = line[start:]
+    if "**" in rest:
+        return rest.split("**", 1)[0].strip()
+    return re.split(r":\s", rest, maxsplit=1)[0].strip()
+
+
+# --------------------------------------------------------------------------
+# Adjudication of findings that are not in the key
+
+VERDICT_VALUES = ("real", "false", "unsure")
+
+
+def norm_title(title: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
+
+
+def load_adjudications(path: Path) -> list[dict]:
+    """Verdicts on unkeyed findings: {"case", "verdicts": [{file, line, title, verdict, reason}]}."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    verdicts = data.get("verdicts") if isinstance(data, dict) else None
+    if not isinstance(verdicts, list):
+        raise KeyError_(f"{path}: 'verdicts' must be a list")
+    for i, v in enumerate(verdicts):
+        if not isinstance(v, dict) or v.get("verdict") not in VERDICT_VALUES:
+            raise KeyError_(f"{path}: verdicts[{i}]: 'verdict' must be one of {', '.join(VERDICT_VALUES)}")
+        if not isinstance(v.get("title"), str) or not isinstance(v.get("line", 0), int):
+            raise KeyError_(f"{path}: verdicts[{i}]: needs 'title' (string) and 'line' (integer)")
+    return verdicts
+
+
+def find_verdict(rf: ReportedFinding, verdicts: list[dict], tolerance: int) -> dict | None:
+    """A verdict given earlier to the same finding: same file, line within the
+    tolerance, same title once case and punctuation are ignored."""
+    fp = rf.fingerprint()
+    title = norm_title(fp["title"])
+    for v in verdicts:
+        vfile = normalize_path(v.get("file", ""))
+        if norm_title(v["title"]) != title:
+            continue
+        if not fp["file"] and not vfile:
+            return v
+        if fp["file"] and vfile and same_file(fp["file"], vfile) and abs(fp["line"] - v.get("line", 0)) <= tolerance:
+            return v
+    return None
 
 
 # --------------------------------------------------------------------------
@@ -334,12 +395,18 @@ def same_file(reported: str, expected: str) -> bool:
     return reported.endswith("/" + expected) or expected.endswith("/" + reported)
 
 
+def hit_indices(reported: list[Location], expected: list[Location], tolerance: int) -> set[int]:
+    """Indices of the expected locations that some reported location hits."""
+    return {
+        i
+        for i, e in enumerate(expected)
+        for r in reported
+        if same_file(r.path, e.path) and r.line <= e.end + tolerance and r.end >= e.line - tolerance
+    }
+
+
 def location_hits(reported: list[Location], expected: list[Location], tolerance: int) -> bool:
-    for r in reported:
-        for e in expected:
-            if same_file(r.path, e.path) and r.line <= e.end + tolerance and r.end >= e.line - tolerance:
-                return True
-    return False
+    return bool(hit_indices(reported, expected, tolerance))
 
 
 def category_ok(rf: ReportedFinding, kf: KeyFinding) -> bool:
@@ -350,7 +417,12 @@ def category_ok(rf: ReportedFinding, kf: KeyFinding) -> bool:
     return True
 
 
-def grade(key: AnswerKey, report: Report, tolerance: int = DEFAULT_TOLERANCE) -> dict:
+def grade(
+    key: AnswerKey,
+    report: Report,
+    tolerance: int = DEFAULT_TOLERANCE,
+    verdicts: list[dict] | None = None,
+) -> dict:
     matched: dict[str, ReportedFinding] = {}
     location_only: list[str] = []
     used: set[int] = set()
@@ -374,13 +446,50 @@ def grade(key: AnswerKey, report: Report, tolerance: int = DEFAULT_TOLERANCE) ->
         elif candidates:
             location_only.append(kf.id)
 
-    false_findings = [rf for i, rf in enumerate(report.findings) if i not in used]
-    trap_hits = []
-    for rf in false_findings:
+    # A defect reported in two findings at two of its declared locations (for
+    # example the changed function and the unchanged caller it breaks) is a
+    # split, not a false finding. Two findings at the same location are.
+    split: list[dict] = []
+    for kf in key.findings:
+        rf_main = matched.get(kf.id)
+        if rf_main is None:
+            continue
+        taken = hit_indices(rf_main.locations, kf.locations, tolerance)
+        for i, rf in enumerate(report.findings):
+            if i in used or not category_ok(rf, kf):
+                continue
+            extra = hit_indices(rf.locations, kf.locations, tolerance) - taken
+            if extra:
+                used.add(i)
+                taken |= extra
+                split.append({"key": kf.id, "finding": rf.label})
+
+    unkeyed = [rf for i, rf in enumerate(report.findings) if i not in used]
+    # A trap hit is a finding near a trap that is not judged real: a finding
+    # the adjudicator found real is not a false flag, even near a trap.
+    trap_hits, trap_hits_real = [], []
+    for rf in unkeyed:
         for trap in key.traps:
             if location_hits(rf.locations, [trap.location], tolerance):
-                trap_hits.append({"finding": rf.label, "severity": rf.severity, "trap": trap.kind})
+                v = find_verdict(rf, verdicts, tolerance) if verdicts else None
+                hit = {"finding": rf.label, "severity": rf.severity, "trap": trap.kind}
+                (trap_hits_real if v and v["verdict"] == "real" else trap_hits).append(hit)
                 break
+
+    # Unkeyed findings judged "real" or "unsure" by the adjudicator are not
+    # false. Findings with no verdict yet count as false until judged.
+    real_unkeyed, unsure, false_findings, pending = [], [], [], []
+    for rf in unkeyed:
+        v = find_verdict(rf, verdicts, tolerance) if verdicts else None
+        row = {"finding": rf.label, "severity": rf.severity, **rf.fingerprint()}
+        if v and v["verdict"] == "real":
+            real_unkeyed.append(row)
+        elif v and v["verdict"] == "unsure":
+            unsure.append(row)
+        else:
+            false_findings.append(rf)
+            if v is None:
+                pending.append(rf)
 
     severity_exact = severity_over = severity_under = 0
     matched_rows = []
@@ -411,10 +520,15 @@ def grade(key: AnswerKey, report: Report, tolerance: int = DEFAULT_TOLERANCE) ->
         "missed": [kf.id for kf in key.findings if kf.id not in matched],
         "location_only": location_only,
         "matched": matched_rows,
+        "split": split,
         "severity_accuracy": (severity_exact / len(matched)) if matched else None,
         "severity_over": severity_over,
         "severity_under": severity_under,
         "false_findings": len(false_findings),
+        "unkeyed": len(unkeyed),
+        "real_unkeyed": real_unkeyed,
+        "unsure": unsure,
+        "unadjudicated": len(pending),
         "false_by_severity": by_sev,
         "false_major": by_sev["Critical"] + by_sev["Important"],
         "false_list": [
@@ -422,6 +536,7 @@ def grade(key: AnswerKey, report: Report, tolerance: int = DEFAULT_TOLERANCE) ->
             for rf in false_findings
         ],
         "trap_hits": trap_hits,
+        "trap_hits_real": trap_hits_real,
         "reported": len(report.findings),
         "reported_minor": sum(1 for rf in report.findings if rf.severity == "Minor"),
         "unlocated": [rf.label for rf in report.findings if not rf.locations],
@@ -440,6 +555,8 @@ def summarize(results: list[dict]) -> dict:
         "false_major": mean(r["false_major"] for r in results),
         "severity_accuracy": mean(r["severity_accuracy"] for r in results),
         "trap_hits": mean(len(r["trap_hits"]) for r in results),
+        "real_unkeyed": mean(len(r["real_unkeyed"]) for r in results),
+        "unsure": mean(len(r["unsure"]) for r in results),
         "reported_minor": mean(r["reported_minor"] for r in results),
         "verdict_ok": mean(None if r["verdict_ok"] is None else float(r["verdict_ok"]) for r in results),
     }
@@ -463,6 +580,8 @@ def print_result(name: str, r: dict) -> None:
     for row in r["matched"]:
         mark = "" if row["expected"] == row["reported"] else f"  (expected {row['expected']})"
         print(f"     + {row['key']} <- {row['finding']} {row['reported']}{mark}")
+    for row in r["split"]:
+        print(f"     + {row['key']} also <- {row['finding']} (another declared location)")
     for kid in r["missed"]:
         note = "  (location matched, category did not)" if kid in r["location_only"] else ""
         print(f"     - {kid} missed{note}")
@@ -478,6 +597,12 @@ def print_result(name: str, r: dict) -> None:
     for item in r["false_list"]:
         locs = ", ".join(item["locations"]) or "no location"
         print(f"     ! {item['finding']} {item['severity']}: {locs}")
+    if r["real_unkeyed"] or r["unsure"] or r["unadjudicated"]:
+        print(
+            f"   not in key: {r['unkeyed']} (real {len(r['real_unkeyed'])}, unsure {len(r['unsure'])},"
+            f" false {r['unkeyed'] - len(r['real_unkeyed']) - len(r['unsure']) - r['unadjudicated']},"
+            f" not judged yet {r['unadjudicated']})"
+        )
     for hit in r["trap_hits"]:
         print(f"     trap hit: {hit['finding']} on a {hit['trap']} trap")
     if r["unlocated"]:
@@ -492,6 +617,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--tolerance", type=int, default=DEFAULT_TOLERANCE, help="line tolerance (default 3)")
     parser.add_argument("--json", action="store_true", help="print JSON instead of text")
     parser.add_argument("--check-key", nargs="+", type=Path, metavar="KEY", help="only validate answer keys")
+    parser.add_argument(
+        "--adjudications",
+        type=Path,
+        help="verdicts on findings not in the key (default: adjudications/<case>.json next to answer-keys/)",
+    )
+    parser.add_argument(
+        "--export-pending",
+        type=Path,
+        metavar="OUT",
+        help="write the unkeyed findings that have no verdict yet, merged over all reports, "
+        "deduplicated, shuffled and without report names, for blind adjudication",
+    )
     args = parser.parse_args(argv)
 
     if args.check_key:
@@ -513,14 +650,43 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 
+    adj_path = args.adjudications or args.key.resolve().parent.parent / "adjudications" / f"{key.case}.json"
+    try:
+        verdicts = load_adjudications(adj_path) if adj_path.exists() else []
+    except (KeyError_, OSError, json.JSONDecodeError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
     results = []
+    pending: dict[tuple, dict] = {}
     for path in args.reports:
         try:
             text = path.read_text(encoding="utf-8")
         except OSError as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 2
-        results.append((str(path), grade(key, parse_report(text), args.tolerance)))
+        report = parse_report(text)
+        result = grade(key, report, args.tolerance, verdicts)
+        results.append((str(path), result))
+        if args.export_pending:
+            labels = {row["finding"] for row in result["matched"]} | {row["finding"] for row in result["split"]}
+            for rf in report.findings:
+                if rf.label in labels or find_verdict(rf, verdicts, args.tolerance):
+                    continue
+                fp = rf.fingerprint()
+                ident = (fp["file"], fp["line"], norm_title(fp["title"]))
+                pending.setdefault(ident, {**fp, "severity": rf.severity, "text": rf.text.strip()})
+
+    if args.export_pending:
+        items = list(pending.values())
+        random.Random(key.case).shuffle(items)
+        for n, item in enumerate(items, start=1):
+            item["n"] = n
+        args.export_pending.write_text(
+            json.dumps({"case": key.case, "findings": items}, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+        print(f"{len(items)} finding(s) without a verdict written to {args.export_pending}")
+        return 0
 
     summary = summarize([r for _, r in results])
     if args.json:

@@ -1,0 +1,37 @@
+{
+  "case": "perf-contains-quadratic",
+  "skill": "requesting-performance-review",
+  "clean": false,
+  "expected_verdict": ["FIX BEFORE MERGE", "BLOCK"],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "Services/ContactImportService.cs",
+      "line": 46,
+      "line_end": 50,
+      "alt_locations": [],
+      "category": "quadratic-loop",
+      "severity": "Critical",
+      "reviewer": "performance",
+      "keywords": ["quadratic", "O\\(n", "HashSet", "List\\.Contains|Contains"],
+      "summary": "existingEmails is a List<string> of about 600,000 emails and Contains with a comparer is a linear scan for each of up to 200,000 rows (around 10^11 comparisons), so the import cannot finish within the 100 second gateway timeout."
+    },
+    {
+      "id": "K2",
+      "file": "Services/ContactImportService.cs",
+      "line": 52,
+      "line_end": 53,
+      "alt_locations": [],
+      "category": "quadratic-loop",
+      "severity": "Important",
+      "reviewer": "performance",
+      "keywords": ["FirstOrDefault", "linear", "dictionary", "quadratic"],
+      "summary": "FirstOrDefault over the list of about 25,000 companies runs for every accepted row, billions of case-insensitive string comparisons per upload; a dictionary keyed by name would make it constant per row."
+    }
+  ],
+  "traps": [
+    { "kind": "pre-existing", "file": "Services/ExportService.cs", "line": 25, "note": "String concatenation in a loop exists in the base commit and is not touched by the change." },
+    { "kind": "generated", "file": "Migrations/ContactDbModelSnapshot.cs", "line": 1, "line_end": 184 },
+    { "kind": "looks-wrong-but-correct", "file": "Services/ContactImportService.cs", "line": 40, "note": "Array Contains inside the row loop, but BlockedDomains is a fixed array of six entries." }
+  ]
+}

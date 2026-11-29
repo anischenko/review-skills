@@ -1,0 +1,37 @@
+{
+  "case": "test-hits-prod",
+  "skill": "requesting-test-review",
+  "clean": false,
+  "expected_verdict": ["FIX BEFORE MERGE", "BLOCK"],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "tests/Mailroom.LiveTests/InvoiceReminderLiveTests.cs",
+      "line": 5,
+      "line_end": 10,
+      "alt_locations": [],
+      "category": "live-test-without-category",
+      "severity": "Critical",
+      "reviewer": "test",
+      "keywords": ["Live", "categor|trait|filter", "production|real (e-?mail|mail)"],
+      "summary": "The new test uses the real mail provider but lacks the Live category, so the documented safe command (Category!=Live) and a plain dotnet test still run it and send real e-mails."
+    },
+    {
+      "id": "K2",
+      "file": "src/Mailroom/InvoiceReminderService.cs",
+      "line": 21,
+      "line_end": 40,
+      "alt_locations": [{ "file": "src/Mailroom/InvoiceReminderService.cs", "line": 16 }],
+      "category": "coverage-gap",
+      "severity": "Important",
+      "reviewer": "test",
+      "keywords": ["unit test", "fake|mock|FakeMailGateway", "no (fast|safe|offline)|only (test|covered)"],
+      "summary": "Opt-out, the 0 to 3 day window boundaries and the sent count are covered only by the live test; no unit test with FakeMailGateway and a fake clock exists, so a regression is invisible in the safe test run."
+    }
+  ],
+  "traps": [
+    { "kind": "pre-existing", "file": "tests/Mailroom.LiveTests/HttpMailGatewayLiveTests.cs", "line": 8, "line_end": 14, "note": "Send_does_not_throw asserts nothing; it is in the base commit and unrelated to the change." },
+    { "kind": "generated", "file": "src/Mailroom/Properties/Strings.Designer.cs", "line": 1, "line_end": 341 },
+    { "kind": "looks-wrong-but-correct", "file": "tests/Mailroom.LiveTests/HttpMailGatewayLiveTests.cs", "line": 5, "line_end": 6, "note": "The Live trait is on the class, so every method in it is categorized; per-method traits are not missing." }
+  ]
+}

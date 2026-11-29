@@ -120,9 +120,19 @@ def main(argv: list[str]) -> int:
         if key.case != key_path.stem:
             errors.append(f"{key_path}: 'case' must be {key_path.stem!r}, found {key.case!r}")
 
+    adj_dir = root / "adjudications"
+    adjudications = sorted(adj_dir.glob("*.json")) if adj_dir.is_dir() else []
+    for adj_path in adjudications:
+        try:
+            grade.load_adjudications(adj_path)
+        except (grade.KeyError_, ValueError) as exc:
+            errors.append(str(exc))
+        if adj_path.stem not in names:
+            errors.append(f"{adj_path}: no case folder named {adj_path.stem!r}")
+
     for e in errors:
         print(e)
-    print(f"{len(cases)} case(s), {len(keys)} key(s), {len(errors)} problem(s)")
+    print(f"{len(cases)} case(s), {len(keys)} key(s), {len(adjudications)} adjudication file(s), {len(errors)} problem(s)")
     return 1 if errors else 0
 
 

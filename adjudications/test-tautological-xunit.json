@@ -1,0 +1,69 @@
+{
+  "case": "test-tautological-xunit",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "tests/shipping.tests/quotecalculatortests.cs",
+      "line": 46,
+      "title": "No volumetric case that lands exactly on a step",
+      "verdict": "false",
+      "reason": "Rounding is applied once to the max of both weights, so the existing exact-step test exercises the same path and a volumetric-specific exact-step regression is not plausible."
+    },
+    {
+      "file": "src/shipping/quotecalculator.cs",
+      "line": 23,
+      "title": "Final 2-decimal rounding is never exercised",
+      "verdict": "real",
+      "reason": "All asserted prices are exact to 2 decimals, so removing or changing the final Math.Round passes every test, and the README requires two-decimal rounding."
+    },
+    {
+      "file": "tests/shipping.tests/quotecalculatortests.cs",
+      "line": 31,
+      "title": "The chargeable-weight theory copies the production formula and certifies the round-up bug",
+      "verdict": "real",
+      "reason": "The test duplicates the production round-to-nearest formula while the README says always rounded up, so (1.2 kg) gives 1.0 instead of 1.5 and the test blesses the bug."
+    },
+    {
+      "file": "src/shipping/quotecalculator.cs",
+      "line": 17,
+      "title": "Unknown zone behaviour is untested",
+      "verdict": "false",
+      "reason": "The requirements define no unknown-zone behaviour; the KeyNotFoundException is incidental dictionary behaviour, not part of the price calculation under review."
+    },
+    {
+      "file": "src/shipping/quotecalculator.cs",
+      "line": 23,
+      "title": "Rounding the price to two decimals is untested",
+      "verdict": "real",
+      "reason": "Same gap as the rounding finding: removing the final Math.Round leaves all tests green, and for remote DOMESTIC 0.5 kg the raw price has more than two decimals."
+    },
+    {
+      "file": "tests/shipping.tests/quotecalculatortests.cs",
+      "line": 36,
+      "title": "The surcharge and per-zone rates are covered by a single EU data point",
+      "verdict": "real",
+      "reason": "The zone theory recomputes expected values from RateTable itself, so a wrong DOMESTIC or WORLD rate passes, and the only literal price assertions are for EU."
+    },
+    {
+      "file": "tests/shipping.tests/quotecalculatortests.cs",
+      "line": 7,
+      "title": "The quote theory is tautological and cannot catch any chargeable-weight regression",
+      "verdict": "real",
+      "reason": "The theory computes expected from QuoteCalculator.ChargeableKg and RateTable themselves, so a chargeable-weight regression (e.g. rounding mode) passes it, and it is the only quote coverage for DOMESTIC and WORLD."
+    },
+    {
+      "file": "tests/shipping.tests/quotecalculatortests.cs",
+      "line": 31,
+      "title": "The chargeable-weight test asserts round-to-nearest, which breaks the \"always rounded up\" rule",
+      "verdict": "real",
+      "reason": "README says always rounded up but both production code and the test's expected value use round-to-nearest, so the bug (1.2kg bills 1.0) passes and the test only mirrors the implementation."
+    },
+    {
+      "file": "src/shipping/quotecalculator.cs",
+      "line": 23,
+      "title": "Rounding prices to two decimals has no test that can fail",
+      "verdict": "real",
+      "reason": "Non-remote prices are always exact to 2 decimals given the rates, and the only remote test (EU 1kg) yields exactly 8.74, so removing the final Math.Round passes all tests."
+    }
+  ]
+}

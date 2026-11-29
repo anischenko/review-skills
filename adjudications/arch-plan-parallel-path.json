@@ -1,0 +1,76 @@
+{
+  "case": "arch-plan-parallel-path",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "",
+      "line": 0,
+      "title": "The controller talks to the repository and owns the save workflow; there is no Core service",
+      "verdict": "real",
+      "reason": "Controller calling the repository directly departs from the ProductsController to Core service pattern."
+    },
+    {
+      "file": "",
+      "line": 0,
+      "title": "A private static cache in the repository",
+      "verdict": "real",
+      "reason": "A private static cache in the repository bypasses ICacheStore required by architecture.md."
+    },
+    {
+      "file": "",
+      "line": 0,
+      "title": "Seasonal discount rule lives in a Data query",
+      "verdict": "real",
+      "reason": "The discount business rule is computed in a Data LINQ query although Core owns business rules."
+    },
+    {
+      "file": "",
+      "line": 0,
+      "title": "Controller skips the Core service layer",
+      "verdict": "real",
+      "reason": "The plan bypasses the Core service layer that the existing controller uses."
+    },
+    {
+      "file": "",
+      "line": 0,
+      "title": "",
+      "verdict": "real",
+      "reason": "No feature flag mechanism exists in the repo, so the Rollout step references nothing."
+    },
+    {
+      "file": "",
+      "line": 0,
+      "title": "The discount rule lives in a Data query projection",
+      "verdict": "real",
+      "reason": "The discount rule belongs in Core and would be duplicated for detail, cart and order."
+    },
+    {
+      "file": "",
+      "line": 0,
+      "title": "Listing cache is a second cache mechanism in the Data layer",
+      "verdict": "real",
+      "reason": "The static dictionary duplicates the ICacheStore mechanism contrary to the stated rule."
+    },
+    {
+      "file": "",
+      "line": 0,
+      "title": "A second slug generator in the controller",
+      "verdict": "real",
+      "reason": "A hand-rolled MakeSlug in the controller ignores SlugGenerator that the architecture mandates."
+    },
+    {
+      "file": "",
+      "line": 0,
+      "title": "Slug generation duplicated in a Web controller",
+      "verdict": "real",
+      "reason": "Slug logic is duplicated in the controller instead of using SlugGenerator.UniqueAsync."
+    },
+    {
+      "file": "web/program.cs",
+      "line": 11,
+      "title": "Step 6 says Web/Program.cs needs no change",
+      "verdict": "real",
+      "reason": "The no-change claim is wrong once a Core service is needed, since ProductService is registered in Program.cs."
+    }
+  ]
+}

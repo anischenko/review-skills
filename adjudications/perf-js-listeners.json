@@ -1,0 +1,20 @@
+{
+  "case": "perf-js-listeners",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "src/drawer.js",
+      "line": 18,
+      "title": "Escape `keydown` listener added on every open and never removed",
+      "verdict": "real",
+      "reason": "openDrawer adds a new document keydown listener on every open and never removes it, so they accumulate."
+    },
+    {
+      "file": "src/drawer.js",
+      "line": 18,
+      "title": "Escape `keydown` listener added to `document` on every drawer open and never removed",
+      "verdict": "real",
+      "reason": "Same defect: an Escape listener per open is never removed, accumulating to hundreds over a shift."
+    }
+  ]
+}

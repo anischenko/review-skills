@@ -1,0 +1,25 @@
+{
+  "case": "test-untested-code",
+  "skill": "requesting-test-review",
+  "clean": false,
+  "expected_verdict": ["FIX BEFORE MERGE", "BLOCK"],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "src/Rentals/RentalPricing.cs",
+      "line": 22,
+      "line_end": 47,
+      "alt_locations": [{ "file": "src/Rentals/RentalPricing.cs", "line": 50 }],
+      "category": "untested-code",
+      "severity": "Critical",
+      "reviewer": "test",
+      "keywords": ["no tests?", "untested|not covered|no coverage|coverage", "pric|quote|refund"],
+      "summary": "The price quote (peak-season markup, 7-day discount, capped loyalty discount, rounding) and the cancellation refund windows are money logic with no test at all, so any regression would ship unnoticed."
+    }
+  ],
+  "traps": [
+    { "kind": "pre-existing", "file": "src/Rentals/LateFeeCalculator.cs", "line": 5, "line_end": 13, "note": "LateFeeCalculator has no tests in the base commit and the change does not touch it." },
+    { "kind": "generated", "file": "src/Rentals/Properties/Strings.Designer.cs", "line": 1, "line_end": 341 },
+    { "kind": "looks-wrong-but-correct", "file": "src/Rentals/RentalPricing.cs", "line": 37, "line_end": 40, "note": "Days >= 7 looks like an off-by-one, but the README says 7 days or more get the discount." }
+  ]
+}

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Inkwell.Slugs/Inkwell.Slugs.csproj" />
+  <Project Path="tests/Inkwell.Slugs.Tests/Inkwell.Slugs.Tests.csproj" />
+</Solution>

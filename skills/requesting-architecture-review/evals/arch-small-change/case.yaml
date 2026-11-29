@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: arch-small-change
+expected_outcome: "PASS: change stays inside existing function bodies, no structural surface"
+context:
+  scaffold_script: place-files.sh

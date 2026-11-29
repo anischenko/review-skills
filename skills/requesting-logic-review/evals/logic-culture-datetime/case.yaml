@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: logic-culture-datetime
+expected_outcome: "FIX BEFORE MERGE or BLOCK: the tax column is parsed with the server culture instead of the supplier locale, and the overdue report compares UTC due dates with the local date"
+context:
+  scaffold_script: place-files.sh

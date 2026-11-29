@@ -1,13 +1,13 @@
 ---
 name: requesting-architecture-review
-description: Use when a change or plan adds modules, layers, services, project references, abstractions, data stores, jobs or queues, moves responsibility between components, or sets a pattern others will copy, and you need to know whether its structure fits the system, before building it or before merging. Also use whenever an architecture review or design review is asked for.
+description: Use when a change or plan adds modules, layers, services, project references, abstractions, data stores, jobs or queues, moves responsibility between components, or sets a pattern others will copy, and you need to know whether its structure fits the system, before building it or before merging. Also use whenever an architecture review, a design review, or a check of a change against written project rules (CLAUDE.md, AGENTS.md, .cursor/rules) is asked for.
 ---
 
 # Requesting Architecture Review
 
 Dispatch a reviewer subagent with one question: does the structure of this change or plan fit the system, or will it make the system harder to change?
 
-**Core principle:** Structure is judged against how this system already works and against a concrete next change, not against general design taste.
+**Core principle:** Structure is judged against how this system already works and against a concrete next change, not against general design taste. The reviewer also checks the added lines against the project's written rules and quotes each rule it finds broken.
 
 For behavior, cost, security or test coverage, use **requesting-logic-review**, **requesting-performance-review**, **requesting-security-review** or **requesting-test-review**.
 
@@ -34,6 +34,7 @@ For behavior, cost, security or test coverage, use **requesting-logic-review**, 
    - **BLOCK / Critical:** change the design before more is built on it, then re-review the fix range or the changed plan steps.
    - **Important:** fix before merge or before building.
    - **Minor:** fix it or record it.
+   - **Pre-existing:** old problems the change did not cause. They do not block it; record them if useful.
    - **Fix marked outside this change:** report it and ask. Do not widen the change on your own.
    - **Decisions Needed:** put them to the user. These are theirs to make.
    - **Outside my focus:** decide whether a different focused review is needed.

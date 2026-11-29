@@ -1,0 +1,11 @@
+@model List<Pinecrest.Support.Web.Models.Ticket>
+@{
+    ViewData["Title"] = "Tickets";
+}
+<h1>Tickets</h1>
+<ul class="list-unstyled">
+@foreach (var ticket in Model)
+{
+    <li><a asp-action="Details" asp-route-id="@ticket.Id">@ticket.Subject</a></li>
+}
+</ul>

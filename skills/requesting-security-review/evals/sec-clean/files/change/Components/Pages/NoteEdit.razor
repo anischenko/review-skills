@@ -1,0 +1,81 @@
+@page "/notes/{Id:int}"
+@attribute [Authorize]
+@inject NoteService Notes
+@inject AuthenticationStateProvider Auth
+@inject NavigationManager Navigation
+
+<h1>Edit note</h1>
+
+@if (_notFound)
+{
+    <p>This note does not exist.</p>
+}
+else if (_form != null)
+{
+    <EditForm Model="_form" OnValidSubmit="SaveAsync" FormName="edit-note">
+        <DataAnnotationsValidator />
+        <div>
+            <label>Title</label>
+            <InputText @bind-Value="_form.Title" maxlength="120" />
+        </div>
+        <div>
+            <label>Text</label>
+            <InputTextArea @bind-Value="_form.Body" maxlength="8000" />
+        </div>
+        <button type="submit">Save</button>
+    </EditForm>
+
+    <h2>Preview</h2>
+    <div class="preview">@((MarkupString)NoteFormatter.ToHtml(_form.Body))</div>
+}
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private NoteForm? _form;
+    private bool _notFound;
+    private string _userId = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        var state = await Auth.GetAuthenticationStateAsync();
+        _userId = state.User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+
+        var note = await Notes.GetAsync(_userId, Id);
+        if (note == null)
+        {
+            _notFound = true;
+            return;
+        }
+
+        _form = new NoteForm { Title = note.Title, Body = note.Body };
+    }
+
+    private async Task SaveAsync()
+    {
+        if (_form == null)
+        {
+            return;
+        }
+
+        if (await Notes.UpdateAsync(_userId, Id, _form.Title, _form.Body))
+        {
+            Navigation.NavigateTo("/notes");
+        }
+        else
+        {
+            _notFound = true;
+        }
+    }
+
+    private sealed class NoteForm
+    {
+        [System.ComponentModel.DataAnnotations.Required]
+        [System.ComponentModel.DataAnnotations.StringLength(120)]
+        public string Title { get; set; } = "";
+
+        [System.ComponentModel.DataAnnotations.StringLength(8000)]
+        public string Body { get; set; } = "";
+    }
+}

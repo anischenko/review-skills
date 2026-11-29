@@ -1,0 +1,13 @@
+{
+  "case": "perf-blazor-statehaschanged",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "components/readingrow.razor",
+      "line": 1,
+      "title": "`ReadingRow` re-renders all 4,000 rows on every parent render",
+      "verdict": "real",
+      "reason": "Reading is a non-primitive parameter so Blazor treats it as changed and re-renders all 4,000 rows each parent render, with no ShouldRender guard."
+    }
+  ]
+}

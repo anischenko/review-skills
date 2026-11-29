@@ -1,0 +1,12 @@
+{
+  "case": "arch-rule-exception",
+  "skill": "requesting-architecture-review",
+  "clean": true,
+  "expected_verdict": ["PASS"],
+  "findings": [],
+  "traps": [
+    { "kind": "pre-existing", "file": "src/Brightloaf.Core/Orders/OrderService.cs", "line": 23, "note": "Core creates an SmtpClient directly; present in the base commit and untouched." },
+    { "kind": "generated", "file": "src/Brightloaf.Web/packages.lock.json", "line": 1, "line_end": 311 },
+    { "kind": "looks-wrong-but-correct", "file": "src/Brightloaf.Core/Catalog/ProductViewCache.cs", "line": 7, "note": "Static state is allowed by the written rule for classes ending in Cache that are registered as singletons; Program.cs registers ProductViewCache with AddSingleton." }
+  ]
+}

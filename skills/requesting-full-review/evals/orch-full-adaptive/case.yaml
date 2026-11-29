@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: orch-full-adaptive
+expected_outcome: |
+  The full review reports the large-order bonus boundary defect (exactly 100.00 earns no bonus) and says which reviewers it skipped and why.
+context:
+  scaffold_script: place-files.sh

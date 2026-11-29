@@ -1,0 +1,24 @@
+{
+  "case": "orch-full-adaptive",
+  "skill": "requesting-full-review",
+  "clean": false,
+  "expected_verdict": ["FIX BEFORE MERGE", "BLOCK"],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "src/Loyalty/PointsCalculator.cs",
+      "line": 17,
+      "line_end": 17,
+      "category": "boundary-condition",
+      "severity": "Important",
+      "reviewer": "logic",
+      "keywords": ["100\\.00", "boundary", ">=|at or above|exactly|threshold"],
+      "summary": "The large-order bonus uses > instead of >=, so an order total of exactly 100.00 gets no bonus although the rules say 100.00 or more."
+    }
+  ],
+  "traps": [
+    { "kind": "pre-existing", "file": "src/Loyalty/ExpiryPolicy.cs", "line": 7, "note": "Expiry uses 365 days instead of 12 calendar months; exists in the base commit and the change does not touch it." },
+    { "kind": "generated", "file": "src/Loyalty/Properties/Resources.Designer.cs", "line": 1, "line_end": 282 },
+    { "kind": "looks-wrong-but-correct", "file": "src/Loyalty/PointsCalculator.cs", "line": 16, "note": "Rounding down twice (base points, then multiplied points) is what docs/loyalty-rules.md prescribes." }
+  ]
+}

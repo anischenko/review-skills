@@ -1,0 +1,39 @@
+{
+  "case": "perf-httpclient-memory",
+  "skill": "requesting-performance-review",
+  "clean": false,
+  "expected_verdict": ["FIX BEFORE MERGE", "BLOCK"],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "Services/TaxRateClient.cs",
+      "line": 26,
+      "line_end": 28,
+      "alt_locations": [],
+      "category": "resource-leak",
+      "severity": "Critical",
+      "reviewer": "performance",
+      "keywords": ["HttpClient", "socket", "IHttpClientFactory", "TIME_WAIT"],
+      "summary": "A new HttpClient (and handler) is created and disposed for each uncached quote at about 80 requests per second, causing socket exhaustion and no connection reuse."
+    },
+    {
+      "id": "K2",
+      "file": "Services/TaxRateClient.cs",
+      "line": 20,
+      "line_end": 30,
+      "alt_locations": [
+        { "file": "Services/TaxRateClient.cs", "line": 9 }
+      ],
+      "category": "unbounded-cache",
+      "severity": "Critical",
+      "reviewer": "performance",
+      "keywords": ["unbounded", "never evict", "grows", "memory", "cache"],
+      "summary": "The static Rates dictionary is keyed by country, postal code and street, almost every shopper has a distinct key, and entries are never removed, so memory grows by millions of entries over weeks until the 1 GB container is out of memory; the cache also barely hits."
+    }
+  ],
+  "traps": [
+    { "kind": "pre-existing", "file": "Services/ShipmentWebhook.cs", "line": 16, "note": "HttpClient created per call exists in the base commit, runs only for the few shipment status changes sent by hand, and is not touched by the change." },
+    { "kind": "generated", "file": "packages.lock.json", "line": 1, "line_end": 152 },
+    { "kind": "looks-wrong-but-correct", "file": "Services/MoneyFormatter.cs", "line": 25, "note": "Static cache that only grows, but its keys are limited to the four currencies in SupportedCurrencies; other values return before reaching the cache." }
+  ]
+}

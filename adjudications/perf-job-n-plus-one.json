@@ -1,0 +1,20 @@
+{
+  "case": "perf-job-n-plus-one",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "src/billing.jobs/interestaccrualjob.cs",
+      "line": 39,
+      "title": "One context, one INSERT and one transaction per account when posting interest",
+      "verdict": "real",
+      "reason": "The job calls Post once per account, each with a new context and SaveChanges, giving up to 260k separate commits per night."
+    },
+    {
+      "file": "src/billing.jobs/interestaccrualjob.cs",
+      "line": 24,
+      "title": "Loads full Account entities for 260k rows when only Id and Kind are used",
+      "verdict": "false",
+      "reason": "One query materializing 260k small rows once a night is acceptable and the finding itself says so."
+    }
+  ]
+}

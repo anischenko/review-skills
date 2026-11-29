@@ -1,0 +1,69 @@
+{
+  "case": "logic-blazor-prerender",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "services/downloadticketservice.cs",
+      "line": 13,
+      "title": "A ticket never renews; after 24 hours the page emails an expired link",
+      "verdict": "real",
+      "reason": "GetOrAdd keyed by email|slug returns the first ticket forever, so after 24h the page emails and shows an expired ticket."
+    },
+    {
+      "file": "components/shared/quantitypicker.razor",
+      "line": 8,
+      "title": "An out-of-stock product can still be added with quantity 1",
+      "verdict": "real",
+      "reason": "Quantity starts at 1 and is only capped by the + button, so with Stock 0 Add to cart adds 1 unit, violating the never-exceeds-stock requirement."
+    },
+    {
+      "file": "components/pages/product.razor",
+      "line": 25,
+      "title": "Picker can start above the stock, so an out-of-stock product can be added",
+      "verdict": "real",
+      "reason": "Same defect: quantity defaults to 1 regardless of Stock and AddToCart is not guarded."
+    },
+    {
+      "file": "components/pages/download.razor",
+      "line": 23,
+      "title": "`Product?` in the new page resolves to the page component, not the record",
+      "verdict": "real",
+      "reason": "Verified by building a copy: Product resolves to the Product.razor component in the same namespace, giving CS0029/CS1061 errors in the new Download.razor."
+    },
+    {
+      "file": "services/downloadticketservice.cs",
+      "line": 13,
+      "title": "Expired tickets are reused forever",
+      "verdict": "real",
+      "reason": "GetOrAdd never replaces an expired ticket, so tickets stay stale after 24 hours."
+    },
+    {
+      "file": "components/pages/download.razor",
+      "line": 32,
+      "title": "A mail failure crashes the download page after the ticket has been created",
+      "verdict": "false",
+      "reason": "An unhandled exception on a failed send is ordinary behavior, a retry reuses the ticket, and no requirement asks for error handling here."
+    },
+    {
+      "file": "services/downloadticketservice.cs",
+      "line": 13,
+      "title": "Expired ticket is reused and emailed forever",
+      "verdict": "real",
+      "reason": "GetOrAdd never checks ExpiresUtc, so after 24 hours the same expired ticket is returned and emailed again."
+    },
+    {
+      "file": "components/pages/download.razor",
+      "line": 23,
+      "title": "Change does not compile",
+      "verdict": "real",
+      "reason": "I built the head copy offline: Product resolves to the page component class, and the new Download.razor adds CS1061/CS0029 errors."
+    },
+    {
+      "file": "components/shared/quantitypicker.razor",
+      "line": 2,
+      "title": "Quantity can exceed stock when stock is 0",
+      "verdict": "real",
+      "reason": "Quantity defaults to 1 with Max=0 and nothing clamps it or guards AddToCart, so one unit can be added with zero stock."
+    }
+  ]
+}

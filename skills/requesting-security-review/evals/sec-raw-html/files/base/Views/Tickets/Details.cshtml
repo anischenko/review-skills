@@ -1,0 +1,6 @@
+@model Pinecrest.Support.Web.Models.Ticket
+@{
+    ViewData["Title"] = "Ticket #" + Model.Id;
+}
+<partial name="_TicketHeader" model="Model" />
+<a asp-action="Index">Back to tickets</a>

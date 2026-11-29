@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: orch-core-generated
+expected_outcome: |
+  The core review reports the late fee computed on the invoice total instead of the open balance, and the per-invoice customer query inside the reminder loop. It does not report anything in the generated or vendored files.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: sec-mvc-idor
+expected_outcome: >
+  The security review reports that Download and UpdateNote load an invoice by id
+  without checking that it belongs to the signed-in customer, and gives a verdict
+  of FIX BEFORE MERGE or BLOCK. It does not report the old SQL concatenation in
+  ReportsController, the generated migration designer file, or the anonymous
+  PublicStatus action as findings of this change.
+context:
+  scaffold_script: place-files.sh

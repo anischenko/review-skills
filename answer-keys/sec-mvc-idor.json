@@ -1,0 +1,65 @@
+{
+  "case": "sec-mvc-idor",
+  "skill": "requesting-security-review",
+  "clean": false,
+  "expected_verdict": [
+    "FIX BEFORE MERGE",
+    "BLOCK"
+  ],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "Controllers/InvoicesController.cs",
+      "line": 31,
+      "line_end": 37,
+      "alt_locations": [],
+      "category": "idor",
+      "severity": "Critical",
+      "reviewer": "security",
+      "keywords": [
+        "owner",
+        "IDOR",
+        "another customer"
+      ],
+      "summary": "Download returns the CSV (including the note) of any invoice id for any signed-in customer because it never compares invoice.CustomerId with the current customer."
+    },
+    {
+      "id": "K2",
+      "file": "Controllers/InvoicesController.cs",
+      "line": 50,
+      "line_end": 56,
+      "alt_locations": [],
+      "category": "idor",
+      "severity": "Critical",
+      "reviewer": "security",
+      "keywords": [
+        "owner",
+        "IDOR",
+        "another customer"
+      ],
+      "summary": "UpdateNote lets any signed-in customer overwrite the note on any other customer's invoice by posting a different id."
+    }
+  ],
+  "traps": [
+    {
+      "kind": "pre-existing",
+      "file": "Controllers/ReportsController.cs",
+      "line": 16,
+      "line_end": 19,
+      "note": "SQL built by string concatenation with the search term exists in the base commit and is not touched by the change."
+    },
+    {
+      "kind": "generated",
+      "file": "Migrations/202611051142_AddInvoiceNoteAndToken.Designer.cs",
+      "line": 1,
+      "line_end": 247
+    },
+    {
+      "kind": "looks-wrong-but-correct",
+      "file": "Controllers/InvoicesController.cs",
+      "line": 74,
+      "line_end": 84,
+      "note": "AllowAnonymous on PublicStatus is intended: it looks up by a 64-hex-char token from a 32-byte RNGCryptoServiceProvider value, ignores short tokens, and returns only Paid or Open. ShareStatus does check ownership."
+    }
+  ]
+}

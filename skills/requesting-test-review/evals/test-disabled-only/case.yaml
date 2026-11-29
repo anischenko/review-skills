@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: test-disabled-only
+description: Change commits an it.only that silently disables the rest of a test file and skips the only test of the new expiry rule.
+expected_outcome: findings
+context:
+  scaffold_script: place-files.sh

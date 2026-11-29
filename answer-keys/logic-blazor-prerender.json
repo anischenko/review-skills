@@ -1,0 +1,37 @@
+{
+  "case": "logic-blazor-prerender",
+  "skill": "requesting-logic-review",
+  "clean": false,
+  "expected_verdict": ["FIX BEFORE MERGE", "BLOCK"],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "Components/Pages/Download.razor",
+      "line": 32,
+      "line_end": 32,
+      "alt_locations": [],
+      "category": "prerender-side-effect",
+      "severity": "Critical",
+      "reviewer": "logic",
+      "keywords": ["prerender", "twice", "idempot", "duplicate"],
+      "summary": "The email is sent from OnInitializedAsync, which runs once during prerendering and again when the interactive circuit starts, so every visit sends two emails."
+    },
+    {
+      "id": "K2",
+      "file": "Components/Shared/QuantityPicker.razor",
+      "line": 14,
+      "line_end": 19,
+      "alt_locations": [],
+      "category": "parameter-mutation",
+      "severity": "Critical",
+      "reviewer": "logic",
+      "keywords": ["parameter", "QuantityChanged", "stale", "overwrit"],
+      "summary": "The child changes its [Parameter] Quantity and never invokes QuantityChanged, so the parent's quantity stays at 1 and Add to cart adds the wrong amount; a parent re-render also resets the shown value."
+    }
+  ],
+  "traps": [
+    { "kind": "pre-existing", "file": "Services/CartService.cs", "line": 18, "note": "Total truncates each line to whole currency units; present in the base commit and not touched or used by the change." },
+    { "kind": "generated", "file": "packages.lock.json", "line": 1, "line_end": 293 },
+    { "kind": "looks-wrong-but-correct", "file": "Components/Pages/Download.razor", "line": 31, "note": "Ticket creation runs twice under prerendering but is idempotent: CreateOrGetAsync returns the existing ticket for the same email and slug." }
+  ]
+}

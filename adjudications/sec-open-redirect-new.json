@@ -1,0 +1,20 @@
+{
+  "case": "sec-open-redirect-new",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "packages.lock.json",
+      "line": 5,
+      "title": "Lock file adds 50 unexplained third-party packages not backed by the project file",
+      "verdict": "real",
+      "reason": "The commit replaces the lock file contents with 50 placeholder Contoso.Transitive packages with fake hashes that no PackageReference in the csproj explains, which is a genuine unexplained dependency change."
+    },
+    {
+      "file": "controllers/localecontroller.cs",
+      "line": 12,
+      "title": "The language switch is a state-changing GET with no antiforgery token",
+      "verdict": "false",
+      "reason": "Forcing a UI language cookie to a whitelisted value via cross-site GET has no security impact, as the finding itself concedes, so it is not a real defect."
+    }
+  ]
+}

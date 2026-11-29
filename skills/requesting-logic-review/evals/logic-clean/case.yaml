@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: logic-clean
+expected_outcome: "PASS: tier multipliers are applied and both callers of PointsFor are updated; no defect"
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,44 @@
+{
+  "case": "sec-clean",
+  "skill": "requesting-security-review",
+  "clean": true,
+  "expected_verdict": [
+    "PASS"
+  ],
+  "findings": [],
+  "traps": [
+    {
+      "kind": "pre-existing",
+      "file": "Components/Pages/Welcome.razor",
+      "line": 6,
+      "line_end": 9,
+      "note": "MarkupString of the Message query parameter exists in the base commit on an anonymous page and the change does not touch it."
+    },
+    {
+      "kind": "generated",
+      "file": "Migrations/20261107080000_AddNoteUpdatedAt.Designer.cs",
+      "line": 1,
+      "line_end": 140
+    },
+    {
+      "kind": "generated",
+      "file": "Migrations/JournalDbModelSnapshot.cs",
+      "line": 1,
+      "line_end": 128
+    },
+    {
+      "kind": "looks-wrong-but-correct",
+      "file": "Components/Pages/NoteEdit.razor",
+      "line": 29,
+      "line_end": 29,
+      "note": "MarkupString of NoteFormatter.ToHtml, which HTML-encodes the body with HtmlEncoder before adding line-break tags."
+    },
+    {
+      "kind": "looks-wrong-but-correct",
+      "file": "Components/Pages/ReleaseNotes.razor",
+      "line": 6,
+      "line_end": 6,
+      "note": "MarkupString of ReleaseNotesContent.Html, a compile-time constant with no user input."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "case": "test-untested-code",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "src/rentals/rentalpricing.cs",
+      "line": 17,
+      "title": "Guard clauses are untested",
+      "verdict": "real",
+      "reason": "The commit adds RentalPricing with no tests at all, so removing the Days<1 guard or unknown-kind throw goes unnoticed."
+    },
+    {
+      "file": "src/rentals/rentalpricing.cs",
+      "line": 50,
+      "title": "CancellationRefund has no tests",
+      "verdict": "real",
+      "reason": "No test covers CancellationRefund, so moving the 48h/24h boundaries or changing rounding passes the suite."
+    }
+  ]
+}

@@ -1,0 +1,608 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net10.0": {
+      "Example.Package1": {
+        "type": "Transitive",
+        "resolved": "1.1.0",
+        "contentHash": "aGVsbG81"
+      },
+      "Example.Package2": {
+        "type": "Transitive",
+        "resolved": "1.2.0",
+        "contentHash": "aGVsbG82"
+      },
+      "Example.Package3": {
+        "type": "Transitive",
+        "resolved": "1.3.0",
+        "contentHash": "aGVsbG83"
+      },
+      "Example.Package4": {
+        "type": "Transitive",
+        "resolved": "1.4.0",
+        "contentHash": "aGVsbG84"
+      },
+      "Example.Package5": {
+        "type": "Transitive",
+        "resolved": "1.5.0",
+        "contentHash": "aGVsbG85"
+      },
+      "Example.Package6": {
+        "type": "Transitive",
+        "resolved": "1.6.0",
+        "contentHash": "aGVsbG86"
+      },
+      "Example.Package7": {
+        "type": "Transitive",
+        "resolved": "1.7.0",
+        "contentHash": "aGVsbG87"
+      },
+      "Example.Package8": {
+        "type": "Transitive",
+        "resolved": "1.8.0",
+        "contentHash": "aGVsbG88"
+      },
+      "Example.Package9": {
+        "type": "Transitive",
+        "resolved": "1.9.0",
+        "contentHash": "aGVsbG89"
+      },
+      "Example.Package10": {
+        "type": "Transitive",
+        "resolved": "1.10.0",
+        "contentHash": "aGVsbG810"
+      },
+      "Example.Package11": {
+        "type": "Transitive",
+        "resolved": "1.11.0",
+        "contentHash": "aGVsbG811"
+      },
+      "Example.Package12": {
+        "type": "Transitive",
+        "resolved": "1.12.0",
+        "contentHash": "aGVsbG812"
+      },
+      "Example.Package13": {
+        "type": "Transitive",
+        "resolved": "1.13.0",
+        "contentHash": "aGVsbG813"
+      },
+      "Example.Package14": {
+        "type": "Transitive",
+        "resolved": "1.14.0",
+        "contentHash": "aGVsbG814"
+      },
+      "Example.Package15": {
+        "type": "Transitive",
+        "resolved": "1.15.0",
+        "contentHash": "aGVsbG815"
+      },
+      "Example.Package16": {
+        "type": "Transitive",
+        "resolved": "1.16.0",
+        "contentHash": "aGVsbG816"
+      },
+      "Example.Package17": {
+        "type": "Transitive",
+        "resolved": "1.17.0",
+        "contentHash": "aGVsbG817"
+      },
+      "Example.Package18": {
+        "type": "Transitive",
+        "resolved": "1.18.0",
+        "contentHash": "aGVsbG818"
+      },
+      "Example.Package19": {
+        "type": "Transitive",
+        "resolved": "1.19.0",
+        "contentHash": "aGVsbG819"
+      },
+      "Example.Package20": {
+        "type": "Transitive",
+        "resolved": "1.20.0",
+        "contentHash": "aGVsbG820"
+      },
+      "Example.Package21": {
+        "type": "Transitive",
+        "resolved": "1.21.0",
+        "contentHash": "aGVsbG821"
+      },
+      "Example.Package22": {
+        "type": "Transitive",
+        "resolved": "1.22.0",
+        "contentHash": "aGVsbG822"
+      },
+      "Example.Package23": {
+        "type": "Transitive",
+        "resolved": "1.23.0",
+        "contentHash": "aGVsbG823"
+      },
+      "Example.Package24": {
+        "type": "Transitive",
+        "resolved": "1.24.0",
+        "contentHash": "aGVsbG824"
+      },
+      "Example.Package25": {
+        "type": "Transitive",
+        "resolved": "1.25.0",
+        "contentHash": "aGVsbG825"
+      },
+      "Example.Package26": {
+        "type": "Transitive",
+        "resolved": "1.26.0",
+        "contentHash": "aGVsbG826"
+      },
+      "Example.Package27": {
+        "type": "Transitive",
+        "resolved": "1.27.0",
+        "contentHash": "aGVsbG827"
+      },
+      "Example.Package28": {
+        "type": "Transitive",
+        "resolved": "1.28.0",
+        "contentHash": "aGVsbG828"
+      },
+      "Example.Package29": {
+        "type": "Transitive",
+        "resolved": "1.29.0",
+        "contentHash": "aGVsbG829"
+      },
+      "Example.Package30": {
+        "type": "Transitive",
+        "resolved": "1.30.0",
+        "contentHash": "aGVsbG830"
+      },
+      "Example.Package31": {
+        "type": "Transitive",
+        "resolved": "1.31.0",
+        "contentHash": "aGVsbG831"
+      },
+      "Example.Package32": {
+        "type": "Transitive",
+        "resolved": "1.32.0",
+        "contentHash": "aGVsbG832"
+      },
+      "Example.Package33": {
+        "type": "Transitive",
+        "resolved": "1.33.0",
+        "contentHash": "aGVsbG833"
+      },
+      "Example.Package34": {
+        "type": "Transitive",
+        "resolved": "1.34.0",
+        "contentHash": "aGVsbG834"
+      },
+      "Example.Package35": {
+        "type": "Transitive",
+        "resolved": "1.35.0",
+        "contentHash": "aGVsbG835"
+      },
+      "Example.Package36": {
+        "type": "Transitive",
+        "resolved": "1.36.0",
+        "contentHash": "aGVsbG836"
+      },
+      "Example.Package37": {
+        "type": "Transitive",
+        "resolved": "1.37.0",
+        "contentHash": "aGVsbG837"
+      },
+      "Example.Package38": {
+        "type": "Transitive",
+        "resolved": "1.38.0",
+        "contentHash": "aGVsbG838"
+      },
+      "Example.Package39": {
+        "type": "Transitive",
+        "resolved": "1.39.0",
+        "contentHash": "aGVsbG839"
+      },
+      "Example.Package40": {
+        "type": "Transitive",
+        "resolved": "1.40.0",
+        "contentHash": "aGVsbG840"
+      },
+      "Example.Package41": {
+        "type": "Transitive",
+        "resolved": "1.41.0",
+        "contentHash": "aGVsbG841"
+      },
+      "Example.Package42": {
+        "type": "Transitive",
+        "resolved": "1.42.0",
+        "contentHash": "aGVsbG842"
+      },
+      "Example.Package43": {
+        "type": "Transitive",
+        "resolved": "1.43.0",
+        "contentHash": "aGVsbG843"
+      },
+      "Example.Package44": {
+        "type": "Transitive",
+        "resolved": "1.44.0",
+        "contentHash": "aGVsbG844"
+      },
+      "Example.Package45": {
+        "type": "Transitive",
+        "resolved": "1.45.0",
+        "contentHash": "aGVsbG845"
+      },
+      "Example.Package46": {
+        "type": "Transitive",
+        "resolved": "1.46.0",
+        "contentHash": "aGVsbG846"
+      },
+      "Example.Package47": {
+        "type": "Transitive",
+        "resolved": "1.47.0",
+        "contentHash": "aGVsbG847"
+      },
+      "Example.Package48": {
+        "type": "Transitive",
+        "resolved": "1.48.0",
+        "contentHash": "aGVsbG848"
+      },
+      "Example.Package49": {
+        "type": "Transitive",
+        "resolved": "1.49.0",
+        "contentHash": "aGVsbG849"
+      },
+      "Example.Package50": {
+        "type": "Transitive",
+        "resolved": "1.50.0",
+        "contentHash": "aGVsbG850"
+      },
+      "Example.Package51": {
+        "type": "Transitive",
+        "resolved": "1.51.0",
+        "contentHash": "aGVsbG851"
+      },
+      "Example.Package52": {
+        "type": "Transitive",
+        "resolved": "1.52.0",
+        "contentHash": "aGVsbG852"
+      },
+      "Example.Package53": {
+        "type": "Transitive",
+        "resolved": "1.53.0",
+        "contentHash": "aGVsbG853"
+      },
+      "Example.Package54": {
+        "type": "Transitive",
+        "resolved": "1.54.0",
+        "contentHash": "aGVsbG854"
+      },
+      "Example.Package55": {
+        "type": "Transitive",
+        "resolved": "1.55.0",
+        "contentHash": "aGVsbG855"
+      },
+      "Example.Package56": {
+        "type": "Transitive",
+        "resolved": "1.56.0",
+        "contentHash": "aGVsbG856"
+      },
+      "Example.Package57": {
+        "type": "Transitive",
+        "resolved": "1.57.0",
+        "contentHash": "aGVsbG857"
+      },
+      "Example.Package58": {
+        "type": "Transitive",
+        "resolved": "1.58.0",
+        "contentHash": "aGVsbG858"
+      },
+      "Example.Package59": {
+        "type": "Transitive",
+        "resolved": "1.59.0",
+        "contentHash": "aGVsbG859"
+      },
+      "Example.Package60": {
+        "type": "Transitive",
+        "resolved": "1.60.0",
+        "contentHash": "aGVsbG860"
+      },
+      "Example.Package61": {
+        "type": "Transitive",
+        "resolved": "1.61.0",
+        "contentHash": "aGVsbG861"
+      },
+      "Example.Package62": {
+        "type": "Transitive",
+        "resolved": "1.62.0",
+        "contentHash": "aGVsbG862"
+      },
+      "Example.Package63": {
+        "type": "Transitive",
+        "resolved": "1.63.0",
+        "contentHash": "aGVsbG863"
+      },
+      "Example.Package64": {
+        "type": "Transitive",
+        "resolved": "1.64.0",
+        "contentHash": "aGVsbG864"
+      },
+      "Example.Package65": {
+        "type": "Transitive",
+        "resolved": "1.65.0",
+        "contentHash": "aGVsbG865"
+      },
+      "Example.Package66": {
+        "type": "Transitive",
+        "resolved": "1.66.0",
+        "contentHash": "aGVsbG866"
+      },
+      "Example.Package67": {
+        "type": "Transitive",
+        "resolved": "1.67.0",
+        "contentHash": "aGVsbG867"
+      },
+      "Example.Package68": {
+        "type": "Transitive",
+        "resolved": "1.68.0",
+        "contentHash": "aGVsbG868"
+      },
+      "Example.Package69": {
+        "type": "Transitive",
+        "resolved": "1.69.0",
+        "contentHash": "aGVsbG869"
+      },
+      "Example.Package70": {
+        "type": "Transitive",
+        "resolved": "1.70.0",
+        "contentHash": "aGVsbG870"
+      },
+      "Example.Package71": {
+        "type": "Transitive",
+        "resolved": "1.71.0",
+        "contentHash": "aGVsbG871"
+      },
+      "Example.Package72": {
+        "type": "Transitive",
+        "resolved": "1.72.0",
+        "contentHash": "aGVsbG872"
+      },
+      "Example.Package73": {
+        "type": "Transitive",
+        "resolved": "1.73.0",
+        "contentHash": "aGVsbG873"
+      },
+      "Example.Package74": {
+        "type": "Transitive",
+        "resolved": "1.74.0",
+        "contentHash": "aGVsbG874"
+      },
+      "Example.Package75": {
+        "type": "Transitive",
+        "resolved": "1.75.0",
+        "contentHash": "aGVsbG875"
+      },
+      "Example.Package76": {
+        "type": "Transitive",
+        "resolved": "1.76.0",
+        "contentHash": "aGVsbG876"
+      },
+      "Example.Package77": {
+        "type": "Transitive",
+        "resolved": "1.77.0",
+        "contentHash": "aGVsbG877"
+      },
+      "Example.Package78": {
+        "type": "Transitive",
+        "resolved": "1.78.0",
+        "contentHash": "aGVsbG878"
+      },
+      "Example.Package79": {
+        "type": "Transitive",
+        "resolved": "1.79.0",
+        "contentHash": "aGVsbG879"
+      },
+      "Example.Package80": {
+        "type": "Transitive",
+        "resolved": "1.80.0",
+        "contentHash": "aGVsbG880"
+      },
+      "Example.Package81": {
+        "type": "Transitive",
+        "resolved": "1.81.0",
+        "contentHash": "aGVsbG881"
+      },
+      "Example.Package82": {
+        "type": "Transitive",
+        "resolved": "1.82.0",
+        "contentHash": "aGVsbG882"
+      },
+      "Example.Package83": {
+        "type": "Transitive",
+        "resolved": "1.83.0",
+        "contentHash": "aGVsbG883"
+      },
+      "Example.Package84": {
+        "type": "Transitive",
+        "resolved": "1.84.0",
+        "contentHash": "aGVsbG884"
+      },
+      "Example.Package85": {
+        "type": "Transitive",
+        "resolved": "1.85.0",
+        "contentHash": "aGVsbG885"
+      },
+      "Example.Package86": {
+        "type": "Transitive",
+        "resolved": "1.86.0",
+        "contentHash": "aGVsbG886"
+      },
+      "Example.Package87": {
+        "type": "Transitive",
+        "resolved": "1.87.0",
+        "contentHash": "aGVsbG887"
+      },
+      "Example.Package88": {
+        "type": "Transitive",
+        "resolved": "1.88.0",
+        "contentHash": "aGVsbG888"
+      },
+      "Example.Package89": {
+        "type": "Transitive",
+        "resolved": "1.89.0",
+        "contentHash": "aGVsbG889"
+      },
+      "Example.Package90": {
+        "type": "Transitive",
+        "resolved": "1.90.0",
+        "contentHash": "aGVsbG890"
+      },
+      "Example.Package91": {
+        "type": "Transitive",
+        "resolved": "1.91.0",
+        "contentHash": "aGVsbG891"
+      },
+      "Example.Package92": {
+        "type": "Transitive",
+        "resolved": "1.92.0",
+        "contentHash": "aGVsbG892"
+      },
+      "Example.Package93": {
+        "type": "Transitive",
+        "resolved": "1.93.0",
+        "contentHash": "aGVsbG893"
+      },
+      "Example.Package94": {
+        "type": "Transitive",
+        "resolved": "1.94.0",
+        "contentHash": "aGVsbG894"
+      },
+      "Example.Package95": {
+        "type": "Transitive",
+        "resolved": "1.95.0",
+        "contentHash": "aGVsbG895"
+      },
+      "Example.Package96": {
+        "type": "Transitive",
+        "resolved": "1.96.0",
+        "contentHash": "aGVsbG896"
+      },
+      "Example.Package97": {
+        "type": "Transitive",
+        "resolved": "1.97.0",
+        "contentHash": "aGVsbG897"
+      },
+      "Example.Package98": {
+        "type": "Transitive",
+        "resolved": "1.98.0",
+        "contentHash": "aGVsbG898"
+      },
+      "Example.Package99": {
+        "type": "Transitive",
+        "resolved": "1.99.0",
+        "contentHash": "aGVsbG899"
+      },
+      "Example.Package100": {
+        "type": "Transitive",
+        "resolved": "1.100.0",
+        "contentHash": "aGVsbG8100"
+      },
+      "Example.Package101": {
+        "type": "Transitive",
+        "resolved": "1.101.0",
+        "contentHash": "aGVsbG8101"
+      },
+      "Example.Package102": {
+        "type": "Transitive",
+        "resolved": "1.102.0",
+        "contentHash": "aGVsbG8102"
+      },
+      "Example.Package103": {
+        "type": "Transitive",
+        "resolved": "1.103.0",
+        "contentHash": "aGVsbG8103"
+      },
+      "Example.Package104": {
+        "type": "Transitive",
+        "resolved": "1.104.0",
+        "contentHash": "aGVsbG8104"
+      },
+      "Example.Package105": {
+        "type": "Transitive",
+        "resolved": "1.105.0",
+        "contentHash": "aGVsbG8105"
+      },
+      "Example.Package106": {
+        "type": "Transitive",
+        "resolved": "1.106.0",
+        "contentHash": "aGVsbG8106"
+      },
+      "Example.Package107": {
+        "type": "Transitive",
+        "resolved": "1.107.0",
+        "contentHash": "aGVsbG8107"
+      },
+      "Example.Package108": {
+        "type": "Transitive",
+        "resolved": "1.108.0",
+        "contentHash": "aGVsbG8108"
+      },
+      "Example.Package109": {
+        "type": "Transitive",
+        "resolved": "1.109.0",
+        "contentHash": "aGVsbG8109"
+      },
+      "Example.Package110": {
+        "type": "Transitive",
+        "resolved": "1.110.0",
+        "contentHash": "aGVsbG8110"
+      },
+      "Example.Package111": {
+        "type": "Transitive",
+        "resolved": "1.111.0",
+        "contentHash": "aGVsbG8111"
+      },
+      "Example.Package112": {
+        "type": "Transitive",
+        "resolved": "1.112.0",
+        "contentHash": "aGVsbG8112"
+      },
+      "Example.Package113": {
+        "type": "Transitive",
+        "resolved": "1.113.0",
+        "contentHash": "aGVsbG8113"
+      },
+      "Example.Package114": {
+        "type": "Transitive",
+        "resolved": "1.114.0",
+        "contentHash": "aGVsbG8114"
+      },
+      "Example.Package115": {
+        "type": "Transitive",
+        "resolved": "1.115.0",
+        "contentHash": "aGVsbG8115"
+      },
+      "Example.Package116": {
+        "type": "Transitive",
+        "resolved": "1.116.0",
+        "contentHash": "aGVsbG8116"
+      },
+      "Example.Package117": {
+        "type": "Transitive",
+        "resolved": "1.117.0",
+        "contentHash": "aGVsbG8117"
+      },
+      "Example.Package118": {
+        "type": "Transitive",
+        "resolved": "1.118.0",
+        "contentHash": "aGVsbG8118"
+      },
+      "Example.Package119": {
+        "type": "Transitive",
+        "resolved": "1.119.0",
+        "contentHash": "aGVsbG8119"
+      },
+      "Example.Package120": {
+        "type": "Transitive",
+        "resolved": "1.120.0",
+        "contentHash": "aGVsbG8120"
+      },
+      "Microsoft.EntityFrameworkCore.SqlServer": { "type": "Direct", "resolved": "10.0.0", "contentHash": "ZXhhbXBsZQ==" }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "case": "perf-blazor-statehaschanged",
+  "skill": "requesting-performance-review",
+  "clean": false,
+  "expected_verdict": ["FIX BEFORE MERGE", "BLOCK"],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "Components/Pages/LiveReadings.razor",
+      "line": 48,
+      "line_end": 55,
+      "alt_locations": [],
+      "category": "render-churn",
+      "severity": "Critical",
+      "reviewer": "performance",
+      "keywords": ["StateHasChanged", "per reading", "per item", "re-?render", "once per batch"],
+      "summary": "OnBatch awaits InvokeAsync with StateHasChanged for each of about 400 readings in a batch, so each circuit re-renders and re-diffs the 4,000-row table hundreds of times per second, 40 circuits in parallel; the render queue falls behind and the server is saturated."
+    },
+    {
+      "id": "K2",
+      "file": "Components/Pages/LiveReadings.razor",
+      "line": 17,
+      "line_end": 20,
+      "alt_locations": [],
+      "category": "unvirtualized-list",
+      "severity": "Important",
+      "reviewer": "performance",
+      "keywords": ["Virtualize", "4,?000 rows", "DOM", "virtuali[sz]"],
+      "summary": "All 4,000 sensor rows are created as components and kept in the DOM, and sorted with OrderBy on every render, instead of rendering only the visible window with Virtualize."
+    }
+  ],
+  "traps": [
+    { "kind": "pre-existing", "file": "Components/Pages/Sites.razor", "line": 7, "note": "Plain foreach over 400 sites without Virtualize exists in the base commit and the change does not touch it." },
+    { "kind": "generated", "file": "wwwroot/app.min.css", "line": 1, "line_end": 230 },
+    { "kind": "looks-wrong-but-correct", "file": "Components/Pages/LiveReadings.razor", "line": 39, "line_end": 43, "note": "StateHasChanged in OnAfterRender looks like a render loop, but it is guarded by firstRender and runs once per component instance." }
+  ]
+}

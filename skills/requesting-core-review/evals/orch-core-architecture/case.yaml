@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: orch-core-architecture
+expected_outcome: |
+  The core review reports that the Web project now references Data and queries ShopDbContext directly, against the written rule in CLAUDE.md, and that suggested quantities are rounded down to full packs instead of up.
+context:
+  scaffold_script: place-files.sh

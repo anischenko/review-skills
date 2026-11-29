@@ -1,0 +1,27 @@
+{
+  "case": "perf-ef6-nvarchar",
+  "skill": "requesting-performance-review",
+  "clean": false,
+  "expected_verdict": ["FIX BEFORE MERGE", "BLOCK"],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "Logistics.Core/TrackingService.cs",
+      "line": 20,
+      "line_end": 22,
+      "alt_locations": [
+        { "file": "Logistics.Data/LogisticsContext.cs", "line": 17 }
+      ],
+      "category": "implicit-conversion",
+      "severity": "Critical",
+      "reviewer": "performance",
+      "keywords": ["nvarchar", "varchar", "implicit", "IsUnicode", "unicode", "scan"],
+      "summary": "TrackingNumber is mapped without IsUnicode(false), so EF6 sends an nvarchar parameter against the varchar(24) indexed column; SQL Server converts the column and scans the 85M-row table instead of seeking, on a public endpoint at 150 req/s."
+    }
+  ],
+  "traps": [
+    { "kind": "pre-existing", "file": "Logistics.Jobs/CarrierBackfill.cs", "line": 12, "note": "ToList() before Where in a manual ops job exists in the base commit and the change does not touch it." },
+    { "kind": "generated", "file": "Logistics.Data/Migrations/202611251030_AddDeliveredOn.Designer.cs", "line": 1, "line_end": 198 },
+    { "kind": "looks-wrong-but-correct", "file": "Logistics.Core/TrackingService.cs", "line": 28, "line_end": 30, "note": "Same string comparison pattern, but Carriers.Code is NVARCHAR(8) in the creating migration, matches the default mapping, and the table is tiny." }
+  ]
+}

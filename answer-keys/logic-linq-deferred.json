@@ -1,0 +1,37 @@
+{
+  "case": "logic-linq-deferred",
+  "skill": "requesting-logic-review",
+  "clean": false,
+  "expected_verdict": ["FIX BEFORE MERGE", "BLOCK"],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "Reports/OrderExportService.cs",
+      "line": 13,
+      "line_end": 17,
+      "alt_locations": [{ "file": "Program.cs", "line": 13 }],
+      "category": "deferred-execution",
+      "severity": "Critical",
+      "reviewer": "logic",
+      "keywords": ["dispos", "deferred", "ToList", "enumerat"],
+      "summary": "GetRows returns the unexecuted query after the using block disposed the DbContext, so the endpoint's later enumeration throws ObjectDisposedException for every request."
+    },
+    {
+      "id": "K2",
+      "file": "Reports/OrderExportService.cs",
+      "line": 41,
+      "line_end": 46,
+      "alt_locations": [{ "file": "Reports/OrderExportService.cs", "line": 45 }],
+      "category": "deferred-execution",
+      "severity": "Important",
+      "reviewer": "logic",
+      "keywords": ["twice", "enumerat", "Count", "audit", "materiali"],
+      "summary": "The lazy Select with the audit side effect is enumerated by rows.Count() and again by the foreach, so every pending order is audited twice and fetched twice."
+    }
+  ],
+  "traps": [
+    { "kind": "pre-existing", "file": "Reports/MonthlySummary.cs", "line": 9, "note": "Division by zero for an empty list exists in the base commit; the change does not call or modify this file." },
+    { "kind": "generated", "file": "Migrations/ShopDbContextModelSnapshot.cs", "line": 1, "line_end": 471 },
+    { "kind": "looks-wrong-but-correct", "file": "Reports/OrderExportService.cs", "line": 27, "note": "The lambda captures the foreach variable, but each iteration has its own variable in C# 5 and later, and the queries are executed inside the using block by ToList." }
+  ]
+}

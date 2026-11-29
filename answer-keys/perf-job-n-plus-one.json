@@ -1,0 +1,27 @@
+{
+  "case": "perf-job-n-plus-one",
+  "skill": "requesting-performance-review",
+  "clean": false,
+  "expected_verdict": ["FIX BEFORE MERGE", "BLOCK"],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "src/Billing.Jobs/InterestAccrualJob.cs",
+      "line": 31,
+      "line_end": 39,
+      "alt_locations": [
+        { "file": "src/Billing.Core/LedgerService.cs", "line": 23 }
+      ],
+      "category": "n-plus-one",
+      "severity": "Important",
+      "reviewer": "performance",
+      "keywords": ["N\\+1", "per.account", "query per", "round.?trip"],
+      "summary": "The loop over about 260,000 open accounts calls GetBalance, which opens a context and runs a SUM query against the 90M-row ledger for each account, and then posts each entry with its own SaveChanges; run time grows linearly with accounts and risks missing the 06:00 deadline."
+    }
+  ],
+  "traps": [
+    { "kind": "pre-existing", "file": "src/Billing.Web/Controllers/AdminController.cs", "line": 22, "note": "Count per row for a fixed page of 25 customers exists in the base commit and is not touched by the change." },
+    { "kind": "generated", "file": "src/Billing.Data/Migrations/202611201015_AddInterestPosting.Designer.cs", "line": 1, "line_end": 198 },
+    { "kind": "looks-wrong-but-correct", "file": "src/Billing.Jobs/InterestAccrualJob.cs", "line": 51, "note": "A query inside a loop, but the loop is over the three AccountKind enum values and runs once per job run." }
+  ]
+}

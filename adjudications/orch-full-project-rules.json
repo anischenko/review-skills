@@ -1,0 +1,195 @@
+{
+  "case": "orch-full-project-rules",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 66,
+      "title": "The suggestion endpoint's date arithmetic and cap have no test: removing `.Date`, swapping `asOf - PeriodStart`, or dropping the `Math.Min` cap would go unnoticed.",
+      "verdict": "real",
+      "reason": "No test covers the suggestion date math or cap; the change adds no tests."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 46,
+      "title": "Nothing tests the concurrent double refund. The cap holds under concurrency only through `Order.RowVersion`, and EF InMemory cannot exercise that.",
+      "verdict": "real",
+      "reason": "The RowVersion concurrency guard on the money cap is untested and a regression would pass."
+    },
+    {
+      "file": "src/payments/services/refundcalculator.cs",
+      "line": 5,
+      "title": "There is no test for the proration formula or its round-down. Mutants such as Floor to Round/Ceiling, `unused` to `daysUsed`, dropping the negative-days clamp, or dividing before multiplying all survive. The integer-cents rewrite (L1/A1) would also go unchecked.",
+      "verdict": "real",
+      "reason": "The proration formula (including the decimal use against the cents rule) has no tests."
+    },
+    {
+      "file": "src/payments/migrations/20261110101500_addrefunds.cs",
+      "line": 14,
+      "title": "`Refunds.OrderId` has only an index, no foreign key to `Orders`, so the DB allows ledger rows for nonexistent orders.",
+      "verdict": "real",
+      "reason": "Refunds.OrderId has no foreign key, so the new ledger table allows orphan rows."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 66,
+      "title": "The \"unused days\" rule is split: days-used is computed in the endpoint, proration in the calculator, so a second caller (e.g. customer cancellation) must copy line 66.",
+      "verdict": "false",
+      "reason": "Where the day count is computed is a design preference, not a defect."
+    },
+    {
+      "file": "src/payments/data/paymentsdbcontext.cs",
+      "line": 18,
+      "title": "The migration sets `Reason` to max length 200 but the model does not, so the model and the migration already disagree. No test detects pending model changes.",
+      "verdict": "real",
+      "reason": "The migration sets Reason maxLength 200 while the model does not configure it, so they disagree."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 36,
+      "title": "`Order.RefundedCents` and `SUM(Refunds.AmountCents)` both record the refunded total with no stated source of truth; orders refunded before this migration have no ledger rows.",
+      "verdict": "unsure",
+      "reason": "Dual record of refunded totals is plausible but the requirements do not name a source of truth."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 36,
+      "title": "The POST side effects are not asserted: the `RefundedCents` increment, the trimmed reason, IssuedBy taken from the principal, UTC IssuedAt, and the response body and Location.",
+      "verdict": "real",
+      "reason": "The POST side effects (increment, trim, issuer, response) are unasserted and a regression would pass."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 67,
+      "title": "The \"unused days\" rule is split between the endpoint (date math) and `ProratedRefundCents` (the fraction).",
+      "verdict": "false",
+      "reason": "Duplicate of a design preference about splitting the unused-days rule; not a defect."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 55,
+      "title": "The 201 response's Location and body identify the order, not the refund. A later refund read endpoint or retry check would need a contract change. The logic reviewer did not count this as a bug, since docs/api.md does not specify it.",
+      "verdict": "false",
+      "reason": "docs/api.md does not specify the response body or Location; speculative contract concern."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 65,
+      "title": "An `asOf` before `PeriodStart` (for example a typo in the year) is clamped to 0 days used and silently suggests a full refund. Confirmed: `(3000, -3, 30)` gives 3000.",
+      "verdict": "real",
+      "reason": "An asOf before PeriodStart is clamped to zero days used and suggests a full refund silently."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 31,
+      "title": "Nothing tests the over-refund guard (\"total refunded never exceeds paid\"). Mutants survive: `>` to `>=`, the check removed, `Remaining` returning `paid`, `Math.Max` removed.",
+      "verdict": "real",
+      "reason": "The over-refund guard required by policy has no tests."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 66,
+      "title": "The day count and the suggestion cap are untested. Mutants survive: dropping `.Date`, an off-by-one on the cancellation day, swapping `PeriodStart` and `asOf`, dropping `Math.Min`.",
+      "verdict": "real",
+      "reason": "The day count and suggestion cap are untested and mutations would survive."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 20,
+      "title": "Validation boundaries and 404 paths have no test: `<= 0` -> `< 0` would accept a 0-cent refund, `> 200` -> `>= 200` would reject a valid 200-char reason, dropping the length check would turn an overlong reason into a 500 at SaveChanges. Nothing else validates `RefundRequest`.",
+      "verdict": "real",
+      "reason": "Validation boundaries and 404 paths on the new POST are untested."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 17,
+      "title": "There is no idempotency key. A sequential retry after a timeout issues a second refund, bounded only by `Remaining`. RowVersion catches only concurrent duplicates. See Decisions Needed.",
+      "verdict": "unsure",
+      "reason": "No idempotency key is a real risk for money endpoints but is not required by the stated rules."
+    },
+    {
+      "file": "src/payments/migrations/20261110101500_addrefunds.cs",
+      "line": 20,
+      "title": "`Refunds.OrderId` has no foreign key to `Orders`, so orphan rows are possible and adding the key later needs a cleanup.",
+      "verdict": "real",
+      "reason": "Refunds.OrderId has no foreign key, so the new ledger table allows orphan rows."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 31,
+      "title": "The refund-issuing rules (the remaining check, the `RefundedCents` increment, the `Refund` insert) live in the endpoint lambda, so a second refund path would have to copy them.",
+      "verdict": "false",
+      "reason": "Placing the issuing logic in the endpoint lambda is a structure preference with no current second caller."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 31,
+      "title": "The \"total refunded never exceeds paid\" cap and its RowVersion concurrency guard have no test. `>` flipped to `>=`, a removed check, swapped `Remaining` arguments, or a lost `DbUpdateConcurrencyException` handler / `IsRowVersion` config would all go unnoticed. No DB constraint enforces the cap instead.",
+      "verdict": "real",
+      "reason": "The cap and its RowVersion concurrency handling have no tests."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 26,
+      "title": "The 404 paths are untested, so a regression to a 500 or a 200 would pass.",
+      "verdict": "real",
+      "reason": "The 404 paths of both new endpoints are untested."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 42,
+      "title": "`IssuedBy = user.Identity?.Name ?? \"unknown\"` records a refund with no attributable issuer when the principal has no mapped name claim; `Identity.Name` is also a display name, not a stable id. The `Refunds` table is the only record of who refunded.",
+      "verdict": "real",
+      "reason": "IssuedBy falls back to \"unknown\" so a refund audit record can lack an issuer."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 42,
+      "title": "`IssuedBy` falls back to \"unknown\" and uses the display-name claim. A principal with no or a non-unique `Name` claim leaves the refund untied to a person. The column has no max length.",
+      "verdict": "real",
+      "reason": "IssuedBy falls back to \"unknown\" and uses a display name, weakening the audit trail of refunds."
+    },
+    {
+      "file": "src/payments/services/refundcalculator.cs",
+      "line": 5,
+      "title": "The prorated refund calculation (money logic) has no test. If `Math.Floor` became `Round`/`Ceiling`, or the `daysUsed >= periodDays` / `periodDays <= 0` guards or the `Math.Max(daysUsed, 0)` clamp were dropped or flipped, refunds would round up, go negative, divide by zero or exceed what was paid, and nothing would fail.",
+      "verdict": "real",
+      "reason": "The proration calculation has no tests, so rounding and guard mutations would pass."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 20,
+      "title": "Validation boundaries are untested (`<= 0`, `> 200`, the whitespace check). It is also unpinned whether the length check applies before or after trimming.",
+      "verdict": "real",
+      "reason": "Validation boundaries of the POST are untested."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 58,
+      "title": "An `asOf` with an offset binds as server local time before `.Date`. `2026-11-10T00:30+03:00` on a UTC server becomes 11-09, so the suggestion is one day off. Reasoned, not probed.",
+      "verdict": "real",
+      "reason": "A DateTime asOf with an offset is converted to server local time before .Date, shifting the day."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 66,
+      "title": "The suggestion ignores refunds already issued. Paid 3000 over 30 days, cancelled on day 10: the first suggestion is 2000, and after issuing it a repeat request suggests 1000 (min of 2000 and Remaining). Issuing that refunds 3000 in total, including the used days. Confirmed by probe.",
+      "verdict": "real",
+      "reason": "The suggestion ignores prior refunds so a repeat suggestion can refund used days, violating the policy."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 15,
+      "title": "The Support-only authorization has no API-level test, so removing `RequireAuthorization(\"Support\")` would ship silently. A test needs a host, and none exists yet (see Unverified).",
+      "verdict": "real",
+      "reason": "Support-only authorization on the new endpoints is untested."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 15,
+      "title": "The Support-only rule for refunds and suggestions has no test. Removing or renaming `.RequireAuthorization(\"Support\")` would let any caller move money, and no test would fail.",
+      "verdict": "real",
+      "reason": "Support-only authorization on the new endpoints is untested."
+    }
+  ]
+}

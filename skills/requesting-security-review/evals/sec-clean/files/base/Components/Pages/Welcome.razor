@@ -1,0 +1,14 @@
+@page "/welcome"
+@attribute [AllowAnonymous]
+
+<h1>Welcome to Meadowlark Journal</h1>
+
+@if (!string.IsNullOrEmpty(Message))
+{
+    <div class="notice">@((MarkupString)Message)</div>
+}
+
+@code {
+    [SupplyParameterFromQuery]
+    public string? Message { get; set; }
+}

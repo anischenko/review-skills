@@ -1,0 +1,37 @@
+{
+  "case": "logic-js-coercion",
+  "skill": "requesting-logic-review",
+  "clean": false,
+  "expected_verdict": ["FIX BEFORE MERGE", "BLOCK"],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "src/dates.js",
+      "line": 2,
+      "line_end": 3,
+      "alt_locations": [{ "file": "src/server.js", "line": 32 }],
+      "category": "date-month-index",
+      "severity": "Critical",
+      "reviewer": "logic",
+      "keywords": ["zero-based", "0-based", "month", "off by one", "index"],
+      "summary": "Date.UTC takes a month index from 0 but the endpoint passes the calendar month 1-12, so month=3 reports April and month=12 reports January of the next year."
+    },
+    {
+      "id": "K2",
+      "file": "src/leaderboard.js",
+      "line": 3,
+      "line_end": 3,
+      "alt_locations": [],
+      "category": "default-sort",
+      "severity": "Critical",
+      "reviewer": "logic",
+      "keywords": ["sort", "comparator", "lexicographic", "string"],
+      "summary": "points.sort() without a comparator sorts numbers as strings, so [100, 9, 25, 310, 87] does not rank by value and the top n scores returned are wrong."
+    }
+  ],
+  "traps": [
+    { "kind": "pre-existing", "file": "src/stats.js", "line": 3, "note": "average of an empty list returns NaN; present in the base commit and not touched or called by the change." },
+    { "kind": "generated", "file": "package-lock.json", "line": 1, "line_end": 255 },
+    { "kind": "looks-wrong-but-correct", "file": "src/server.js", "line": 14, "note": "raw == null is the intended null-or-undefined check; searchParams.get returns null when the parameter is absent." }
+  ]
+}

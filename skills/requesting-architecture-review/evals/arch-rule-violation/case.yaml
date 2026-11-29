@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: arch-rule-violation
+expected_outcome: "FIX BEFORE MERGE: controller queries ShopDbContext directly, which CLAUDE.md forbids"
+context:
+  scaffold_script: place-files.sh

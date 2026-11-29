@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/Mailroom/Mailroom.csproj" />
+  <Project Path="tests/Mailroom.Tests/Mailroom.Tests.csproj" />
+  <Project Path="tests/Mailroom.LiveTests/Mailroom.LiveTests.csproj" />
+</Solution>

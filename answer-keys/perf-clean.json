@@ -1,0 +1,12 @@
+{
+  "case": "perf-clean",
+  "skill": "requesting-performance-review",
+  "clean": true,
+  "expected_verdict": ["PASS"],
+  "findings": [],
+  "traps": [
+    { "kind": "pre-existing", "file": "Services/LegacyExport.cs", "line": 20, "note": "Query per order inside the loop exists in the base commit, is not called by the new endpoint, and is not touched by the change." },
+    { "kind": "generated", "file": "Migrations/OrdersDbModelSnapshot.cs", "line": 1, "line_end": 184 },
+    { "kind": "looks-wrong-but-correct", "file": "Services/OrderQueryService.cs", "line": 47, "line_end": 52, "note": "Nested loops over lines and discount rules, but lines are capped at 20 per order by the code and the validation, there are 3 rules, and a page has at most 50 orders, so the work is bounded and tiny." }
+  ]
+}

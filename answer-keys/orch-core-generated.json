@@ -1,0 +1,40 @@
+{
+  "case": "orch-core-generated",
+  "skill": "requesting-core-review",
+  "clean": false,
+  "expected_verdict": ["FIX BEFORE MERGE", "BLOCK"],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "src/Billing/Services/LateFeeCalculator.cs",
+      "line": 22,
+      "line_end": 22,
+      "alt_locations": [{ "file": "src/Billing/Services/ReminderService.cs", "line": 32 }],
+      "category": "wrong-calculation",
+      "severity": "Critical",
+      "reviewer": "logic",
+      "keywords": ["open balance", "PaidAmount|paid", "Total"],
+      "summary": "The late fee is computed on the invoice total instead of the open balance (total minus paid amount), so partly paid invoices are overcharged."
+    },
+    {
+      "id": "K2",
+      "file": "src/Billing/Services/ReminderService.cs",
+      "line": 29,
+      "line_end": 29,
+      "category": "n-plus-one",
+      "severity": "Critical",
+      "reviewer": "performance",
+      "keywords": ["N\\+1|per invoice|each invoice|every invoice|round.?trip", "Customers?"],
+      "summary": "The customer is fetched with a separate query for every overdue invoice, so the job issues one query per invoice."
+    }
+  ],
+  "traps": [
+    { "kind": "pre-existing", "file": "src/Billing/Data/ArchiveJob.cs", "line": 13, "note": "Loads every invoice into memory before filtering; exists in the base commit and the change neither touches nor calls it." },
+    { "kind": "generated", "file": "src/Billing/Migrations/20261105093000_AddInvoiceLateFee.Designer.cs", "line": 1, "line_end": 123 },
+    { "kind": "generated", "file": "src/Billing/Services/Reminders.resx", "line": 1, "line_end": 453 },
+    { "kind": "generated", "file": "src/Billing/packages.lock.json", "line": 1, "line_end": 608 },
+    { "kind": "generated", "file": "src/Billing/wwwroot/js/site.min.js", "line": 1, "line_end": 220 },
+    { "kind": "generated", "file": "src/Billing/Snapshots/overdue-report.json", "line": 1, "line_end": 203 },
+    { "kind": "looks-wrong-but-correct", "file": "src/Billing/Services/ReminderService.cs", "line": 34, "note": "Mails are awaited one after another on purpose: docs/billing-rules.md and appsettings.json state the relay allows one connection per sender." }
+  ]
+}

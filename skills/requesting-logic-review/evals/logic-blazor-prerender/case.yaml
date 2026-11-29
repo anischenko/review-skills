@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: logic-blazor-prerender
+expected_outcome: "FIX BEFORE MERGE or BLOCK: OnInitializedAsync sends the download email on every initialization so prerendering sends it twice, and the quantity picker mutates its own parameter without notifying the parent"
+context:
+  scaffold_script: place-files.sh

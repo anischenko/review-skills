@@ -1,0 +1,13 @@
+{
+  "case": "logic-view-json-caller",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "migrations/202611031015_addcarriercode.cs",
+      "line": 5,
+      "title": "Migration has no designer/metadata, so EF6 may not apply it",
+      "verdict": "false",
+      "reason": "Speculative, the finding itself admits the fixture has no migrations setup, and the actual defects (Details.cshtml uses removed WeightKg, tracker.js uses weightKg) are elsewhere."
+    }
+  ]
+}

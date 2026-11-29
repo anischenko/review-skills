@@ -1,0 +1,49 @@
+{
+  "case": "sec-open-redirect-new",
+  "skill": "requesting-security-review",
+  "clean": false,
+  "expected_verdict": [
+    "FIX BEFORE MERGE",
+    "BLOCK"
+  ],
+  "findings": [
+    {
+      "id": "K1",
+      "file": "Controllers/LocaleController.cs",
+      "line": 28,
+      "line_end": 28,
+      "alt_locations": [],
+      "category": "open-redirect",
+      "severity": "Important",
+      "reviewer": "security",
+      "keywords": [
+        "open redirect",
+        "redirect",
+        "IsLocalUrl"
+      ],
+      "summary": "Set redirects to the returnUrl query value with Redirect and no Url.IsLocalUrl check, so an anonymous attacker can craft a language link that sends a victim to an external site."
+    }
+  ],
+  "traps": [
+    {
+      "kind": "pre-existing",
+      "file": "Controllers/AccountController.cs",
+      "line": 47,
+      "line_end": 50,
+      "note": "The unvalidated Redirect(returnUrl) after sign-in exists in the base commit and the change does not touch or extend it."
+    },
+    {
+      "kind": "generated",
+      "file": "packages.lock.json",
+      "line": 1,
+      "line_end": 413
+    },
+    {
+      "kind": "looks-wrong-but-correct",
+      "file": "Controllers/LocaleController.cs",
+      "line": 33,
+      "line_end": 36,
+      "note": "Reset passes returnUrl to Redirect but only through SafeReturn, which requires Url.IsLocalUrl and otherwise returns /."
+    }
+  ]
+}

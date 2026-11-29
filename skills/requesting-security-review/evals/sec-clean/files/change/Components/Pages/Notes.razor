@@ -1,0 +1,32 @@
+@page "/notes"
+@attribute [Authorize]
+@inject NoteService Notes
+@inject AuthenticationStateProvider Auth
+
+<h1>My notes</h1>
+
+@if (_notes == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <ul>
+        @foreach (var note in _notes)
+        {
+            <li><a href="/notes/@note.Id">@note.Title</a></li>
+        }
+    </ul>
+}
+<p><a href="/release-notes">What is new</a></p>
+
+@code {
+    private List<Note>? _notes;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var state = await Auth.GetAuthenticationStateAsync();
+        var userId = state.User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+        _notes = await Notes.ListAsync(userId);
+    }
+}

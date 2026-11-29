@@ -1,0 +1,125 @@
+{
+  "case": "orch-full-adaptive",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "",
+      "line": 0,
+      "title": "No test project exists",
+      "verdict": "real",
+      "reason": "New tier and bonus logic ships with no tests at all, so regressions would go unnoticed."
+    },
+    {
+      "file": "src/loyalty/pointscalculator.cs",
+      "line": 17,
+      "title": "Large-order bonus boundary untested, and the code uses `>` where the rules say \"100.00 or more\"",
+      "verdict": "real",
+      "reason": "Code uses > while the rules say 100.00 or more earns the bonus, so an order of exactly 100.00 loses 10 points, and it is untested."
+    },
+    {
+      "file": "src/loyalty/tierresolver.cs",
+      "line": 7,
+      "title": "Tier thresholds and anniversary logic untested",
+      "verdict": "real",
+      "reason": "New tier threshold and anniversary logic has no tests."
+    },
+    {
+      "file": "src/loyalty/pointscalculator.cs",
+      "line": 19,
+      "title": "\"Bonus is not multiplied\" untested",
+      "verdict": "real",
+      "reason": "The unmultiplied-bonus rule is untested, so multiplying the bonus would go unnoticed."
+    },
+    {
+      "file": "src/loyalty/pointscalculator.cs",
+      "line": 16,
+      "title": "Tier multipliers and their rounding untested; swapped multipliers or Round instead of Floor survive",
+      "verdict": "real",
+      "reason": "Multipliers and floor rounding are untested, so swapped values or Round would ship."
+    },
+    {
+      "file": "src/loyalty/tierresolver.cs",
+      "line": 8,
+      "title": "Month-end and leap-day start dates not pinned",
+      "verdict": "unsure",
+      "reason": "The rules do not define month-end behavior, so what a test should assert is a design decision."
+    },
+    {
+      "file": "src/loyalty/pointscalculator.cs",
+      "line": 15,
+      "title": "Integer overflow on very large totals",
+      "verdict": "false",
+      "reason": "The (int) cast on large totals predates the change and no input-range requirement exists; speculative."
+    },
+    {
+      "file": "src/loyalty/tierresolver.cs",
+      "line": 8,
+      "title": "A customer who joined on 29 February (or the 29th-31st) reaches each tier a day late when the anniversary month is shorter",
+      "verdict": "unsure",
+      "reason": "Joining on the 29th-31st does reach a tier a day late in short months, but the rules do not specify anniversary handling."
+    },
+    {
+      "file": "src/loyalty/tierresolver.cs",
+      "line": 13,
+      "title": "The rules for one tier live in two classes",
+      "verdict": "false",
+      "reason": "Design preference about where thresholds and multipliers live, not a defect."
+    },
+    {
+      "file": "src/loyalty/pointscalculator.cs",
+      "line": 8,
+      "title": "Tier is a free parameter of `Calculate`, latent if a host binds it from a request",
+      "verdict": "false",
+      "reason": "Speculative: no host or request binding exists in the code."
+    },
+    {
+      "file": "src/loyalty/properties/resources.designer.cs",
+      "line": 9,
+      "title": "The commit breaks the build: the resources class refers to `ResourceManager` and `resourceCulture`, which do not exist (about 180 CS0103 errors)",
+      "verdict": "real",
+      "reason": "The designer file references undefined ResourceManager and resourceCulture, so the project no longer compiles."
+    },
+    {
+      "file": "src/loyalty/tierresolver.cs",
+      "line": 13,
+      "title": "Tier policy split across two classes (thresholds and multipliers)",
+      "verdict": "false",
+      "reason": "Design preference about where thresholds and multipliers live, not a defect."
+    },
+    {
+      "file": "src/loyalty/pointscalculator.cs",
+      "line": 10,
+      "title": "Zero and negative totals not tested across tiers",
+      "verdict": "false",
+      "reason": "The zero/negative early return is unchanged and independent of tier, so a regression there is implausible."
+    },
+    {
+      "file": "src/loyalty/properties/resources.designer.cs",
+      "line": 9,
+      "title": "The change does not compile: 90 `MessageN` properties use `ResourceManager` and `resourceCulture`, which are not defined (180 CS0103 errors)",
+      "verdict": "real",
+      "reason": "The diff adds 90 properties referencing ResourceManager and resourceCulture, which are defined nowhere in the repo, so the project cannot compile."
+    },
+    {
+      "file": "src/loyalty/tierresolver.cs",
+      "line": 7,
+      "title": "No tests for the 12- and 36-month boundaries or the partial-month rule",
+      "verdict": "real",
+      "reason": "The new TierResolver has exact boundary logic (12/36 months, day-of-month adjustment) and the repo has no tests, so a regression in the boundaries would go unnoticed."
+    },
+    {
+      "file": "src/loyalty/pointscalculator.cs",
+      "line": 15,
+      "title": "Tier multipliers, flooring and bonus-not-multiplied have no test that would fail",
+      "verdict": "real",
+      "reason": "The repo has no tests at all and the new multiplier, flooring and bonus logic (which already has a >= vs > threshold bug at 100.00) would regress unnoticed."
+    },
+    {
+      "file": "src/loyalty/tierresolver.cs",
+      "line": 7,
+      "title": "TierResolver boundaries and the partial-month rule have no tests",
+      "verdict": "real",
+      "reason": "TierResolver is new with month-boundary and day-of-month arithmetic and no tests exist, so off-by-one regressions at 12 and 36 months would ship unnoticed."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "case": "sec-mvc-idor",
+  "adjudicator": "Sonnet 5.5, blind (old and new findings merged, unlabeled)",
+  "verdicts": [
+    {
+      "file": "controllers/invoicescontroller.cs",
+      "line": 70,
+      "title": "Share link cannot be revoked and never expires",
+      "verdict": "false",
+      "reason": "Revocation or expiry is not in the requirements, and the link exposes only paid or open status, so this is a design preference rather than a defect."
+    },
+    {
+      "file": "models/invoice.cs",
+      "line": 24,
+      "title": "Share tokens are stored in plain text",
+      "verdict": "false",
+      "reason": "The token is 256-bit random and only exposes paid or open status, so hashing it in the database adds little."
+    },
+    {
+      "file": "controllers/invoicescontroller.cs",
+      "line": 39,
+      "title": "Formula injection in the CSV export",
+      "verdict": "real",
+      "reason": "Note text is only quote-doubled, so a leading = stays a live formula in the downloaded CSV, and because UpdateNote and Download have no ownership check another customer's note can reach a victim."
+    },
+    {
+      "file": "controllers/invoicescontroller.cs",
+      "line": 70,
+      "title": "Status links never expire and cannot be revoked",
+      "verdict": "false",
+      "reason": "Same as finding 1: the finding itself admits low impact and the requirements do not ask for expiry or revocation."
+    },
+    {
+      "file": "controllers/invoicescontroller.cs",
+      "line": 39,
+      "title": "CSV formula injection through the note field",
+      "verdict": "real",
+      "reason": "The note is user-controlled, is not neutralised for leading =, +, - or @ in the new CSV export, and can be written onto any invoice because UpdateNote has no ownership check."
+    },
+    {
+      "file": "controllers/invoicescontroller.cs",
+      "line": 71,
+      "title": "The share URL is built from the request's Host header and scheme",
+      "verdict": "false",
+      "reason": "The URL is returned only to the requesting owner, so a spoofed Host affects only the attacker, and the http-behind-proxy concern is speculative."
+    },
+    {
+      "file": "controllers/invoicescontroller.cs",
+      "line": 39,
+      "title": "CSV formula injection through the note",
+      "verdict": "real",
+      "reason": "The free-text note is written into the CSV with only quote doubling, so a leading = is not neutralized, and because UpdateNote has no ownership check an attacker can plant a formula in another customer's invoice that is then downloaded."
+    },
+    {
+      "file": "controllers/invoicescontroller.cs",
+      "line": 70,
+      "title": "Share token never expires and cannot be revoked, and it is stored in plaintext",
+      "verdict": "false",
+      "reason": "The token is 256-bit random and exposes only Paid/Open, which meets the stated requirements; missing expiry, revocation and hashing are optional hardening, not a defect in this change."
+    }
+  ]
+}
