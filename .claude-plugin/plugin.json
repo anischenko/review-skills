@@ -1,0 +1,10 @@
+{
+  "name": "review-skills",
+  "version": "0.1.0",
+  "description": "Focused code-review skills: logic, performance, security, architecture and test reviewers, plus core and full reviews that run them in parallel and merge one verdict.",
+  "author": { "name": "anischenko", "url": "https://github.com/anischenko" },
+  "homepage": "https://github.com/anischenko/review-skills",
+  "repository": "https://github.com/anischenko/review-skills",
+  "license": "MIT",
+  "keywords": ["code-review", "review", "skills", "security", "performance", "testing", "architecture"]
+}

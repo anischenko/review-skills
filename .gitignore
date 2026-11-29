@@ -1,0 +1,20 @@
+# IDE
+.vs/
+
+# Build output
+bin/
+obj/
+
+# Local backups (e.g. old skill folders before switching to junctions)
+*.bak
+
+# Eval run workspaces and outputs
+workspace/
+runs/
+
+# Private eval cases that reference non-public code; never commit them
+private-evals/
+
+# Python
+__pycache__/
+*.pyc
