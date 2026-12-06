@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace HarborLearning.Portal.Controllers;
+namespace HarborLearning.Web.Controllers;
 
 [Authorize]
 public class HomeController : Controller

@@ -22,6 +22,37 @@
       "title": "Unused `AddHttpContextAccessor()`",
       "verdict": "real",
       "reason": "Same as above: the registration added in this commit is unused anywhere in the codebase."
+    },
+    {
+      "file": "src/brightloaf.web/program.cs",
+      "line": 8,
+      "title": "Unused `IHttpContextAccessor` registration",
+      "verdict": "real",
+      "reason": "opus-v020: The line is indeed new and unused, but it breaks no written rule (CLAUDE.md has none about registrations) and an unused AddHttpContextAccessor singleton has no behavioural or maintenance cost beyond one line; the stated cost ('invites ambient HttpContext use') is speculative. Taste, no cost. | sonnet-v020: Added registration with no consumer; minor. | fable-v020: The line is added by the diff and nothing at Head consumes the service; the new endpoint does not need it.",
+      "votes": {
+        "opus-v020": "false",
+        "sonnet-v020": "real",
+        "fable-v020": "real"
+      },
+      "failure": "Program.cs:8 added by the diff; git grep HttpContextAccessor finds only this line, so the registration is dead code added by the change."
+    }
+  ],
+  "rounds": [
+    {
+      "run": "v0.2.0 release",
+      "adjudicator": "panel: opus-v020, sonnet-v020, fable-v020",
+      "panel": {
+        "judges": [
+          "opus-v020",
+          "sonnet-v020",
+          "fable-v020"
+        ],
+        "findings": 1,
+        "all_agree": 0,
+        "agreement": 0.0,
+        "kappa": -0.5
+      },
+      "added": 1
     }
   ]
 }

@@ -15,6 +15,70 @@
       "title": "Loads full Account entities for 260k rows when only Id and Kind are used",
       "verdict": "false",
       "reason": "One query materializing 260k small rows once a night is acceptable and the finding itself says so."
+    },
+    {
+      "file": "src/billing.jobs/interestaccrualjob.cs",
+      "line": 24,
+      "title": "Loads every column of all open accounts when only `Id` and `Kind` are used",
+      "verdict": "false",
+      "reason": "opus: Account has five small scalar columns (Customer is a lazy navigation and is not loaded; AsNoTracking is used); 260k such rows is a few tens of MB once per night, which the finding itself calls acceptable. Projecting to two columns saves little; no failure at the stated scale. | sonnet: Accounts has only 5 small columns (Models.cs:23-31); 260k no-tracking rows is a few tens of MB once per night, which the finding itself calls acceptable. Projection is a taste-level saving, not a real cost.",
+      "votes": {
+        "opus": "false",
+        "sonnet": "false"
+      }
+    },
+    {
+      "file": "src/billing.core/ledgerservice.cs",
+      "line": 27,
+      "title": "Each night re-sums every open account's entire ledger history through a non-covering index",
+      "verdict": "real",
+      "reason": "opus: The new GetBalance reads full history through a non-covering index; the cost is visible in the query and index definition and grows with the table. | sonnet: Index definition and query shape are visible in the code; introduced by the new job's use.",
+      "votes": {
+        "opus": "real",
+        "sonnet": "real"
+      },
+      "failure": "LedgerService.cs:27-30, called per account from InterestAccrualJob.cs:31: SUM(Amount) WHERE AccountId=@id can only use the AccountId-only index (BillingContext.cs:19), which lacks Amount, so each of the ~90M ledger rows of open accounts costs a key lookup every night (~346 per account), and the job itself appends up to 260k rows a night, so the per-run cost grows nightly even without account growth."
+    },
+    {
+      "file": "src/billing.core/ledgerservice.cs",
+      "line": 27,
+      "title": "Each balance sums the account's whole ledger history through a non-covering index",
+      "verdict": "real",
+      "reason": "opus: Same problem as the previous finding; index definition and query shape confirm it. | sonnet: Duplicate of the previous finding; same code evidence.",
+      "votes": {
+        "opus": "real",
+        "sonnet": "real"
+      },
+      "failure": "LedgerService.cs:27-30: for each of 260k open accounts the query seeks the AccountId index and does a key lookup per entry to read Amount (~90M random lookups per run on a 90M-row table), and every run adds up to 260k more rows, so the nightly cost rises monotonically."
+    },
+    {
+      "file": "src/billing.core/ledgerservice.cs",
+      "line": 27,
+      "title": "Every balance is re-summed from full ledger history each night through a non-covering index",
+      "verdict": "real",
+      "reason": "opus-v020: No balance column, snapshot or covering index exists in models or migrations; the re-sum of full history is new in this change. | sonnet-v020: per-account full-history sum on non-covering index; job introduced it",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real"
+      },
+      "failure": "LedgerService.cs:27-30 called per open account from InterestAccrualJob.cs:32: SUM(Amount) WHERE AccountId=@id is served by the only index HasIndex(AccountId) (BillingContext.cs:19), which does not cover Amount, so each of ~350 rows per account costs a key lookup into the clustered index: ~90M random lookups per night over the whole history, and the job itself appends ~260k LedgerEntries per night so the work grows every run."
+    }
+  ],
+  "rounds": [
+    {
+      "run": "v0.2.0 release",
+      "adjudicator": "panel: opus-v020, sonnet-v020",
+      "panel": {
+        "judges": [
+          "opus-v020",
+          "sonnet-v020"
+        ],
+        "findings": 1,
+        "all_agree": 1,
+        "agreement": 1.0,
+        "kappa": 1.0
+      },
+      "added": 1
     }
   ]
 }

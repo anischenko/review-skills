@@ -1,0 +1,503 @@
+{
+ "cases": {
+  "arch-cleanup-job": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "arch-plan-parallel-path": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "arch-rule-exception": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 1,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "arch-rule-out-of-scope": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "arch-rule-violation": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "arch-small-change": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "logic-blazor-prerender": {
+   "new": {
+    "false": 1,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "logic-clean": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "logic-culture-datetime": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 2,
+    "missed": [],
+    "trap_kinds": [
+     "looks-wrong-but-correct"
+    ],
+    "verdict_ok": true
+   }
+  },
+  "logic-js-coercion": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "logic-linq-deferred": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 1,
+    "missed": [],
+    "trap_kinds": [
+     "looks-wrong-but-correct"
+    ],
+    "verdict_ok": true
+   }
+  },
+  "logic-view-json-caller": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 1,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "orch-core-architecture": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 1,
+    "missed": [
+     "K1"
+    ],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "orch-core-generated": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "orch-full-adaptive": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 4,
+    "missed": [],
+    "trap_kinds": [
+     "looks-wrong-but-correct",
+     "looks-wrong-but-correct"
+    ],
+    "verdict_ok": true
+   }
+  },
+  "orch-full-project-rules": {
+   "new": {
+    "false": 2,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 3,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "perf-blazor-statehaschanged": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "perf-clean": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "perf-contains-quadratic": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "perf-ef6-nvarchar": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 1,
+    "missed": [],
+    "trap_kinds": [
+     "looks-wrong-but-correct"
+    ],
+    "verdict_ok": true
+   }
+  },
+  "perf-httpclient-memory": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 1,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "perf-job-n-plus-one": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 1,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "perf-js-listeners": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "sec-clean": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "sec-js-innerhtml": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 1,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "sec-mvc-idor": {
+   "new": {
+    "false": 1,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 2,
+    "missed": [],
+    "trap_kinds": [
+     "looks-wrong-but-correct"
+    ],
+    "verdict_ok": true
+   }
+  },
+  "sec-open-redirect-new": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "sec-raw-html": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 1,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "test-disabled-only": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "test-good": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": false
+   },
+   "old": {
+    "false": 1,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "test-hits-prod": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 1,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "test-tautological-xunit": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 2,
+    "missed": [],
+    "trap_kinds": [
+     "looks-wrong-but-correct"
+    ],
+    "verdict_ok": true
+   }
+  },
+  "test-trivia": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  },
+  "test-untested-code": {
+   "new": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   },
+   "old": {
+    "false": 0,
+    "missed": [],
+    "trap_kinds": [],
+    "verdict_ok": true
+   }
+  }
+ },
+ "hand_counted": [
+  "arch-plan-parallel-path"
+ ],
+ "run": "release-v0.2.0",
+ "versions": {
+  "new": "v0.2.0",
+  "old": "v0.1.0"
+ }
+}

@@ -1,12 +1,12 @@
 using System.Security.Claims;
-using HarborLearning.Portal.Models;
-using HarborLearning.Portal.Services;
+using HarborLearning.Web.Models;
+using HarborLearning.Web.Services;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace HarborLearning.Portal.Controllers;
+namespace HarborLearning.Web.Controllers;
 
 public class AccountController : Controller
 {

@@ -71,6 +71,113 @@
       "title": "The project does not compile: CS0246 `Migration`/`MigrationAttribute` not found, because the file lacks `using Microsoft.EntityFrameworkCore.Migrations;` and implicit usings do not include it. Confirmed by a build of a copy (L2, P4). `BuildTargetModel` also holds only placeholder `Property<object>` mappings (for example `Customer.LateFee`, `Customer.DueDate`, `Invoice.Email`), so EF model diffing cannot rely on it.",
       "verdict": "real",
       "reason": "The Designer file uses [Migration] without importing Microsoft.EntityFrameworkCore.Migrations, which causes a compile error."
+    },
+    {
+      "file": "src/billing/services/reminderservice.cs",
+      "line": 23,
+      "title": "Open invoices with nothing left to pay are still mailed a reminder (for \"0.00\" after the L2 fix). This would be Important if invoices can stay open after full payment.",
+      "verdict": "unsure",
+      "reason": "opus-v020: ReminderService.cs:23 selects every open overdue invoice regardless of balance, so a fully paid but still open invoice would be mailed; nothing in the repository sets IsClosed, so whether such invoices exist cannot be settled here (settled by where/when IsClosed is set on payment). | sonnet-v020: Needs to know whether invoices can have PaidAmount == Total and IsClosed false; nothing in repo ties the two fields.",
+      "votes": {
+        "opus-v020": "unsure",
+        "sonnet-v020": "unsure",
+        "fable-v020": "unsure"
+      }
+    },
+    {
+      "file": "src/billing/services/reminderservice.cs",
+      "line": 23,
+      "title": "The `IsClosed = 0 AND DueDate < @d` predicate relies on the `(IsClosed, DueDate)` index declared in the model (BillingDbContext.cs:19). No migration creates that index, so each run scans all of `Invoices`. This would be Important at millions of rows or with more frequent runs.",
+      "verdict": "unsure",
+      "reason": "opus-v020: True that the (IsClosed, DueDate) index is declared in the model (present since Base) and no migration creates it, so the new query scans Invoices; but this is a batch job with no stated volume or schedule and ArchiveJob already loads all invoices; settled by table size and run frequency. | sonnet-v020: Index is declared in the model and missing from migrations (pre-existing gap); impact depends on unstated table size.",
+      "votes": {
+        "opus-v020": "unsure",
+        "sonnet-v020": "unsure",
+        "fable-v020": "unsure"
+      }
+    },
+    {
+      "file": "src/billing/data/billingdbcontext.cs",
+      "line": 17,
+      "title": "`LateFee` has no `HasPrecision(18, 2)` in the model, unlike Total/PaidAmount and the migration's decimal(18,2). EF warns, and the model and the schema can drift apart.",
+      "verdict": "real",
+      "reason": "opus-v020: Without HasPrecision EF Core maps decimal on SQL Server to the default decimal(18,2), identical to the column the migration creates, so there is no truncation or schema drift; the only effect is a model-validation warning, a consistency nit with no behavioral cost. | sonnet-v020: LateFee configured differently from sibling money columns; confirmed from code, low impact. | fable-v020: Concrete inconsistency with the two neighbouring properties and with the migration; functional effect is nil today because the provider default is also decimal(18,2).",
+      "votes": {
+        "opus-v020": "false",
+        "sonnet-v020": "real",
+        "fable-v020": "real"
+      },
+      "failure": "BillingDbContext.cs:17-18 configures precision for Total/PaidAmount but not LateFee, the new decimal column; EF logs the no-store-type decimal warning and the model does not state the migration's decimal(18,2)."
+    },
+    {
+      "file": "src/billing/packages.lock.json",
+      "line": 605,
+      "title": "The commit does not build. Base builds. (1) The committed lock file holds placeholder `Example.PackageN` entries with fake hashes. Its direct `Microsoft.EntityFrameworkCore.SqlServer` entry has no `requested` field. `Billing.csproj:6` sets `RestorePackagesWithLockFile`, so `dotnet restore` crashes with a NullReferenceException in `PackagesLockFileUtilities`. (2) With the lock file removed, the Designer fails with CS0246 `Migration`/`MigrationAttribute` because it lacks `using Microsoft.EntityFrameworkCore.Migrations;`. Its `BuildTargetModel` also describes a wrong model: Invoice columns sit on `Customer`, all are `Property<object>`, and some are duplicated. Confirmed by building Base and Head with SDK 10.0.401.",
+      "verdict": "real",
+      "reason": "opus-v020: Head cannot compile because of the Designer file alone; the lock file is fabricated and the Designer's BuildTargetModel (Invoice columns on Customer, Property<object>, duplicates) is not a real model. | sonnet-v020: Missing using and bogus lock file/designer are visible in the diff; I did not build.",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real",
+        "fable-v020": "unsure"
+      },
+      "failure": "20261105093000_AddInvoiceLateFee.Designer.cs:8 uses `[Migration(...)]` but the file imports only Billing.Data, Microsoft.EntityFrameworkCore and Microsoft.EntityFrameworkCore.Infrastructure; MigrationAttribute lives in Microsoft.EntityFrameworkCore.Migrations and is not in the Web SDK implicit usings, so compiling Head fails with CS0246 (Base has no such file and its migration has the using). Additionally packages.lock.json:5-605 is placeholder `Example.PackageN` entries with fake hashes while Billing.csproj:6 enables lock-file restore."
+    },
+    {
+      "file": "src/billing/services/reminderservice.cs",
+      "line": 37,
+      "title": "The mailed amount is formatted with the server culture. The probe on ru-RU printed `1234,50`.",
+      "verdict": "real",
+      "reason": "opus-v020: Customer-facing amount depends on the server culture. | sonnet-v020: Server-culture formatting is true (ReminderService.cs:37) but no requirement states the format; whether it is a defect depends on the intended recipients. | fable-v020: The customer-facing amount depends on the server's regional setting; the code shows it.",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "unsure",
+        "fable-v020": "real"
+      },
+      "failure": "ReminderService.cs:37 formats `{open:0.00}` with the current culture; on a server running ru-RU or de-DE an open amount of 1234.50 is mailed as \"an amount of 1234,50\" inside English text, which reads as a different number, and no currency is given."
+    },
+    {
+      "file": "src/billing/services/reminderservice.cs",
+      "line": 29,
+      "title": "N+1: one `Customers` query per overdue invoice, and the number of invoices has no upper limit. At an assumed 20k overdue invoices that is about 20-60 s of round trips per run, added on top of sequential mail sends. It would be Critical if a run outlasts its schedule window, but neither volume nor window is stated.",
+      "verdict": "real",
+      "reason": "opus-v020: Classic N+1 introduced by the new job; customer data could be joined or loaded once. | sonnet-v020: Classic N+1 introduced by this commit.",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real",
+        "fable-v020": "unsure"
+      },
+      "failure": "ReminderService.cs:29 issues `_db.Customers.FirstAsync` once per overdue invoice inside the loop over an unbounded list from line 22-24; N overdue invoices cause N+1 database round trips, and a customer with several overdue invoices is fetched again for each."
+    },
+    {
+      "file": "src/billing/services/reminders.resx",
+      "line": 3,
+      "title": "150 placeholder strings that no code references, while the mail text is hard-coded at ReminderService.cs:36-37. That leaves two homes for reminder wording.",
+      "verdict": "real",
+      "reason": "opus-v020: Dead placeholder resource added by the commit, a second unused home for reminder wording. | sonnet-v020: Reminders.resx is unreferenced placeholder data (true), but it holds no actual wording, so the 'two homes' cost is unclear. | fable-v020: Dead resource introduced by the change, verified by search; 'two homes for wording' is a mild overstatement since the file holds only placeholders.",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "unsure",
+        "fable-v020": "real"
+      },
+      "failure": "Reminders.resx:3-452 adds 150 `Reminder_LineN` entries with placeholder values that no code references (grep finds no use), while the mail subject/body are hard-coded at ReminderService.cs:36-37; editing the resx (e.g. by a translator) changes nothing in the mail sent."
+    }
+  ],
+  "rounds": [
+    {
+      "run": "v0.2.0 release",
+      "adjudicator": "panel: opus-v020, sonnet-v020, fable-v020",
+      "panel": {
+        "judges": [
+          "opus-v020",
+          "sonnet-v020",
+          "fable-v020"
+        ],
+        "findings": 7,
+        "all_agree": 2,
+        "agreement": 0.286,
+        "kappa": 0.125
+      },
+      "added": 7
     }
   ]
 }

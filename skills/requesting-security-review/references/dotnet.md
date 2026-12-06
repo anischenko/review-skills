@@ -16,6 +16,7 @@
 
 - `[AllowAnonymous]` added, `[Authorize]` missing, role checks only in views or menus.
 - An object loaded by id from the route, query or body with no owner or tenant filter (IDOR).
+- A new query that skips the tenant filter the rest of the code applies: `IgnoreQueryFilters()`, raw SQL, a new `DbSet` or a repository method that does not take the tenant.
 - **Over-posting:** model binding straight to an entity; use a view model or `[Bind]`.
 - **CSRF:** POST, PUT and DELETE actions without `[ValidateAntiForgeryToken]` in MVC 5, or antiforgery turned off in ASP.NET Core with cookie auth.
 
@@ -24,3 +25,4 @@
 - Secrets in `web.config` or `appsettings*.json`; connection strings or tokens in logs.
 - Detailed errors in production: `customErrors mode="Off"`, the developer exception page.
 - Permissive CORS with credentials; cookies without `Secure`, `HttpOnly` or `SameSite`.
+- JWT bearer setup with `ValidateAudience`, `ValidateIssuer`, `ValidateLifetime` or `ValidateIssuerSigningKey` set to `false`, or a signing key in configuration committed to the repository.

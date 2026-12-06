@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace HarborLearning.Portal.Models;
+namespace HarborLearning.Web.Models;
 
 public class LoginViewModel
 {

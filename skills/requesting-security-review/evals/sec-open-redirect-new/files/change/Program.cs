@@ -1,4 +1,4 @@
-using HarborLearning.Portal.Services;
+using HarborLearning.Web.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Localization;
 
@@ -21,7 +21,7 @@ app.UseRequestLocalization(o =>
     o.SetDefaultCulture("en")
         .AddSupportedCultures(SupportedCultures.All)
         .AddSupportedUICultures(SupportedCultures.All);
-    o.RequestCultureProviders.Insert(0, new CookieRequestCultureProvider { CookieName = "portal_culture" });
+    o.RequestCultureProviders.Insert(0, new CookieRequestCultureProvider { CookieName = "site_culture" });
 });
 app.UseStaticFiles();
 app.UseAuthentication();

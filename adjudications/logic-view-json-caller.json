@@ -8,6 +8,48 @@
       "title": "Migration has no designer/metadata, so EF6 may not apply it",
       "verdict": "false",
       "reason": "Speculative, the finding itself admits the fixture has no migrations setup, and the actual defects (Details.cshtml uses removed WeightKg, tracker.js uses weightKg) are elsewhere."
+    },
+    {
+      "file": "models/shipment.cs",
+      "line": 11,
+      "title": "Model and migration disagree on the column length",
+      "verdict": "unsure",
+      "reason": "opus-v020: The named failure does not follow: EF6 Add-Migration diffs the model against the previous migration's stored Target snapshot, not against hand-written Up() operations, so an unconstrained model does not produce an AlterColumn back to nvarchar(max) from this mismatch. Nothing in the repo writes CarrierCode, so the 8-char DB limit cannot cause a truncation error either. | sonnet-v020: Mismatch (migration maxLength 8, model no length) is real, but EF6 Add-Migration diffs the model against the last migration's Target snapshot, not the database, so the stated AlterColumn on next scaffold is doubtful; real cost would be truncation/SQL error for >8 chars, not what is claimed. Would settle by scaffolding a migration. | fable-v020: The mismatch is there: Migrations/202611031015_AddCarrierCode.cs:9 creates String(maxLength: 8) while Models/Shipment.cs:11 has no length attribute and TrackingContext has no OnModelCreating. But the consequence the finding names (the next Add-Migration emits AlterColumn to nvarchar(max)) is not shown: EF6 diffs the current model against the last migration's stored Target model, not against the Up() code, and the migration's .Designer.cs/.resx is not in the repository. If that snapshot was scaffolded from the model it already says max and no AlterColumn would be emitted. The migration's Designer/resx Target model (or a migrations Configuration) would settle it; nothing in the repository writes CarrierCode, so no truncation path is shown either.",
+      "votes": {
+        "opus-v020": "false",
+        "sonnet-v020": "unsure",
+        "fable-v020": "unsure"
+      }
+    },
+    {
+      "file": "migrations/202611031015_addcarriercode.cs",
+      "line": 5,
+      "title": "`AddCarrierCode` migration has no metadata part, so EF6 will not discover it, while the model already maps `CarrierCode`",
+      "verdict": "unsure",
+      "reason": "opus-v020: True that no IMigrationMetadata part exists in the repo and EF6 only discovers migrations that implement it, but the repo is partial: no project file, no DbMigrationsConfiguration, no earlier migrations, no config, so how the schema is applied (and whether migrations are used at all) cannot be seen. Settled by the project file and the deployment's schema process (Update-Database / initializer) showing whether this class is what adds the column. | sonnet-v020: Migration is partial and no Designer/IMigrationMetadata part exists in the repo, which EF6 needs for discovery; but the repo is an extract with no csproj, so a missing file may be a fixture artifact and deployment path is unknown. Would settle by seeing the project file/full commit.",
+      "votes": {
+        "opus-v020": "unsure",
+        "sonnet-v020": "unsure",
+        "fable-v020": "unsure"
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "run": "v0.2.0 release",
+      "adjudicator": "panel: opus-v020, sonnet-v020, fable-v020",
+      "panel": {
+        "judges": [
+          "opus-v020",
+          "sonnet-v020",
+          "fable-v020"
+        ],
+        "findings": 2,
+        "all_agree": 1,
+        "agreement": 0.5,
+        "kappa": -0.2
+      },
+      "added": 2
     }
   ]
 }

@@ -120,6 +120,59 @@
       "title": "TierResolver boundaries and the partial-month rule have no tests",
       "verdict": "real",
       "reason": "TierResolver is new with month-boundary and day-of-month arithmetic and no tests exist, so off-by-one regressions at 12 and 36 months would ship unnoticed."
+    },
+    {
+      "file": "src/loyalty/tierresolver.cs",
+      "line": 7,
+      "title": "The TierResolver thresholds (12 and 36 months) and the day-of-month rule have no test. A `>=` to `>` change or a dropped `months--` would move customers to the wrong tier a month early or late.",
+      "verdict": "real",
+      "reason": "opus-v020: New tier rules with no coverage at all; mutants survive. | sonnet-v020: New boundary logic added without any test.",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real"
+      },
+      "failure": "TierResolver.cs:13 and :18 (`>= 36`, `>= 12`) and the `months--` day-of-month adjustment at :8-11 are new and the repository has no test project; mutating `>= 12` to `> 12` makes a customer since 2023-03-15 still Standard on 2024-03-15 instead of Silver, and no test fails."
+    },
+    {
+      "file": "src/loyalty/properties/resources.designer.cs",
+      "line": 9,
+      "title": "The project does not compile at Head. The commit hand-adds 90 unused `MessageN => ResourceManager.GetString(\"MessageN\", resourceCulture)` accessors to a generated file, but `Resources` declares neither `ResourceManager` nor `resourceCulture`, it is not partial, and the repository has no `.resx`. `dotnet build` fails with 180 CS0103 errors at Head and succeeds with 0 errors at Base, so nothing in the change can ship and no test can run.",
+      "verdict": "real",
+      "reason": "opus-v020: Hand-added generated accessors reference members that do not exist; Base compiles, Head does not. | sonnet-v020: Undeclared identifiers verified by grep; the project cannot build.",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real"
+      },
+      "failure": "Resources.Designer.cs:9 onward: `internal static class Resources` (not partial) gets 90 accessors `ResourceManager.GetString(\"MessageN\", resourceCulture)`, but neither `ResourceManager` nor `resourceCulture` is declared anywhere in the project (Base's version only had the TierStandard literal), so Head fails to compile with CS0103 for each reference."
+    },
+    {
+      "file": "src/loyalty/pointscalculator.cs",
+      "line": 15,
+      "title": "No test covers the tier multipliers, the rounding down, the multiplier being applied to whole-unit base points, or the bonus staying unmultiplied. These are the core rules the change must follow \"exactly\". Every mutant (1.25 to 1.2, Floor to Round, a multiplied bonus) survives. The repository has no test project.",
+      "verdict": "real",
+      "reason": "opus-v020: Core rules the change must follow exactly are entirely untested. | sonnet-v020: Core rules changed with no tests.",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real"
+      },
+      "failure": "PointsCalculator.cs:15-27 adds multipliers 1.5/1.25, Floor of the multiplied points and an unmultiplied bonus with no test project in the repository; changing `1.25m` to `1.2m` (Silver 50.00 gives 60 instead of 62) or multiplying the bonus (Gold 101.00: 151+10=161 becomes 166) would ship with no failing test."
+    }
+  ],
+  "rounds": [
+    {
+      "run": "v0.2.0 release",
+      "adjudicator": "panel: opus-v020, sonnet-v020",
+      "panel": {
+        "judges": [
+          "opus-v020",
+          "sonnet-v020"
+        ],
+        "findings": 3,
+        "all_agree": 3,
+        "agreement": 1.0,
+        "kappa": 1.0
+      },
+      "added": 3
     }
   ]
 }

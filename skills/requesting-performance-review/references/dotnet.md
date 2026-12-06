@@ -10,6 +10,8 @@
 - **EF6 `nvarchar` vs `varchar`:** string parameters are `nvarchar` by default. Against a `varchar` column not mapped with `IsUnicode(false)` or `HasColumnType("varchar")`, SQL Server converts the column and scans the index. Check the mapping and the migration.
 - **Non-sargable predicates:** `LIKE '%x'`, functions on columns (`.ToLower()`, `.Date`, `Convert`), deep `Skip`/`Take` (OFFSET) on large tables.
 - **Materializing too early:** `ToList()` of a large set followed by filtering or paging in memory; `Count()` where `Any()` is enough.
+- **A growing table sent whole to the client:** every row returned to the browser or a Blazor component and filtered, sorted or paged there. It is fast in testing and grows linearly in production. Page and filter in the query.
+- **`Where(Func<T, bool>)` instead of `Expression<Func<...>>`:** passing a delegate to an `IQueryable` switches it to `IEnumerable` silently and loads the whole table.
 
 ## Memory and threads
 
@@ -18,6 +20,8 @@
 - Sync-over-async (`.Result`, `.Wait()`, `GetAwaiter().GetResult()`) and blocking I/O on request threads starve the thread pool.
 - Static caches or dictionaries with no size limit or expiry; `MemoryCache` without a size limit.
 - `Regex` constructed per call instead of a static or compiled instance; reflection per item.
+- `Task.WhenAll` over an unbounded list (thousands of parallel calls or queries) with no limit such as `Parallel.ForEachAsync` with `MaxDegreeOfParallelism` or a `SemaphoreSlim`. One `DbContext` shared by parallel tasks throws or corrupts tracking.
+- A subscription to a static or singleton event, or a `Timer`, that is never removed keeps every subscriber alive.
 
 ## Jobs
 

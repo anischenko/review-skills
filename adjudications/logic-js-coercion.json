@@ -43,6 +43,37 @@
       "title": "Two-digit years are mapped to the 1900s",
       "verdict": "real",
       "reason": "Date.UTC maps years 0-99 to 1900-1999 and the endpoint only validates month, so year=99 silently reports 1999; the new code introduces this."
+    },
+    {
+      "file": "src/server.js",
+      "line": 15,
+      "title": "`parseInt` accepts partial and two-digit input on the report",
+      "verdict": "real",
+      "reason": "opus-v020: No input yields a wrong count: year=26 gives count 0, which is correct whether read as year 26 or 1926 (all signups are 2026, data.js); month=2.9 or 3abc is read as 2/3 and the response echoes the month actually used. Lenient parsing of malformed input is a validation-taste point with no wrong result shown. | sonnet-v020: Lenient parsing in new endpoint; verified from code. | fable-v020: intParam is new in this change; parseInt's prefix parsing lets malformed month/year values through the endpoint's own validation, and Date.UTC remaps years 0-99 to 1900-1999. With the sample data the year=26 count is 0 either way, so the observable defect is the accepted malformed input.",
+      "votes": {
+        "opus-v020": "false",
+        "sonnet-v020": "real",
+        "fable-v020": "real"
+      },
+      "failure": "server.js:15 parseInt: ?year=26&month=2 passes validation, Date.UTC(26,...) maps to 1926 so count is for 1926 while response echoes year 26; ?month=3abc or 2.9 parse as 3 / 2 instead of 400."
+    }
+  ],
+  "rounds": [
+    {
+      "run": "v0.2.0 release",
+      "adjudicator": "panel: opus-v020, sonnet-v020, fable-v020",
+      "panel": {
+        "judges": [
+          "opus-v020",
+          "sonnet-v020",
+          "fable-v020"
+        ],
+        "findings": 1,
+        "all_agree": 0,
+        "agreement": 0.0,
+        "kappa": -0.5
+      },
+      "added": 1
     }
   ]
 }

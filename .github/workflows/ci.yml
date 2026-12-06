@@ -27,3 +27,5 @@ jobs:
         run: python tools/check-cases.py
       - name: Eval cases build and keys point at real lines
         run: python tools/build-case.py --check
+      - name: COVERAGE.md is up to date
+        run: python tools/coverage.py --check

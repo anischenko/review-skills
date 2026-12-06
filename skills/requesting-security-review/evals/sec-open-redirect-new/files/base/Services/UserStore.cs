@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 
-namespace HarborLearning.Portal.Services;
+namespace HarborLearning.Web.Services;
 
 public class UserStore
 {

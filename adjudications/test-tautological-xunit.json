@@ -64,6 +64,35 @@
       "title": "Rounding prices to two decimals has no test that can fail",
       "verdict": "real",
       "reason": "Non-remote prices are always exact to 2 decimals given the rates, and the only remote test (EU 1kg) yields exactly 8.74, so removing the final Math.Round passes all tests."
+    },
+    {
+      "file": "src/shipping/quotecalculator.cs",
+      "line": 23,
+      "title": "Two-decimal rounding of the price has no test that would fail",
+      "verdict": "real",
+      "reason": "opus-v020: Verified each asserted price against RateTable; decimal Assert.Equal ignores scale. | sonnet-v020: rounding untested; arithmetic verified",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real"
+      },
+      "failure": "QuoteCalculator.cs:23: deleting Math.Round(price, 2, ...) keeps all tests green: the theory's prices (4.40, 10.00, 51.80) and the facts (7.60, 8.74 = 7.60*1.15 exactly, 8.40) are already exact to the cent, so a remote DOMESTIC 0.5 kg parcel would be quoted 4.5425 instead of 4.54 unnoticed."
+    }
+  ],
+  "rounds": [
+    {
+      "run": "v0.2.0 release",
+      "adjudicator": "panel: opus-v020, sonnet-v020",
+      "panel": {
+        "judges": [
+          "opus-v020",
+          "sonnet-v020"
+        ],
+        "findings": 1,
+        "all_agree": 1,
+        "agreement": 1.0,
+        "kappa": 1.0
+      },
+      "added": 1
     }
   ]
 }

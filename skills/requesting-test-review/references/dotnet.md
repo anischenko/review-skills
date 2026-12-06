@@ -14,7 +14,7 @@ xUnit, NUnit and MSTest on .NET Framework and .NET (Core and later).
 ## Determinism and isolation
 
 - `DateTime.Now` or `UtcNow` in the code under test with no clock abstraction; culture-dependent formatting in assertions.
-- Static or shared `DbContext`; the EF InMemory provider does not enforce constraints or translate queries like SQL Server.
+- Static or shared `DbContext`; the EF InMemory provider does not enforce constraints or translate queries like SQL Server. It has no real transactions or concurrency tokens, so a test of a race, a rollback or a unique constraint on InMemory proves nothing. Those need a real database (SQLite at least, better the production engine).
 - Tests that read real configuration (`appsettings*.json`, `app.config`, connection strings to shared or production systems) or call real HTTP endpoints. Check project instruction files for which test projects reach live systems.
 
 ## Running

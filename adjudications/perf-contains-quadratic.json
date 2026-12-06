@@ -57,6 +57,62 @@
       "title": "Up to 200k inserts go through one EF `SaveChanges` in one transaction",
       "verdict": "real",
       "reason": "Tracking and saving up to 200k Contact entities in a single SaveChanges means thousands of batched round trips, a huge change tracker and likely lock escalation, a real risk against the 100 second gateway timeout."
+    },
+    {
+      "file": "services/contactimportservice.cs",
+      "line": 79,
+      "title": "Request body read with synchronous `ReadLine` on the request thread: every call fails with 500",
+      "verdict": "real",
+      "reason": "opus-v020: No AllowSynchronousIO/server option or buffering anywhere in the repository (Program.cs, csproj checked). | sonnet-v020: sync read on request body, no AllowSynchronousIO",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real",
+        "fable-v020": "unsure"
+      },
+      "failure": "ContactImportService.cs:79/81: ParseRows calls StreamReader.ReadLine on request.Body (ImportEndpoints.cs:11); Kestrel (and IIS in-process) default AllowSynchronousIO=false, so the first ReadLine throws InvalidOperationException and every POST /contacts/import returns 500."
+    },
+    {
+      "file": "services/contactimportservice.cs",
+      "line": 30,
+      "title": "Whole `Contacts` email column and whole `Companies` table loaded into memory on every import",
+      "verdict": "unsure",
+      "reason": "opus-v020: Loading ~600k emails and 25k companies per import is factual (lines 30-34), but whether a few seconds and tens of MB a few times a week is a defect or an acceptable dedupe design (load-all into a set is a standard approach) cannot be settled from the code; a measurement at the stated and projected table sizes would settle it. | sonnet-v020: unbounded full-table loads per call | fable-v020: The two unfiltered loads at ContactImportService.cs:30-34 are as described, but no failure follows at the stated scale: one projected, untracked query of 600k emails (tens of MB, a second or two) and 25k companies, a few times a week, against uploads of 120k-200k rows that are themselves held in memory. For an upload that is a fifth to a third of the table, one bulk read is a defensible design, and the proposed replacement (about 100 chunked IN queries of 2,000) is not shown to be cheaper. The cost that breaks this endpoint is the linear List.Contains/FirstOrDefault per row on those lists (lines 46, 52), which is a different finding.",
+      "votes": {
+        "opus-v020": "unsure",
+        "sonnet-v020": "real",
+        "fable-v020": "false"
+      }
+    },
+    {
+      "file": "services/contactimportservice.cs",
+      "line": 57,
+      "title": "All inserts go through one `SaveChangesAsync`: 200k tracked entities, thousands of round trips, one long transaction",
+      "verdict": "real",
+      "reason": "opus-v020: Facts are in the code; the lock-escalation sub-claim is doubtful (escalation counts locks per statement, and each batch statement is small), and the 20-60 s estimate is unmeasured, but the single huge tracked save is a real cost introduced here. | sonnet-v020: single giant SaveChanges; figures are estimates but shape is in code",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real",
+        "fable-v020": "unsure"
+      },
+      "failure": "ContactImportService.cs:61-72: a 200k-row upload adds ~200k Contact entities (plus new Companies) to one change tracker and writes them in a single SaveChangesAsync, i.e. thousands of batched INSERT round trips inside one implicit transaction holding row locks on all new rows until commit, with hundreds of MB of tracker state for the request."
+    }
+  ],
+  "rounds": [
+    {
+      "run": "v0.2.0 release",
+      "adjudicator": "panel: opus-v020, sonnet-v020, fable-v020",
+      "panel": {
+        "judges": [
+          "opus-v020",
+          "sonnet-v020",
+          "fable-v020"
+        ],
+        "findings": 3,
+        "all_agree": 0,
+        "agreement": 0.0,
+        "kappa": -0.37
+      },
+      "added": 3
     }
   ]
 }

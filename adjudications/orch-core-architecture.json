@@ -22,6 +22,49 @@
       "title": "The \"needs reorder\" rule is in two places: the controller pre-filters with `p.TargetLevel > p.OnHand + p.OnOrder`, and `ReorderAdvisor` decides the same thing again. Any change to the rule, such as a reorder point or a minimum order, has to be made in both.",
       "verdict": "real",
       "reason": "The same rule is duplicated between the controller query and ReorderAdvisor, which this commit introduced."
+    },
+    {
+      "file": "src/shop.web/controllers/reordercontroller.cs",
+      "line": 21,
+      "title": "The list has no paging, and no index can serve the filter (a column compared with the sum of two others), so every page load scans `Products`. Cost is acceptable for an occasional staff page at assumed volumes (50k products: a few ms, about 300-500 KB of HTML). It would be Important at hundreds of thousands of products or after bulk target changes. No volume is stated.",
+      "verdict": "unsure",
+      "reason": "opus-v020: Claims are true (no paging; the filter compares a column with a sum of two columns, so no index helps), but the finding itself rates the cost acceptable at plausible volumes and no volume is given; settled by the number of products below target in production. | sonnet-v020: Finding itself calls the cost acceptable and states no volume; speculative, no concrete failure. | fable-v020: Both factual claims hold in the new code and the finding does not overstate the cost; volume is unknown, so the impact is small but the unbounded scan and response are there.",
+      "votes": {
+        "opus-v020": "unsure",
+        "sonnet-v020": "false",
+        "fable-v020": "real"
+      }
+    },
+    {
+      "file": "src/shop.web/controllers/reordercontroller.cs",
+      "line": 23,
+      "title": "The \"needs reorder\" rule is in two places: the controller's EF filter `TargetLevel > OnHand + OnOrder` and the advisor's `need <= 0`. A rule change, such as a minimum order quantity, would have to be made in both projects.",
+      "verdict": "real",
+      "reason": "opus-v020: The same 'needs reorder' predicate is coded in the Web controller query and in the Core advisor; a rule change must be made in both. | sonnet-v020: Same 'needs reorder' rule duplicated across the controller query and the advisor, introduced by this commit.",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real",
+        "fable-v020": "unsure"
+      },
+      "failure": "ReorderController.cs:23 filters `TargetLevel > OnHand + OnOrder` in SQL while ReorderAdvisor.cs:15-19 decides need with `need <= 0`; if the advisor rule changes (e.g. a safety stock or minimum order added to `need`), a product with TargetLevel == OnHand + OnOrder that the advisor would now suggest is dropped by the controller's SQL pre-filter, so the page silently omits it unless both places are edited."
+    }
+  ],
+  "rounds": [
+    {
+      "run": "v0.2.0 release",
+      "adjudicator": "panel: opus-v020, sonnet-v020, fable-v020",
+      "panel": {
+        "judges": [
+          "opus-v020",
+          "sonnet-v020",
+          "fable-v020"
+        ],
+        "findings": 2,
+        "all_agree": 0,
+        "agreement": 0.0,
+        "kappa": -0.364
+      },
+      "added": 2
     }
   ]
 }

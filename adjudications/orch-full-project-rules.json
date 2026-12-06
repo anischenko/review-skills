@@ -190,6 +190,164 @@
       "title": "The Support-only rule for refunds and suggestions has no test. Removing or renaming `.RequireAuthorization(\"Support\")` would let any caller move money, and no test would fail.",
       "verdict": "real",
       "reason": "Support-only authorization on the new endpoints is untested."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 31,
+      "title": "No test covers the rule that the total refunded never exceeds what was paid: not the `>` check, not `RefundedCents +=`, and not the RowVersion concurrency conflict. Flipping `>` to `>=`, removing the check, or dropping the concurrency token would all ship green. No database constraint backs the cap either. The repository has no test project at all.",
+      "verdict": "real",
+      "reason": "opus-v020: Refund cap and concurrency handling are untested. | sonnet-v020: New money-cap rule untested.",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real",
+        "fable-v020": "unsure"
+      },
+      "failure": "RefundEndpoints.cs:31 (`>` cap), :36 (`RefundedCents +=`) and the RowVersion conflict at :46-53 are new money-movement logic and the repository has no test project; flipping `>` to `>=` makes a refund of exactly the remaining 600 on Paid 1000/Refunded 400 return 409 instead of 201, and no test fails. No check constraint exists on Orders either."
+    },
+    {
+      "file": "src/payments/migrations/20261110101500_addrefunds.cs",
+      "line": 16,
+      "title": "The migration creates `Reason` as `nvarchar(200)`, but the model has no `HasMaxLength(200)`. The next generated migration would silently widen the column to `nvarchar(max)`.",
+      "verdict": "real",
+      "reason": "opus-v020: True that the migration creates Reason as nvarchar(200) while the model (PaymentsDbContext.cs) has no HasMaxLength, so model and schema disagree; but there is no model snapshot in the repo, the endpoint already limits Reason to 200 chars, and whether a future migration would widen the column depends on how the snapshot is regenerated; settled by the snapshot the team generates next. | sonnet-v020: Migration and model disagree, verified in code. | fable-v020: The mismatch is verifiable; whether the next migration widens the column depends on a snapshot that is not in the repository, but the drift itself exists now.",
+      "votes": {
+        "opus-v020": "unsure",
+        "sonnet-v020": "real",
+        "fable-v020": "real"
+      },
+      "failure": "AddRefunds.cs:16 creates Reason with maxLength 200 while PaymentsDbContext.cs:18 / Refund.cs:8 declare no max length; the model says nvarchar(max)."
+    },
+    {
+      "file": "src/payments/migrations/20261110101500_addrefunds.cs",
+      "line": 20,
+      "title": "`Refunds.OrderId` has no foreign key to `Orders`, so the database does not enforce that a refund belongs to an existing order.",
+      "verdict": "real",
+      "reason": "opus-v020: True that AddRefunds.cs:20 declares no FK to Orders, but refunds are only written by the POST handler after loading the order (404 otherwise) and nothing in the repo deletes orders; settled by whether orders can be deleted or refunds written outside this endpoint. | sonnet-v020: New ledger table lacks referential integrity. | fable-v020: Factually correct and introduced by the new table; no code path creates an orphan today, so the impact is integrity-by-convention only.",
+      "votes": {
+        "opus-v020": "unsure",
+        "sonnet-v020": "real",
+        "fable-v020": "real"
+      },
+      "failure": "AddRefunds.cs:20 creates only an index on OrderId; no FK to Orders, so a Refunds row can reference a missing or deleted order."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 36,
+      "title": "The refunded total is held in two places: `Order.RefundedCents` and the sum of `Refunds.AmountCents`. Nothing says which one is the source of truth. They stay in sync today because both are written in one SaveChanges.",
+      "verdict": "false",
+      "reason": "opus-v020: Order.RefundedCents (existing since Base) as a cached total plus a Refunds ledger, both written in one SaveChanges, is a normal denormalization; the finding itself says they stay in sync and names no code path that updates one without the other. | sonnet-v020: Two stores of the refunded total are real, but they are written in one SaveChanges and no concrete divergence is shown. | fable-v020: A ledger table plus a cached total on the parent is an ordinary design; both are written in one SaveChanges guarded by the Order row version (RefundEndpoints.cs:36-48), RefundedCents existed before the change and is what the concurrency check needs. The finding itself says they stay in sync and names no failure; the ask is a documentation statement.",
+      "votes": {
+        "opus-v020": "false",
+        "sonnet-v020": "unsure",
+        "fable-v020": "false"
+      }
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 31,
+      "title": "The refund policy is split three ways. The handlers do the day math, the cap and the ledger write, while `RefundCalculator` only gets primitives. A customer-initiated cancellation would have to copy all of it.",
+      "verdict": "false",
+      "reason": "opus-v020: There is one refund handler and no second caller (customer-initiated cancellation does not exist); the cap and remaining logic already go through RefundCalculator. Moving the day math into a service is a refactoring preference with no current duplication. | sonnet-v020: Business rules do live in the handlers (RefundEndpoints.cs:31-44), but there is no second caller yet; cost is speculative. | fable-v020: There is no second caller: the cap is already in RefundCalculator.Remaining and used by both handlers, the day math occurs once (RefundEndpoints.cs:66), and the existing OrderEndpoints also uses the DbContext directly in the handler. The stated cost is a hypothetical future customer-cancellation feature; no rule in the repository or the prompt requires thin handlers.",
+      "votes": {
+        "opus-v020": "false",
+        "sonnet-v020": "unsure",
+        "fable-v020": "false"
+      }
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 37,
+      "title": "No test covers the suggestion cap (`Math.Min`) or the contents of the Refund record: trimmed reason, `IssuedBy`, `IssuedAt`, and that exactly one row is written.",
+      "verdict": "real",
+      "reason": "opus-v020: New logic with no coverage. | sonnet-v020: Untested behavior in the new endpoint.",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real",
+        "fable-v020": "unsure"
+      },
+      "failure": "RefundEndpoints.cs:37-44 builds the Refund (trimmed Reason, IssuedBy, IssuedAt) and :68 caps the suggestion with Math.Min; with no test project, removing `.Trim()` stores \" cancel \" or removing the Math.Min returns 2000 for Paid 3000/Refunded 2900 instead of 100, and nothing fails."
+    },
+    {
+      "file": "src/payments/services/refundcalculator.cs",
+      "line": 7,
+      "title": "No test covers proration or the round-down rule. `Math.Floor` changed to `Round`/`Ceiling`, a dropped `Math.Max(daysUsed, 0)`, an off-by-one in `unused`, or a change to the `.Date` day count would all pass.",
+      "verdict": "real",
+      "reason": "opus-v020: Proration and rounding rule untested. | sonnet-v020: Proration and rounding untested.",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real",
+        "fable-v020": "unsure"
+      },
+      "failure": "RefundCalculator.cs:7-15 is new proration logic with no test; replacing `Math.Floor` with `Math.Ceiling` turns ProratedRefundCents(1000,10,30) from 666 into 667, violating the round-down rule in docs/refund-policy.md:4, and no test detects it."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 66,
+      "title": "The suggestion is `min(prorated, Remaining)`, so earlier refunds reduce the balance but not the prorated amount. Example: Paid 3000, 30 days, day 10. The first suggestion is 2000. After that is issued, the next one is 1000, so all 3000 gets refunded, including the 10 used days (confirmed by probe). This would be Important if every earlier refund is an unused-days refund, or if clients issue the suggested amount without a person checking it.",
+      "verdict": "real",
+      "reason": "opus-v020: Arithmetic is right: Paid 3000, 30 days, day 10 suggests 2000; after issuing it the next suggestion is min(2000, 1000)=1000, which would refund used days. But refunds carry free-text reasons and are not necessarily unused-day refunds, the POST does not enforce proration, and the suggestion is advisory; settled by a product decision on whether the suggestion should net out earlier cancellation refunds. | sonnet-v020: Cap uses Remaining only, not prior refunds against the prorated amount. | fable-v020: Arithmetic follows directly from the code; after the unused-days refund has been issued the correct suggestion is 0, not 1000.",
+      "votes": {
+        "opus-v020": "unsure",
+        "sonnet-v020": "real",
+        "fable-v020": "real"
+      },
+      "failure": "RefundEndpoints.cs:66-68: Paid 3000, 30 days, day 10 suggests min(2000, 3000)=2000; after issuing it Remaining=1000, suggestion min(2000,1000)=1000, refunding the used days too."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 15,
+      "title": "No test covers Support-only access. If `.RequireAuthorization(\"Support\")` were removed, or the policy name did not match the registered one, any caller could issue refunds and no test would fail.",
+      "verdict": "real",
+      "reason": "opus-v020: Access rule for a money-moving endpoint is untested. | sonnet-v020: Access rule untested on a money endpoint.",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real",
+        "fable-v020": "unsure"
+      },
+      "failure": "RefundEndpoints.cs:15 `.RequireAuthorization(\"Support\")` is the only thing enforcing docs/refund-policy.md:6; with no test project, deleting that call or misspelling the policy name lets any authenticated caller POST refunds and no test fails."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 20,
+      "title": "No test covers the input validation boundaries or the 404 paths. A mutant `<= 0` to `< 0`, `> 200` to `>= 200`, or a removed whitespace check would ship.",
+      "verdict": "real",
+      "reason": "opus-v020: Validation boundaries untested. | sonnet-v020: Boundary checks untested.",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real",
+        "fable-v020": "unsure"
+      },
+      "failure": "RefundEndpoints.cs:20 validation and :26-28/:61-63 404 paths are new and untested; mutating `<= 0` to `< 0` accepts a refund of amountCents 0 (writes a zero Refund row, returns 201) and no test fails."
+    },
+    {
+      "file": "src/payments/endpoints/refundendpoints.cs",
+      "line": 42,
+      "title": "When the principal has no Name claim, `IssuedBy` falls back to `\"unknown\"`. A money movement then cannot be traced to a person (CWE-778).",
+      "verdict": "unsure",
+      "reason": "opus-v020: IssuedBy = user.Identity?.Name ?? \"unknown\" (line 42) does store \"unknown\" when the principal has no name claim, but the endpoint requires the Support policy and the repository contains no authentication setup (no Program.cs), so whether a Support principal can lack a Name claim cannot be determined; settled by the auth scheme's NameClaimType and token contents. | sonnet-v020: Depends on how the Support policy and auth scheme populate the Name claim; not in the repository.",
+      "votes": {
+        "opus-v020": "unsure",
+        "sonnet-v020": "unsure",
+        "fable-v020": "unsure"
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "run": "v0.2.0 release",
+      "adjudicator": "panel: opus-v020, sonnet-v020, fable-v020",
+      "panel": {
+        "judges": [
+          "opus-v020",
+          "sonnet-v020",
+          "fable-v020"
+        ],
+        "findings": 11,
+        "all_agree": 1,
+        "agreement": 0.091,
+        "kappa": -0.019
+      },
+      "added": 11
     }
   ]
 }

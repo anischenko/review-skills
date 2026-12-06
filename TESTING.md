@@ -139,26 +139,55 @@ least two cases with a defect and one clean case.
 | Severity accuracy | Matched findings with exactly the key's severity / matched findings, plus how many were graded higher or lower. |
 | Minor count | Must be 0 for the test reviewer. |
 | Verdict | Whether the verdict is one of `expected_verdict`. |
+| Precision | Three numbers, not one: **hit** (findings that match the key), **valid** (not in the key, judged `real`) and **noise** (judged `false` or not judged yet); `unsure` apart. |
+| Scan recall | Recall over `recall_only` key findings, kept apart from recall: clones that the change added, from `tools/clone-key.py` (below). |
+
+### Duplication keys from the clone scanner
+
+`tools/clone-key.py` turns the output of
+`arch_scan.py clones --range BASE..HEAD --json` into key findings marked
+`recall_only`: each clone group with a copy the change added (a copy of
+existing code, or code repeated within the change), tests and DTOs left out.
+A clone may be acceptable, so these findings measure only whether the
+architecture reviewer **sees** duplication. A finding that matches one is not
+a hit by itself; like any finding outside the planted key, it goes to the
+judges, who decide whether it is right.
 
 ### Findings that are not in the key
 
 A key lists what the author planted; a reviewer may also find real problems
 the author did not plant. Before false findings are compared, every finding
-that matches no key entry goes to an **adjudicator**:
+that matches no key entry goes to a **panel of judges** (one judge before
+2026-12; the files in `adjudications/` up to then hold one judge's verdicts):
 
-- a separate agent on a different model from the one under test (Sonnet when
-  the reviewers run on Opus), which never sees the skill texts;
+- two judges on different models (Opus and Sonnet), each in its own context,
+  which never see the skill texts; a third judge only for the findings the two
+  disagree on;
+- each follows [tools/judge-brief.md](tools/judge-brief.md): it reads the code
+  in the repository and may call a finding `real` only when it names the line
+  and how it fails (`failure`); a `real` without it counts as `unsure`;
 - it gets the case repository, built with `tools/build-case.py`, and the text
   of each finding, **without** the version that produced it: findings from the
   old and the new version are merged, deduplicated and shuffled, and carry no
-  report name or label;
+  report name, label, severity or confident wording ("clearly", "definitely");
 - for each finding it answers `real` (a real problem of this change that the
   author did not plant), `false` (wrong, not caused by the change, or not a
   problem) or `unsure`, with a one-line reason.
 
 `python tools/grade.py --key <key> --export-pending <file> <reports...>` writes
-the findings that still need a verdict, in that blind form. The verdicts go to
-`adjudications/<case>.json`:
+the findings that still need a verdict, in that blind form. Each judge writes
+its own file; `tools/panel.py` merges them into `adjudications/<case>.json`
+(majority verdict, each judge's vote, agreement and Fleiss' kappa) and, with
+`--export-disputed`, lists the findings for the third judge:
+
+```bash
+python tools/panel.py opus.json sonnet.json --out adjudications/<case>.json     --export-disputed disputed.json --pending pending.json
+python tools/panel.py opus.json sonnet.json third.json --out adjudications/<case>.json
+```
+
+A panel verdict needs more than half of the judges; otherwise it is `unsure`.
+Agreement is published with the results: low agreement means the rubric, not
+the reviewer, needs work. The merged file has the form:
 
 ```json
 { "case": "<case>", "verdicts": [
@@ -182,9 +211,15 @@ them to `evals/results/<timestamp>/`), not from the grader.
 
 Rules:
 
-- Two runs per case and version; reviewers are not deterministic.
-- On the small sets here, a difference under **10 percentage points** in recall
-  or severity accuracy, or under 10% in tokens, is noise.
+- Three runs per case and version; reviewers are not deterministic (runs of
+  the same reviewer find different subsets of the same defects).
+- `tools/compare.py --runs <folder> --old <v> --new <v>` grades every run
+  (`<folder>/<version>/<case>/<n>.md`), averages the runs of each case and
+  reports the paired difference new − old per case with a 95% interval whose
+  error is clustered by case. A difference whose interval contains 0 is noise.
+  It also reports stability: of the defects a version found at least once,
+  the share it found in every run.
+- Tokens: a rise under 10% is noise.
 - **Regression:** recall drops, false findings or tokens rise, beyond noise,
   on the whole set or for one reviewer.
 - **Better:** recall not lower, fewer false findings, tokens not higher (lower,

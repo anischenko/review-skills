@@ -15,6 +15,47 @@
       "title": "CancellationRefund has no tests",
       "verdict": "real",
       "reason": "No test covers CancellationRefund, so moving the 48h/24h boundaries or changing rounding passes the suite."
+    },
+    {
+      "file": "src/rentals/rentalpricing.cs",
+      "line": 17,
+      "title": "Input rejection paths have no tests",
+      "verdict": "real",
+      "reason": "opus-v020: The guard and default arm are new and untested. | sonnet-v020: no tests at all for guards",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real"
+      },
+      "failure": "RentalPricing.cs:24-26 and :17: no test references RentalPricing (tests/ has only BikeTests), so changing `Days < 1` to `< 0` makes a 0-day Quote return 0.00, and returning 0 from the default DailyRate arm prices an undefined BikeKind at 0.00, with no test failing."
+    },
+    {
+      "file": "src/rentals/rentalpricing.cs",
+      "line": 50,
+      "title": "Cancellation refund has no tests",
+      "verdict": "real",
+      "reason": "opus-v020: grep finds no test of CancellationRefund; money behavior added by this change. | sonnet-v020: refund logic untested",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real"
+      },
+      "failure": "RentalPricing.cs:50-64: CancellationRefund has no test at all, so changing `hoursBefore >= 48` to `> 48` (a cancellation exactly 48 h before refunds 50.00 instead of 100.00 on a 100.00 booking) or altering the 50% tier ships with the suite still green."
+    }
+  ],
+  "rounds": [
+    {
+      "run": "v0.2.0 release",
+      "adjudicator": "panel: opus-v020, sonnet-v020",
+      "panel": {
+        "judges": [
+          "opus-v020",
+          "sonnet-v020"
+        ],
+        "findings": 2,
+        "all_agree": 2,
+        "agreement": 1.0,
+        "kappa": 1.0
+      },
+      "added": 2
     }
   ]
 }

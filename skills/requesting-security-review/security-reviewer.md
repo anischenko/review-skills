@@ -155,6 +155,11 @@ Subagent (general-purpose):
     request, payload or steps. If you cannot write one, downgrade the
     finding or move it to Declined to Judge.
 
+    A level applies only when the code shows its condition holds for this
+    change as it stands: a caller on a normal path, a stated volume or a
+    probe, not a later change or a guess. When a finding fits two levels,
+    take the lower and add one line: "Would be <higher> if: <condition>".
+
     ## Rules
 
     - Before you write down a Critical or Important finding, look for what

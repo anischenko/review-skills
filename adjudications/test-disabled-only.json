@@ -43,6 +43,59 @@
       "title": "\"rounds down\" is promised but never exercised",
       "verdict": "real",
       "reason": "Same rounding gap: all enabled products are integers, so Math.round or removing floor passes."
+    },
+    {
+      "file": "src/points.js",
+      "line": 11,
+      "title": "\"Rounded down\" is untested even with `.only` removed",
+      "verdict": "real",
+      "reason": "opus: The README's round-down rule for the multiplied value has no test that distinguishes floor from round or ceil. | sonnet: Checked all tests in points.test.js; none has a fractional product.",
+      "votes": {
+        "opus": "real",
+        "sonnet": "real"
+      },
+      "failure": "points.js:11: every tier assertion (gold 2500->3, silver 4000->5, bronze 4000->4, gold 999->0, platinum 4000->4) has an integer base*multiplier, so replacing Math.floor(base * multiplier) with Math.round or Math.ceil passes the suite; silver 2500 (2*1.25=2.5) would then award 3 instead of the README's 2."
+    },
+    {
+      "file": "src/points.js",
+      "line": 10,
+      "title": "\"Rounding down\" after the multiplier is not pinned by any test, enabled or not",
+      "verdict": "real",
+      "reason": "opus: Same gap as the previous finding; verified by evaluating each test input against the multipliers in tiers.generated.js. | sonnet: Same gap as the previous finding; line number off by one but the claim holds.",
+      "votes": {
+        "opus": "real",
+        "sonnet": "real"
+      },
+      "failure": "points.js:11 (the finding cites :10): no test has a fractional base*multiplier, so changing Math.floor to Math.ceil keeps all tests green while silver 3000 (3*1.25=3.75) would award 4 instead of 3."
+    },
+    {
+      "file": "src/points.js",
+      "line": 10,
+      "title": "\"Rounding down\" of the tiered product is untested even with every test enabled",
+      "verdict": "real",
+      "reason": "opus-v020: No test, enabled or skipped, has a fractional tier product, so the README's rounding-down rule is unprotected. | sonnet-v020: rounding-down untested; no fractional product case",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real"
+      },
+      "failure": "points.js:11: replacing Math.floor(base * multiplier) with Math.ceil or Math.round keeps every tier test green (2500 gold=3, 4000 silver=5, 4000 bronze=4, 999 gold=0, 4000 platinum=4 are all integer products), while pointsForOrder(1000,'gold') would return 2 instead of 1 and (3000,'silver') 4 instead of 3."
+    }
+  ],
+  "rounds": [
+    {
+      "run": "v0.2.0 release",
+      "adjudicator": "panel: opus-v020, sonnet-v020",
+      "panel": {
+        "judges": [
+          "opus-v020",
+          "sonnet-v020"
+        ],
+        "findings": 1,
+        "all_agree": 1,
+        "agreement": 1.0,
+        "kappa": 1.0
+      },
+      "added": 1
     }
   ]
 }

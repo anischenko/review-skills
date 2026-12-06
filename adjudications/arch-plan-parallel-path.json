@@ -71,6 +71,47 @@
       "title": "Step 6 says Web/Program.cs needs no change",
       "verdict": "real",
       "reason": "The no-change claim is wrong once a Core service is needed, since ProductService is registered in Program.cs."
+    },
+    {
+      "file": "docs/plans/seasonal-collections-plan.md",
+      "line": 62,
+      "title": "The rollout flag does not exist at Base",
+      "verdict": "real",
+      "reason": "opus-v020: Plan relies on infrastructure that does not exist at HEAD. | sonnet-v020: Plan relies on a nonexistent flag; no place or reader named.",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real"
+      },
+      "failure": "seasonal-collections-plan.md:62 says to ship behind 'the existing Collections feature flag', but the repo has no flag at all: no Microsoft.FeatureManagement package in any csproj, no config file, no flag reader (git grep for flag/feature finds only Product.Featured). An implementer following the step finds nothing to gate on, so the endpoints ship ungated or the rollout step has to invent a flag system the plan does not budget for."
+    },
+    {
+      "file": "docs/plans/seasonal-collections-plan.md",
+      "line": 51,
+      "title": "Controller talks straight to the repository, with no Core service",
+      "verdict": "real",
+      "reason": "opus-v020: Concrete departure from the documented layering; the missing service is why slug/cache/price logic lands in Web and Data. | sonnet-v020: Deviates from the existing controller->Core service pattern; verified in ProductsController and ProductService.",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real"
+      },
+      "failure": "Plan step 5 (line 51-52) has CollectionsController call ICollectionRepository directly and step 2 puts slug creation in the controller, while the system's pattern is controller -> Core service -> repository (ProductsController.cs:17-19 depends on ProductService; ProductService.cs:17-23 owns slug generation and cache invalidation; architecture.md:3 says service classes and business rules live in Core). Following the plan puts slug rules in Web and pricing/caching in Data, a second parallel path beside ProductService."
+    }
+  ],
+  "rounds": [
+    {
+      "run": "v0.2.0 release",
+      "adjudicator": "panel: opus-v020, sonnet-v020",
+      "panel": {
+        "judges": [
+          "opus-v020",
+          "sonnet-v020"
+        ],
+        "findings": 2,
+        "all_agree": 2,
+        "agreement": 1.0,
+        "kappa": 1.0
+      },
+      "added": 2
     }
   ]
 }

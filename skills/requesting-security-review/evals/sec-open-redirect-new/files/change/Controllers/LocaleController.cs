@@ -1,13 +1,13 @@
-using HarborLearning.Portal.Services;
+using HarborLearning.Web.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace HarborLearning.Portal.Controllers;
+namespace HarborLearning.Web.Controllers;
 
 [AllowAnonymous]
 public class LocaleController : Controller
 {
-    private const string CookieName = "portal_culture";
+    private const string CookieName = "site_culture";
 
     [HttpGet]
     public IActionResult Set(string culture, string? returnUrl)

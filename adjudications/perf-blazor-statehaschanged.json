@@ -8,6 +8,59 @@
       "title": "`ReadingRow` re-renders all 4,000 rows on every parent render",
       "verdict": "real",
       "reason": "Reading is a non-primitive parameter so Blazor treats it as changed and re-renders all 4,000 rows each parent render, with no ShouldRender guard."
+    },
+    {
+      "file": "components/pages/livereadings.razor",
+      "line": 37,
+      "title": "Extra full render on every page load to show the count",
+      "verdict": "real",
+      "reason": "opus: An avoidable full render introduced by the change; the cost is small (once per page load) relative to the batch-driven renders, but it is real. | sonnet: Code does the extra render; cost small but concrete and avoidable.",
+      "votes": {
+        "opus": "real",
+        "sonnet": "real"
+      },
+      "failure": "LiveReadings.razor:37-43: on firstRender the component sets _ready and calls StateHasChanged, forcing a second render that re-sorts the 4,000 readings and re-renders all 4,000 ReadingRow children (Reading is a record, so the parameter is never treated as unchanged) only to show a count that needs no JS interop or DOM."
+    },
+    {
+      "file": "components/pages/livereadings.razor",
+      "line": 37,
+      "title": "Extra full re-render on first render just to show the sensor count",
+      "verdict": "real",
+      "reason": "opus-v020: The second full render exists only to show a count that is already available after OnInitialized; the cost is small but real and introduced by the change. | sonnet-v020: extra render is real, small cost",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real"
+      },
+      "failure": "LiveReadings.razor:37-44: on every interactive mount OnAfterRender(firstRender) sets _ready and calls StateHasChanged, so the page renders a second time; ReadingRow takes a non-primitive Reading parameter, so all 4,000 rows re-render and diff with no DOM change, once per page load for each of ~40 operators."
+    },
+    {
+      "file": "services/readingfeed.cs",
+      "line": 35,
+      "title": "`Publish` runs every circuit's handler serially on the ingest request thread",
+      "verdict": "real",
+      "reason": "opus-v020: Matches RendererSynchronizationContext semantics (run synchronously when nothing is queued); no Task.Run or queue decouples Publish from rendering. | sonnet-v020: serial inline handler execution on ingest thread",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real"
+      },
+      "failure": "ReadingFeed.cs:35-38 with LiveReadings OnBatch: `_ = h(batch)` runs each handler synchronously until a truly pending await; Dispatcher.InvokeAsync executes inline when the circuit is idle and StateHasChanged renders inline outside a batch, so the 400 InvokeAsync+render steps of every open circuit run one circuit after another on the POST /ingest thread before Results.Accepted is returned; ingest latency grows linearly with open /live circuits."
+    }
+  ],
+  "rounds": [
+    {
+      "run": "v0.2.0 release",
+      "adjudicator": "panel: opus-v020, sonnet-v020",
+      "panel": {
+        "judges": [
+          "opus-v020",
+          "sonnet-v020"
+        ],
+        "findings": 2,
+        "all_agree": 2,
+        "agreement": 1.0,
+        "kappa": 1.0
+      },
+      "added": 2
     }
   ]
 }

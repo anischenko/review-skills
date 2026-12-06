@@ -22,6 +22,47 @@
       "title": "\"Rejected does not use up the coupon\" is tested only for BelowMinimum",
       "verdict": "real",
       "reason": "Only BelowMinimum is checked for not consuming the coupon; recording in the NotYetValid/Expired branches would pass."
+    },
+    {
+      "file": "tests/brewline.cart.tests/couponservicetests.cs",
+      "line": 128,
+      "title": "Rounding direction for amounts below a half is not tested",
+      "verdict": "real",
+      "reason": "opus-v020: Checked every discount the tests produce; only the exact-half case has extra decimals. | sonnet-v020: non-half fractions untested",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real"
+      },
+      "failure": "CouponService.cs:36: changing MidpointRounding.AwayFromZero to ToPositiveInfinity leaves all tests passing (asserted discounts 2.50, 5.00, 3.00, 2.00, 2.50 are exact and 3.165 rounds to 3.17 either way), while SAVE15 on a 21.02 cart (raw 3.153) would give 3.16 instead of 3.15."
+    },
+    {
+      "file": "tests/brewline.cart.tests/couponservicetests.cs",
+      "line": 98,
+      "title": "\"Once per coupon\" is only tested along the customer dimension",
+      "verdict": "real",
+      "reason": "opus-v020: No test redeems two different coupons for one customer; the in-memory store mirrors whatever key the service passes. | sonnet-v020: per-coupon dimension of once-per-coupon untested",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real"
+      },
+      "failure": "CouponService.cs:24/38: if the service passed the wrong key (e.g. customerId for code, so redemptions are keyed by customer only), all tests still pass because every test redeems only SAVE10 (the SAVE15 test uses a fresh store), yet a customer who used SAVE10 would get AlreadyUsed for SAVE15."
+    }
+  ],
+  "rounds": [
+    {
+      "run": "v0.2.0 release",
+      "adjudicator": "panel: opus-v020, sonnet-v020",
+      "panel": {
+        "judges": [
+          "opus-v020",
+          "sonnet-v020"
+        ],
+        "findings": 2,
+        "all_agree": 2,
+        "agreement": 1.0,
+        "kappa": 1.0
+      },
+      "added": 2
     }
   ]
 }

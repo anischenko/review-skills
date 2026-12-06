@@ -15,6 +15,35 @@
       "title": "Escape `keydown` listener added to `document` on every drawer open and never removed",
       "verdict": "real",
       "reason": "Same defect: an Escape listener per open is never removed, accumulating to hundreds over a shift."
+    },
+    {
+      "file": "src/drawer.js",
+      "line": 18,
+      "title": "Escape keydown listener added to `document` on every open, never removed",
+      "verdict": "real",
+      "reason": "opus-v020: Unbounded listener accumulation introduced by the change; the cost per keypress is small, as the finding itself says, but it is not taste. | sonnet-v020: accumulating listener leak confirmed in code",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real"
+      },
+      "failure": "drawer.js:18-20: every openDrawer call (row click, orders-table.js:12) adds a new keydown listener on document and nothing removes it; after 300 opens in a shift each keypress runs 300 handlers and Escape calls closeDrawer 300 times."
+    }
+  ],
+  "rounds": [
+    {
+      "run": "v0.2.0 release",
+      "adjudicator": "panel: opus-v020, sonnet-v020",
+      "panel": {
+        "judges": [
+          "opus-v020",
+          "sonnet-v020"
+        ],
+        "findings": 1,
+        "all_agree": 1,
+        "agreement": 1.0,
+        "kappa": 1.0
+      },
+      "added": 1
     }
   ]
 }

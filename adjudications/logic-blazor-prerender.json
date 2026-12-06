@@ -64,6 +64,62 @@
       "title": "Quantity can exceed stock when stock is 0",
       "verdict": "real",
       "reason": "Quantity defaults to 1 with Max=0 and nothing clamps it or guards AddToCart, so one unit can be added with zero stock."
+    },
+    {
+      "file": "services/downloadticketservice.cs",
+      "line": 13,
+      "title": "Expired ticket is reused forever: after 24 hours the page and the email give a dead link",
+      "verdict": "real",
+      "reason": "opus-v020: Change introduced the service; expired ticket returned for every later visit. | sonnet-v020: No expiry comparison, entries never removed.",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real",
+        "fable-v020": "unsure"
+      },
+      "failure": "DownloadTicketService.cs:13-15: GetOrAdd keyed on email|slug never checks ExpiresUtc and nothing removes entries; the service is a singleton (Program.cs:7). Visit /download/studio-suite at T, visit again at T+25h on the same process: the page shows 'valid until <T+24h>' (already past) and Download.razor:32 emails a link to the expired ticket; no fresh ticket is ever issued until restart."
+    },
+    {
+      "file": "components/pages/download.razor",
+      "line": 16,
+      "title": "Head does not compile: new code adds 4 errors from the `Product` name collision",
+      "verdict": "real",
+      "reason": "opus-v020: Base already had the same collision in Product.razor, but the change adds a new page (and the new Max=product.Stock binding) with its own instance of the error. | sonnet-v020: Name collision of Product.razor component with Downloads.Services.Product; new Download.razor and Max binding add errors.",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real",
+        "fable-v020": "unsure"
+      },
+      "failure": "Download.razor and Product.razor compile into namespace Downloads.Components.Pages, which contains the generated component class Product (from Product.razor). Razor emits the _Imports usings inside that namespace, and C# name lookup finds the namespace member before using-imported types, so Download.razor:23 'private Product? product;' is the page component type; Download.razor:28 'product = await Catalog.FindAsync(Slug)' (returns Downloads.Services.Product) fails with CS0029 and line 16/32 'product.Name' with CS1061. The new file is new code that cannot compile even if Base's identical error in Product.razor were fixed."
+    },
+    {
+      "file": "components/pages/product.razor",
+      "line": 16,
+      "title": "Zero stock still lets \"Add to cart\" add 1",
+      "verdict": "false",
+      "reason": "opus-v020: The trigger (Stock = 0) cannot occur: the catalog is a hard-coded list with stock 5 and 20 (ProductCatalog.cs:9-10) and no code changes stock. The finding itself says it cannot happen with today's data. | sonnet-v020: Not reachable with current catalog data (stock 5 and 20) but code path is as described. | fable-v020: The code path exists (picker starts at 1 and only disables '+'), but the trigger cannot occur in this repository: Services/ProductCatalog.cs:9-10 is a fixed list with stock 5 and 20, Product is an immutable record and nothing else reads or writes Stock. Adding 1 of a product regardless of stock was also the behaviour before the change, so the change does not make it worse.",
+      "votes": {
+        "opus-v020": "false",
+        "sonnet-v020": "real",
+        "fable-v020": "false"
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "run": "v0.2.0 release",
+      "adjudicator": "panel: opus-v020, sonnet-v020, fable-v020",
+      "panel": {
+        "judges": [
+          "opus-v020",
+          "sonnet-v020",
+          "fable-v020"
+        ],
+        "findings": 3,
+        "all_agree": 0,
+        "agreement": 0.0,
+        "kappa": -0.125
+      },
+      "added": 3
     }
   ]
 }

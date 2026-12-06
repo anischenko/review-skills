@@ -189,6 +189,11 @@ Subagent (general-purpose):
     A missing or skipped test on its own is Important, not Critical,
     except for money, auth and data integrity.
 
+    A level applies only when the code shows its condition holds for this
+    change as it stands: a caller on a normal path, a stated volume or a
+    probe, not a later change or a guess. When a finding fits two levels,
+    take the lower and add one line: "Would be <higher> if: <condition>".
+
     ## Rules
 
     - Before you write down a Critical or Important finding, look for what

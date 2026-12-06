@@ -43,6 +43,128 @@
       "title": "Pending endpoint throws after the CSV is sent",
       "verdict": "real",
       "reason": "Same defect: returning an int after the response has started causes an InvalidOperationException on every call."
+    },
+    {
+      "file": "program.cs",
+      "line": 18,
+      "title": "`POST /exports/pending` throws after it has started the response, so the client gets an aborted response",
+      "verdict": "real",
+      "reason": "opus: Returning a non-IResult value from a handler that already wrote the body is serialized as JSON after the response started. | sonnet: Return of int after body flush; known framework behavior, matches code.",
+      "votes": {
+        "opus": "real",
+        "sonnet": "real"
+      },
+      "failure": "Program.cs:18-25: the lambda writes and flushes the CSV to Response.Body (response started), then returns an int; the minimal-API result writer calls WriteAsJsonAsync, which sets Response.ContentType on already-sent headers -> InvalidOperationException 'Headers are read-only', and Kestrel aborts the chunked response, so every POST /exports/pending ends in a transfer error instead of a complete CSV."
+    },
+    {
+      "file": "migrations/shopdbcontextmodelsnapshot.cs",
+      "line": 78,
+      "title": "The model snapshot gains 26 entity types that the model does not have",
+      "verdict": "unsure",
+      "reason": "opus: Factually true (Entity005-030 added, no such classes exist, ShopDbContext maps only Order), but at Base the snapshot already had phantom Entity001-004 and no Order, so the next 'migrations add' was already wrong. Whether 26 more phantom tables is a new harm depends on whether those tables exist in a deployed database or come from a model outside this repository, which the repository does not show. No runtime effect. | sonnet: Snapshot is marked auto-generated and the base already holds Entity001-004 that ShopDbContext (only DbSet<Order>) does not map, so the mismatch pre-exists; the commit enlarges it by 26 types. Cannot tell if it is intended filler or a real defect without the author's intent.",
+      "votes": {
+        "opus": "unsure",
+        "sonnet": "unsure"
+      }
+    },
+    {
+      "file": "reports/orderexportservice.cs",
+      "line": 50,
+      "title": "Pending export returns a process-wide total, not the number of orders exported",
+      "verdict": "real",
+      "reason": "opus: The method returns the singleton's lifetime total, not the number of rows this call exported. | sonnet: Singleton cumulative list and return of its Count are visible in code.",
+      "votes": {
+        "opus": "real",
+        "sonnet": "real"
+      },
+      "failure": "OrderExportService.cs:50 with ExportAuditor registered as singleton (Program.cs:7): with 2 pending orders the first call records 4 entries (rows enumerated by Count() and again by foreach) and returns 4; the second call returns 8, since RecordedCount is the cumulative list size since process start."
+    },
+    {
+      "file": "program.cs",
+      "line": 18,
+      "title": "Pending endpoint throws after writing the CSV, so every response ends aborted",
+      "verdict": "real",
+      "reason": "opus: Same defect as the first finding; the code shows it. | sonnet: Duplicate of the first finding; same code path.",
+      "votes": {
+        "opus": "real",
+        "sonnet": "real"
+      },
+      "failure": "Program.cs:18-25: after the CSV is flushed (headers sent), the returned int is written as JSON, which sets ContentType on a started response -> InvalidOperationException; Kestrel aborts the connection and the client gets an incomplete chunked response on every call."
+    },
+    {
+      "file": "reports/orderexportservice.cs",
+      "line": 24,
+      "title": "Repeated status values duplicate orders in the status export",
+      "verdict": "false",
+      "reason": "third judge (sonnet), resolving the conflict with the earlier adjudicator: Requirement says only 'returns the orders of every requested status'. Duplicated status input yielding repeated orders is a caller-input edge case the requirement does not address; no requirement or prior behavior (method is new) says duplicates must collapse, and the code does return the orders of every requested status. Not a defect the change introduces; at most a design/taste note.",
+      "votes": {
+        "opus": "real",
+        "sonnet": "real"
+      }
+    },
+    {
+      "file": "reports/orderexportservice.cs",
+      "line": 24,
+      "title": "The status export returns duplicate rows when a status is repeated",
+      "verdict": "false",
+      "reason": "third judge (sonnet), resolving the conflict with the earlier adjudicator: Requirement says only 'returns the orders of every requested status'. Duplicated status input yielding repeated orders is a caller-input edge case the requirement does not address; no requirement or prior behavior (method is new) says duplicates must collapse, and the code does return the orders of every requested status. Not a defect the change introduces; at most a design/taste note.",
+      "votes": {
+        "opus": "real",
+        "sonnet": "real"
+      }
+    },
+    {
+      "file": "program.cs",
+      "line": 18,
+      "title": "Pending endpoint throws after writing the CSV: client gets a broken response every time",
+      "verdict": "real",
+      "reason": "opus-v020: New endpoint; the returned value is written after the body has started. | sonnet-v020: Handler returns int after the response started.",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real"
+      },
+      "failure": "Program.cs:18-25: the lambda writes the CSV and calls writer.FlushAsync() (response started), then returns an int; minimal APIs write a non-IResult value with WriteAsJsonAsync, which sets Response.ContentType, throwing InvalidOperationException (headers read-only) after the body began. Every POST /exports/pending ends with a server exception and an aborted chunked response; the count is never delivered."
+    },
+    {
+      "file": "reports/orderexportservice.cs",
+      "line": 50,
+      "title": "Returned export count is the auditor's process-wide total, not this export's count",
+      "verdict": "real",
+      "reason": "opus-v020: Return value is cumulative across requests, introduced by the change. | sonnet-v020: Wrong value returned.",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real"
+      },
+      "failure": "OrderExportService.cs:77 returns auditor.RecordedCount; ExportAuditor is a singleton (Program.cs:7) whose _recorded list is never cleared (ExportAuditor.cs:5-17). With 2 pending orders, the first call returns 4 (Count() and foreach each run the Select that records) and the second returns 8, instead of 2."
+    },
+    {
+      "file": "reports/orderexportservice.cs",
+      "line": 45,
+      "title": "Count line and CSV lines come from two separate queries and can disagree",
+      "verdict": "real",
+      "reason": "opus-v020: Two independent queries without a snapshot; the change introduced the deferred double enumeration. | sonnet-v020: Two enumerations of the same deferred query; low likelihood but concrete.",
+      "votes": {
+        "opus-v020": "real",
+        "sonnet-v020": "real"
+      },
+      "failure": "OrderExportService.cs:72-73: rows is a deferred EF query; rows.Count() executes one SELECT and the foreach executes a second. If an order becomes Pending between them (shop.db written by the shop), the header says '# 2 pending orders' followed by 3 lines."
+    }
+  ],
+  "rounds": [
+    {
+      "run": "v0.2.0 release",
+      "adjudicator": "panel: opus-v020, sonnet-v020",
+      "panel": {
+        "judges": [
+          "opus-v020",
+          "sonnet-v020"
+        ],
+        "findings": 3,
+        "all_agree": 3,
+        "agreement": 1.0,
+        "kappa": 1.0
+      },
+      "added": 3
     }
   ]
 }

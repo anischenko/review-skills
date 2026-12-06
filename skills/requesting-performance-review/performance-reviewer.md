@@ -145,13 +145,20 @@ Subagent (general-purpose):
 
     - **Critical:** unbounded growth on a hot path (per request or per page
       load); work that can time out or exhaust memory as data grows; an
-      O(N) round-trip loop in a job over all users or entities.
+      O(N) round-trip loop in a job over all users or entities that can
+      outrun the job's window or time out at the stated volumes.
     - **Important:** a bounded but significant waste on a hot path, or
-      unbounded growth on a rare path (admin action, occasional job).
+      unbounded growth on a rare path (admin action, occasional job,
+      a scheduled job that still finishes in its window).
     - **Minor:** a small constant-factor waste on a non-hot path.
 
     An N+1 or full-table load is NEVER Minor when N is unbounded. Do not
     report micro-optimizations without a hot-path argument.
+
+    A level applies only when the code shows its condition holds for this
+    change as it stands: a caller on a normal path, a stated volume or a
+    probe, not a later change or a guess. When a finding fits two levels,
+    take the lower and add one line: "Would be <higher> if: <condition>".
 
     ## Rules
 

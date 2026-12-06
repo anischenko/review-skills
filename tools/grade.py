@@ -23,6 +23,13 @@ the category check: the reviewer prefix of its ID (L, P, S, A, T) when the key
 names a reviewer, and at least one of the key's keywords (regular expressions,
 case-insensitive) in the finding's text when the key lists keywords.
 
+A key finding with "recall_only": true (for example a clone found by
+arch_scan.py) is counted apart, as scan recall: a clone may be acceptable, so
+a finding that matches it is not a hit by itself and still goes to the judges.
+
+Precision is reported as three numbers: hits (findings that match the key),
+valid (not in the key, judged real) and noise (judged false or not judged yet).
+
 Usage:
     python tools/grade.py --key answer-keys/<case>.json report.md [report2.md ...]
     python tools/grade.py --key ... --json report.md
@@ -102,6 +109,7 @@ class KeyFinding:
     reviewer: str | None = None
     keywords: list[str] = field(default_factory=list)
     summary: str = ""
+    recall_only: bool = False
 
 
 @dataclass
@@ -172,12 +180,13 @@ def parse_key(data: object, where: str = "key") -> AnswerKey:
     raw_findings = data.get("findings", [])
     if not isinstance(raw_findings, list):
         raise KeyError_(f"{where}: 'findings' must be a list")
-    clean = data.get("clean", not raw_findings)
+    planted = [f for f in raw_findings if not (isinstance(f, dict) and f.get("recall_only") is True)]
+    clean = data.get("clean", not planted)
     if not isinstance(clean, bool):
         raise KeyError_(f"{where}: 'clean' must be true or false")
-    if clean and raw_findings:
-        raise KeyError_(f"{where}: a clean case must have no findings")
-    if not clean and not raw_findings:
+    if clean and planted:
+        raise KeyError_(f"{where}: a clean case must have no findings (recall-only ones aside)")
+    if not clean and not planted:
         raise KeyError_(f"{where}: a case that is not clean needs at least one finding")
 
     findings: list[KeyFinding] = []
@@ -228,6 +237,7 @@ def parse_key(data: object, where: str = "key") -> AnswerKey:
                 reviewer=reviewer,
                 keywords=keywords,
                 summary=str(raw.get("summary", "")),
+                recall_only=raw.get("recall_only") is True,
             )
         )
 
@@ -349,6 +359,24 @@ def finding_title(line: str, start: int) -> str:
 VERDICT_VALUES = ("real", "false", "unsure")
 
 
+# Words that sell a finding rather than describe it; judges see findings without
+# them and without severity, so tone and rank do not sway the verdict.
+TONE_RE = re.compile(
+    r"\b(definitely|clearly|obviously|certainly|undoubtedly|surely|absolutely|critically|severely|"
+    r"(?:highly|very) likely|without (?:a )?doubt)\b\s*",
+    re.IGNORECASE,
+)
+RANK_LINE_RE = re.compile(r"^\s*[-*]?\s*\**(confidence|severity|impact)\**\s*:.*$", re.IGNORECASE | re.MULTILINE)
+RANK_WORD_RE = re.compile(r"\s*\((?:Critical|Important|Minor)\)|\b(?:Critical|Important|Minor)\b\s*(?=[:\]])")
+
+
+def neutral(text: str) -> str:
+    text = RANK_LINE_RE.sub("", text)
+    text = RANK_WORD_RE.sub("", text)
+    text = TONE_RE.sub("", text)
+    return re.sub(r"\n{3,}", "\n\n", text).strip()
+
+
 def norm_title(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
 
@@ -427,7 +455,14 @@ def grade(
     location_only: list[str] = []
     used: set[int] = set()
 
-    for kf in key.findings:
+    scan_keys = [kf for kf in key.findings if kf.recall_only]
+    keyed = [kf for kf in key.findings if not kf.recall_only]
+    scan_found = [
+        kf.id for kf in scan_keys
+        if any(location_hits(rf.locations, kf.locations, tolerance) and category_ok(rf, kf) for rf in report.findings)
+    ]
+
+    for kf in keyed:
         candidates = [
             (i, rf) for i, rf in enumerate(report.findings) if location_hits(rf.locations, kf.locations, tolerance)
         ]
@@ -450,7 +485,7 @@ def grade(
     # example the changed function and the unchanged caller it breaks) is a
     # split, not a false finding. Two findings at the same location are.
     split: list[dict] = []
-    for kf in key.findings:
+    for kf in keyed:
         rf_main = matched.get(kf.id)
         if rf_main is None:
             continue
@@ -493,7 +528,7 @@ def grade(
 
     severity_exact = severity_over = severity_under = 0
     matched_rows = []
-    for kf in key.findings:
+    for kf in keyed:
         rf = matched.get(kf.id)
         if rf is None:
             continue
@@ -508,7 +543,7 @@ def grade(
             {"key": kf.id, "finding": rf.label, "expected": kf.severity, "reported": rf.severity}
         )
 
-    expected_n = len(key.findings)
+    expected_n = len(keyed)
     by_sev = {s: sum(1 for rf in false_findings if rf.severity == s) for s in SEVERITIES}
     return {
         "case": key.case,
@@ -517,7 +552,12 @@ def grade(
         "expected": expected_n,
         "found": len(matched),
         "recall": (len(matched) / expected_n) if expected_n else None,
-        "missed": [kf.id for kf in key.findings if kf.id not in matched],
+        "missed": [kf.id for kf in keyed if kf.id not in matched],
+        "scan_expected": len(scan_keys),
+        "scan_found": scan_found,
+        "scan_missed": [kf.id for kf in scan_keys if kf.id not in scan_found],
+        "precision": {"hit": len(used), "valid": len(real_unkeyed), "noise": len(false_findings),
+                      "unsure": len(unsure)},
         "location_only": location_only,
         "matched": matched_rows,
         "split": split,
@@ -558,6 +598,9 @@ def summarize(results: list[dict]) -> dict:
         "real_unkeyed": mean(len(r["real_unkeyed"]) for r in results),
         "unsure": mean(len(r["unsure"]) for r in results),
         "reported_minor": mean(r["reported_minor"] for r in results),
+        "hit": mean(r["precision"]["hit"] for r in results),
+        "valid": mean(r["precision"]["valid"] for r in results),
+        "noise": mean(r["precision"]["noise"] for r in results),
         "verdict_ok": mean(None if r["verdict_ok"] is None else float(r["verdict_ok"]) for r in results),
     }
 
@@ -607,6 +650,10 @@ def print_result(name: str, r: dict) -> None:
         print(f"     trap hit: {hit['finding']} on a {hit['trap']} trap")
     if r["unlocated"]:
         print(f"   no file:line on: {', '.join(r['unlocated'])}")
+    pr = r["precision"]
+    print(f"   precision: hit {pr['hit']}, valid not in key {pr['valid']}, noise {pr['noise']}, unsure {pr['unsure']}")
+    if r["scan_expected"]:
+        print(f"   scan recall (recall only): {len(r['scan_found'])}/{r['scan_expected']}")
     print(f"   minor reported: {r['reported_minor']}")
 
 
@@ -627,7 +674,7 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         metavar="OUT",
         help="write the unkeyed findings that have no verdict yet, merged over all reports, "
-        "deduplicated, shuffled and without report names, for blind adjudication",
+        "deduplicated, shuffled, without report names, severity or confident wording, for blind adjudication",
     )
     args = parser.parse_args(argv)
 
@@ -675,7 +722,7 @@ def main(argv: list[str] | None = None) -> int:
                     continue
                 fp = rf.fingerprint()
                 ident = (fp["file"], fp["line"], norm_title(fp["title"]))
-                pending.setdefault(ident, {**fp, "severity": rf.severity, "text": rf.text.strip()})
+                pending.setdefault(ident, {**fp, "text": neutral(rf.text)})
 
     if args.export_pending:
         items = list(pending.values())

@@ -12,7 +12,9 @@ prompt.md or case.yaml):
 - a scaffold script named in case.yaml exists;
 - case names are unique across skills;
 - `answer-keys/<case>.json` exists and is a valid key (see grade.py) whose
-  `case` equals the case name.
+  `case` equals the case name;
+- every finding category and trap kind in the keys has a check in
+  `coverage/checks.json` (see coverage.py).
 
 Every answer key must also belong to a case. `results/` folders are skipped.
 
@@ -31,6 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import grade  # noqa: E402
+import coverage  # noqa: E402
 
 GRADER_TYPES = {"llm", "regex", "tool_used", "tool_order", "file_exists", "baseline"}
 FRONTMATTER_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*(?:\n|\Z)(.*)\Z", re.S)
@@ -129,6 +132,10 @@ def main(argv: list[str]) -> int:
             errors.append(str(exc))
         if adj_path.stem not in names:
             errors.append(f"{adj_path}: no case folder named {adj_path.stem!r}")
+
+    if (root / "coverage" / "checks.json").exists():
+        checks, key_data, _, exports = coverage.load(root)
+        errors.extend(coverage.problems(checks, key_data, exports))
 
     for e in errors:
         print(e)

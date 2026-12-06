@@ -15,6 +15,30 @@
       "title": "The count and the total each work out \"today\" separately",
       "verdict": "false",
       "reason": "A midnight-crossing race between two adjacent calls is speculative and negligible, not a requirement violation."
+    },
+    {
+      "file": "program.cs",
+      "line": 9,
+      "title": "Overdue count and outstanding total computed from two separate \"now\" readings",
+      "verdict": "real",
+      "reason": "opus: TotalOutstanding recomputes Overdue with its own DateTime.Now instead of summing the list already computed; narrow window, but the inconsistency is in the new code. | sonnet: Code shows two independent clock reads; impact tiny but concrete.",
+      "votes": {
+        "opus": "real",
+        "sonnet": "real"
+      },
+      "failure": "Program.cs:9-10 + OverdueReport.cs:9,19: run just before local midnight with an invoice whose DueUtc.Date equals today's local date; Overdue() at line 9 excludes it (D < D is false), midnight passes, TotalOutstanding() at line 10 re-runs Overdue with today = D+1 and includes it, so the output prints '0 overdue' with a non-zero outstanding total."
+    },
+    {
+      "file": "import/invoicecsvparser.cs",
+      "line": 31,
+      "title": "An empty tax field aborts the whole import",
+      "verdict": "real",
+      "reason": "opus: The new code treats a missing tax column as 0 but an empty one as fatal; a regression for files with a trailing separator or blank tax. | sonnet: Line is added by the commit; throw is evident from code.",
+      "votes": {
+        "opus": "real",
+        "sonnet": "real"
+      },
+      "failure": "InvoiceCsvParser.cs:31: row 'A3;x;10,00;01.01.2020;' splits into 5 columns with cols[4] == \"\"; decimal.Parse(\"\") throws FormatException, nothing in Parse catches it, so Parse (and Program) fails and no invoices are imported; at Base the same row imported fine because column 4 was ignored."
     }
   ]
 }

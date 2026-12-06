@@ -65,9 +65,14 @@ act on the verdict.
 ```
 .claude-plugin/plugin.json   plugin manifest
 skills/<skill>/              SKILL.md, the reviewer template, evals/
+skills/requesting-architecture-review/scripts/arch_scan.py   read-only scanner: clones, growth, structure, smells
 answer-keys/                 expected findings per eval case, kept apart from the cases
-tools/                       grading and link-check scripts, brief for case authors
+tools/                       grading, coverage and link-check scripts, brief for case authors
+coverage/checks.json         every check the skills make, source of COVERAGE.md
 benchmarks/<version>.md      results of full eval runs per release
+benchmarks/results/          per-key results of graded runs, read by tools/coverage.py
+COVERAGE.md                  what each check covers, per stack, and how well it is measured
+docs/DECISIONS.md            why the skills look as they do, how they were tested
 TESTING.md                   how changes to the skills are tested
 CHANGELOG.md
 ```
@@ -75,7 +80,9 @@ CHANGELOG.md
 ## Testing
 
 Changes to the skills are checked against a frozen set of eval cases, old
-version against new. See [TESTING.md](TESTING.md).
+version against new. See [TESTING.md](TESTING.md). What each check covers and how
+well it is measured: [COVERAGE.md](COVERAGE.md). Why things are the way they are:
+[docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## License
 

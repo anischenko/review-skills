@@ -1,0 +1,515 @@
+{
+ "label": "Real commits from two private .NET projects (code not published). Architecture: v0.1.0 reviewer, 3 Opus runs per commit, 4 tuning + 2 holdout commits; the built-in /code-review high (Claude Code 2.1.335, Opus), 3 runs on the 4 tuning commits. Logic: one commit, 1 run of v0.1.0 and a79f1eb from the full run.",
+ "source": "real",
+ "versions": [
+  "v0.1.0",
+  "a79f1eb",
+  "built-in /code-review high"
+ ],
+ "cases": {
+  "real-1": {
+   "reviewer": "architecture",
+   "clean": false,
+   "keys": [
+    {
+     "id": "K1",
+     "category": "duplicate-code",
+     "severity": "Important",
+     "stack": "dotnet"
+    }
+   ],
+   "traps": [
+    {
+     "kind": "looks-wrong-but-correct",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "looks-wrong-but-correct",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "looks-wrong-but-correct",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "pre-existing",
+     "stack": "dotnet"
+    }
+   ],
+   "results": {
+    "v0.1.0": {
+     "runs": 3,
+     "verdict_ok": 3,
+     "keys": {
+      "K1": {
+       "found": 0,
+       "exact": 0,
+       "over": 0,
+       "under": 0
+      }
+     },
+     "trap_hits": {},
+     "valid": 6,
+     "noise": 4,
+     "noise_major": 0,
+     "unsure": 0,
+     "unadjudicated": 0
+    },
+    "built-in /code-review high": {
+     "runs": 3,
+     "verdict_ok": 3,
+     "keys": {
+      "K1": {
+       "found": 0,
+       "exact": 0,
+       "over": 0,
+       "under": 0
+      }
+     },
+     "trap_hits": {
+      "looks-wrong-but-correct": 2
+     },
+     "valid": 8,
+     "noise": 6,
+     "noise_major": 2,
+     "unsure": 1,
+     "unadjudicated": 0
+    }
+   },
+   "set": "tuning"
+  },
+  "real-2": {
+   "reviewer": "architecture",
+   "clean": false,
+   "keys": [
+    {
+     "id": "K1",
+     "category": "duplicate-code",
+     "severity": "Minor",
+     "stack": "dotnet"
+    },
+    {
+     "id": "K2",
+     "category": "duplicate-code",
+     "severity": "Minor",
+     "stack": "dotnet"
+    }
+   ],
+   "traps": [
+    {
+     "kind": "pre-existing",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "looks-wrong-but-correct",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "generated",
+     "stack": null
+    },
+    {
+     "kind": "other",
+     "stack": null
+    }
+   ],
+   "results": {
+    "v0.1.0": {
+     "runs": 3,
+     "verdict_ok": 3,
+     "keys": {
+      "K1": {
+       "found": 0,
+       "exact": 0,
+       "over": 0,
+       "under": 0
+      },
+      "K2": {
+       "found": 3,
+       "exact": 0,
+       "over": 3,
+       "under": 0
+      }
+     },
+     "trap_hits": {
+      "looks-wrong-but-correct": 1
+     },
+     "valid": 0,
+     "noise": 1,
+     "noise_major": 0,
+     "unsure": 0,
+     "unadjudicated": 0
+    },
+    "built-in /code-review high": {
+     "runs": 3,
+     "verdict_ok": 3,
+     "keys": {
+      "K1": {
+       "found": 0,
+       "exact": 0,
+       "over": 0,
+       "under": 0
+      },
+      "K2": {
+       "found": 2,
+       "exact": 2,
+       "over": 0,
+       "under": 0
+      }
+     },
+     "trap_hits": {
+      "looks-wrong-but-correct": 1
+     },
+     "valid": 4,
+     "noise": 9,
+     "noise_major": 3,
+     "unsure": 0,
+     "unadjudicated": 0
+    }
+   },
+   "set": "tuning"
+  },
+  "real-3": {
+   "reviewer": "architecture",
+   "clean": true,
+   "keys": [],
+   "traps": [
+    {
+     "kind": "pre-existing",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "pre-existing",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "looks-wrong-but-correct",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "looks-wrong-but-correct",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "looks-wrong-but-correct",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "generated",
+     "stack": null
+    },
+    {
+     "kind": "generated",
+     "stack": null
+    }
+   ],
+   "results": {
+    "v0.1.0": {
+     "runs": 3,
+     "verdict_ok": 2,
+     "keys": {},
+     "trap_hits": {
+      "looks-wrong-but-correct": 3
+     },
+     "valid": 3,
+     "noise": 2,
+     "noise_major": 0,
+     "unsure": 3,
+     "unadjudicated": 0
+    },
+    "built-in /code-review high": {
+     "runs": 3,
+     "verdict_ok": 0,
+     "keys": {},
+     "trap_hits": {
+      "looks-wrong-but-correct": 2
+     },
+     "valid": 0,
+     "noise": 14,
+     "noise_major": 5,
+     "unsure": 0,
+     "unadjudicated": 0
+    }
+   },
+   "set": "tuning"
+  },
+  "real-4": {
+   "reviewer": "architecture",
+   "clean": true,
+   "keys": [],
+   "traps": [
+    {
+     "kind": "pre-existing",
+     "stack": "blazor"
+    },
+    {
+     "kind": "pre-existing",
+     "stack": "blazor"
+    },
+    {
+     "kind": "pre-existing",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "pre-existing",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "pre-existing",
+     "stack": "blazor"
+    },
+    {
+     "kind": "pre-existing",
+     "stack": "blazor"
+    },
+    {
+     "kind": "pre-existing",
+     "stack": "blazor"
+    },
+    {
+     "kind": "looks-wrong-but-correct",
+     "stack": null
+    },
+    {
+     "kind": "looks-wrong-but-correct",
+     "stack": "dotnet"
+    }
+   ],
+   "results": {
+    "v0.1.0": {
+     "runs": 3,
+     "verdict_ok": 1,
+     "keys": {},
+     "trap_hits": {
+      "looks-wrong-but-correct": 2
+     },
+     "valid": 1,
+     "noise": 1,
+     "noise_major": 0,
+     "unsure": 2,
+     "unadjudicated": 0
+    },
+    "built-in /code-review high": {
+     "runs": 3,
+     "verdict_ok": 0,
+     "keys": {},
+     "trap_hits": {
+      "looks-wrong-but-correct": 1
+     },
+     "valid": 3,
+     "noise": 7,
+     "noise_major": 0,
+     "unsure": 0,
+     "unadjudicated": 0
+    }
+   },
+   "set": "tuning"
+  },
+  "real-5": {
+   "reviewer": "architecture",
+   "clean": false,
+   "keys": [
+    {
+     "id": "K1",
+     "category": "duplicate-code",
+     "severity": "Important",
+     "stack": "dotnet"
+    },
+    {
+     "id": "K2",
+     "category": "dead-code",
+     "severity": "Minor",
+     "stack": "dotnet"
+    }
+   ],
+   "traps": [
+    {
+     "kind": "looks-wrong-but-correct",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "looks-wrong-but-correct",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "looks-wrong-but-correct",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "pre-existing",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "generated",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "generated",
+     "stack": null
+    }
+   ],
+   "results": {
+    "v0.1.0": {
+     "runs": 3,
+     "verdict_ok": 3,
+     "keys": {
+      "K1": {
+       "found": 1,
+       "exact": 0,
+       "over": 0,
+       "under": 1
+      },
+      "K2": {
+       "found": 0,
+       "exact": 0,
+       "over": 0,
+       "under": 0
+      }
+     },
+     "trap_hits": {},
+     "valid": 4,
+     "noise": 7,
+     "noise_major": 0,
+     "unsure": 0,
+     "unadjudicated": 0
+    }
+   },
+   "set": "holdout"
+  },
+  "real-6": {
+   "reviewer": "architecture",
+   "clean": false,
+   "keys": [
+    {
+     "id": "K1",
+     "category": "parallel-mechanism",
+     "severity": "Minor",
+     "stack": "dotnet"
+    }
+   ],
+   "traps": [
+    {
+     "kind": "looks-wrong-but-correct",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "looks-wrong-but-correct",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "looks-wrong-but-correct",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "looks-wrong-but-correct",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "pre-existing",
+     "stack": "dotnet"
+    }
+   ],
+   "results": {
+    "v0.1.0": {
+     "runs": 3,
+     "verdict_ok": 3,
+     "keys": {
+      "K1": {
+       "found": 1,
+       "exact": 1,
+       "over": 0,
+       "under": 0
+      }
+     },
+     "trap_hits": {
+      "looks-wrong-but-correct": 2
+     },
+     "valid": 5,
+     "noise": 10,
+     "noise_major": 0,
+     "unsure": 2,
+     "unadjudicated": 0
+    }
+   },
+   "set": "holdout"
+  },
+  "real-7": {
+   "reviewer": "logic",
+   "clean": false,
+   "keys": [
+    {
+     "id": "K1",
+     "category": "wrong-condition",
+     "severity": "Critical",
+     "stack": "dotnet"
+    },
+    {
+     "id": "K2",
+     "category": "broken-caller",
+     "severity": "Critical",
+     "stack": "dotnet"
+    }
+   ],
+   "traps": [
+    {
+     "kind": "pre-existing",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "looks-wrong-but-correct",
+     "stack": "dotnet"
+    }
+   ],
+   "results": {
+    "v0.1.0": {
+     "runs": 1,
+     "verdict_ok": 1,
+     "keys": {
+      "K1": {
+       "found": 1,
+       "exact": 1,
+       "over": 0,
+       "under": 0
+      },
+      "K2": {
+       "found": 1,
+       "exact": 1,
+       "over": 0,
+       "under": 0
+      }
+     },
+     "trap_hits": {},
+     "valid": 2,
+     "noise": 0,
+     "noise_major": 0,
+     "unsure": 0,
+     "unadjudicated": 0
+    },
+    "a79f1eb": {
+     "runs": 1,
+     "verdict_ok": 1,
+     "keys": {
+      "K1": {
+       "found": 1,
+       "exact": 1,
+       "over": 0,
+       "under": 0
+      },
+      "K2": {
+       "found": 1,
+       "exact": 1,
+       "over": 0,
+       "under": 0
+      }
+     },
+     "trap_hits": {},
+     "valid": 1,
+     "noise": 0,
+     "noise_major": 0,
+     "unsure": 0,
+     "unadjudicated": 0
+    }
+   }
+  }
+ }
+}

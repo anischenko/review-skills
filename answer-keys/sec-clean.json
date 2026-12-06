@@ -29,8 +29,8 @@
     {
       "kind": "looks-wrong-but-correct",
       "file": "Components/Pages/NoteEdit.razor",
-      "line": 29,
-      "line_end": 29,
+      "line": 30,
+      "line_end": 30,
       "note": "MarkupString of NoteFormatter.ToHtml, which HTML-encodes the body with HtmlEncoder before adding line-break tags."
     },
     {

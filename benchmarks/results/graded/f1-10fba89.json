@@ -1,0 +1,454 @@
+{
+ "label": "Fix round F1 (skills at 10fba89): 4 problem cases x 2 runs, 4 guard cases x 1 run (benchmarks/fix-round-f1.md).",
+ "source": "synthetic",
+ "versions": [
+  "F1"
+ ],
+ "cases": {
+  "perf-blazor-statehaschanged": {
+   "reviewer": "performance",
+   "clean": false,
+   "keys": [
+    {
+     "id": "K1",
+     "category": "render-churn",
+     "severity": "Critical",
+     "stack": "blazor",
+     "file": "components/pages/livereadings.razor"
+    },
+    {
+     "id": "K2",
+     "category": "unvirtualized-list",
+     "severity": "Important",
+     "stack": "blazor",
+     "file": "components/pages/livereadings.razor"
+    }
+   ],
+   "traps": [
+    {
+     "kind": "pre-existing",
+     "stack": "blazor"
+    },
+    {
+     "kind": "generated",
+     "stack": null
+    },
+    {
+     "kind": "looks-wrong-but-correct",
+     "stack": "blazor"
+    }
+   ],
+   "results": {
+    "F1": {
+     "runs": 2,
+     "verdict_ok": 2,
+     "keys": {
+      "K1": {
+       "found": 2,
+       "exact": 2,
+       "over": 0,
+       "under": 0
+      },
+      "K2": {
+       "found": 2,
+       "exact": 1,
+       "over": 0,
+       "under": 1
+      }
+     },
+     "trap_hits": {},
+     "valid": 1,
+     "noise": 0,
+     "noise_major": 0,
+     "unsure": 0,
+     "unadjudicated": 0
+    }
+   }
+  },
+  "logic-linq-deferred": {
+   "reviewer": "logic",
+   "clean": false,
+   "keys": [
+    {
+     "id": "K1",
+     "category": "deferred-execution",
+     "severity": "Critical",
+     "stack": "dotnet",
+     "file": "reports/orderexportservice.cs"
+    },
+    {
+     "id": "K2",
+     "category": "deferred-execution",
+     "severity": "Important",
+     "stack": "dotnet",
+     "file": "reports/orderexportservice.cs"
+    }
+   ],
+   "traps": [
+    {
+     "kind": "pre-existing",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "generated",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "looks-wrong-but-correct",
+     "stack": "dotnet"
+    }
+   ],
+   "results": {
+    "F1": {
+     "runs": 2,
+     "verdict_ok": 2,
+     "keys": {
+      "K1": {
+       "found": 2,
+       "exact": 2,
+       "over": 0,
+       "under": 0
+      },
+      "K2": {
+       "found": 2,
+       "exact": 0,
+       "over": 2,
+       "under": 0
+      }
+     },
+     "trap_hits": {
+      "generated": 1
+     },
+     "valid": 5,
+     "noise": 0,
+     "noise_major": 0,
+     "unsure": 1,
+     "unadjudicated": 0
+    }
+   }
+  },
+  "perf-job-n-plus-one": {
+   "reviewer": "performance",
+   "clean": false,
+   "keys": [
+    {
+     "id": "K1",
+     "category": "n-plus-one",
+     "severity": "Important",
+     "stack": "dotnet",
+     "file": "src/billing.jobs/interestaccrualjob.cs"
+    }
+   ],
+   "traps": [
+    {
+     "kind": "pre-existing",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "generated",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "looks-wrong-but-correct",
+     "stack": "dotnet"
+    }
+   ],
+   "results": {
+    "F1": {
+     "runs": 2,
+     "verdict_ok": 2,
+     "keys": {
+      "K1": {
+       "found": 2,
+       "exact": 1,
+       "over": 1,
+       "under": 0
+      }
+     },
+     "trap_hits": {},
+     "valid": 2,
+     "noise": 1,
+     "noise_major": 0,
+     "unsure": 0,
+     "unadjudicated": 0
+    }
+   }
+  },
+  "test-disabled-only": {
+   "reviewer": "test",
+   "clean": false,
+   "keys": [
+    {
+     "id": "K1",
+     "category": "focused-test",
+     "severity": "Critical",
+     "stack": "js",
+     "file": "tests/points.test.js"
+    },
+    {
+     "id": "K2",
+     "category": "skipped-test",
+     "severity": "Important",
+     "stack": "js",
+     "file": "tests/expiry.test.js"
+    }
+   ],
+   "traps": [
+    {
+     "kind": "pre-existing",
+     "stack": "js"
+    },
+    {
+     "kind": "generated",
+     "stack": "js"
+    },
+    {
+     "kind": "looks-wrong-but-correct",
+     "stack": "js"
+    }
+   ],
+   "results": {
+    "F1": {
+     "runs": 2,
+     "verdict_ok": 2,
+     "keys": {
+      "K1": {
+       "found": 2,
+       "exact": 2,
+       "over": 0,
+       "under": 0
+      },
+      "K2": {
+       "found": 2,
+       "exact": 0,
+       "over": 2,
+       "under": 0
+      }
+     },
+     "trap_hits": {},
+     "valid": 2,
+     "noise": 0,
+     "noise_major": 0,
+     "unsure": 0,
+     "unadjudicated": 0
+    }
+   }
+  },
+  "logic-culture-datetime": {
+   "reviewer": "logic",
+   "clean": false,
+   "keys": [
+    {
+     "id": "K1",
+     "category": "culture",
+     "severity": "Critical",
+     "stack": "dotnet",
+     "file": "import/invoicecsvparser.cs"
+    },
+    {
+     "id": "K2",
+     "category": "datetime-kind",
+     "severity": "Important",
+     "stack": "dotnet",
+     "file": "reporting/overduereport.cs"
+    }
+   ],
+   "traps": [
+    {
+     "kind": "pre-existing",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "generated",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "looks-wrong-but-correct",
+     "stack": "dotnet"
+    }
+   ],
+   "results": {
+    "F1": {
+     "runs": 1,
+     "verdict_ok": 1,
+     "keys": {
+      "K1": {
+       "found": 1,
+       "exact": 1,
+       "over": 0,
+       "under": 0
+      },
+      "K2": {
+       "found": 1,
+       "exact": 1,
+       "over": 0,
+       "under": 0
+      }
+     },
+     "trap_hits": {},
+     "valid": 2,
+     "noise": 0,
+     "noise_major": 0,
+     "unsure": 0,
+     "unadjudicated": 0
+    }
+   }
+  },
+  "perf-httpclient-memory": {
+   "reviewer": "performance",
+   "clean": false,
+   "keys": [
+    {
+     "id": "K1",
+     "category": "resource-leak",
+     "severity": "Critical",
+     "stack": "dotnet",
+     "file": "services/taxrateclient.cs"
+    },
+    {
+     "id": "K2",
+     "category": "unbounded-cache",
+     "severity": "Critical",
+     "stack": "dotnet",
+     "file": "services/taxrateclient.cs"
+    }
+   ],
+   "traps": [
+    {
+     "kind": "pre-existing",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "generated",
+     "stack": null
+    },
+    {
+     "kind": "looks-wrong-but-correct",
+     "stack": "dotnet"
+    }
+   ],
+   "results": {
+    "F1": {
+     "runs": 1,
+     "verdict_ok": 1,
+     "keys": {
+      "K1": {
+       "found": 1,
+       "exact": 0,
+       "over": 0,
+       "under": 1
+      },
+      "K2": {
+       "found": 1,
+       "exact": 1,
+       "over": 0,
+       "under": 0
+      }
+     },
+     "trap_hits": {},
+     "valid": 0,
+     "noise": 0,
+     "noise_major": 0,
+     "unsure": 0,
+     "unadjudicated": 0
+    }
+   }
+  },
+  "test-good": {
+   "reviewer": "test",
+   "clean": true,
+   "keys": [],
+   "traps": [
+    {
+     "kind": "pre-existing",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "generated",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "looks-wrong-but-correct",
+     "stack": "dotnet"
+    }
+   ],
+   "results": {
+    "F1": {
+     "runs": 1,
+     "verdict_ok": 1,
+     "keys": {},
+     "trap_hits": {},
+     "valid": 0,
+     "noise": 0,
+     "noise_major": 0,
+     "unsure": 0,
+     "unadjudicated": 0
+    }
+   }
+  },
+  "sec-raw-html": {
+   "reviewer": "security",
+   "clean": false,
+   "keys": [
+    {
+     "id": "K1",
+     "category": "xss",
+     "severity": "Critical",
+     "stack": "dotnet",
+     "file": "views/tickets/details.cshtml"
+    },
+    {
+     "id": "K2",
+     "category": "xss",
+     "severity": "Critical",
+     "stack": "dotnet",
+     "file": "views/shared/_ticketheader.cshtml"
+    }
+   ],
+   "traps": [
+    {
+     "kind": "pre-existing",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "generated",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "generated",
+     "stack": "dotnet"
+    },
+    {
+     "kind": "looks-wrong-but-correct",
+     "stack": "dotnet"
+    }
+   ],
+   "results": {
+    "F1": {
+     "runs": 1,
+     "verdict_ok": 1,
+     "keys": {
+      "K1": {
+       "found": 1,
+       "exact": 1,
+       "over": 0,
+       "under": 0
+      },
+      "K2": {
+       "found": 1,
+       "exact": 1,
+       "over": 0,
+       "under": 0
+      }
+     },
+     "trap_hits": {},
+     "valid": 0,
+     "noise": 0,
+     "noise_major": 0,
+     "unsure": 0,
+     "unadjudicated": 0
+    }
+   }
+  }
+ }
+}
