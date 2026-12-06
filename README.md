@@ -73,6 +73,7 @@ benchmarks/<version>.md      results of full eval runs per release
 benchmarks/results/          per-key results of graded runs, read by tools/coverage.py
 COVERAGE.md                  what each check covers, per stack, and how well it is measured
 docs/DECISIONS.md            why the skills look as they do, how they were tested
+docs/ADDING-A-STACK.md       how to add a language or framework, and how to measure it
 TESTING.md                   how changes to the skills are tested
 CHANGELOG.md
 ```
@@ -82,7 +83,8 @@ CHANGELOG.md
 Changes to the skills are checked against a frozen set of eval cases, old
 version against new. See [TESTING.md](TESTING.md). What each check covers and how
 well it is measured: [COVERAGE.md](COVERAGE.md). Why things are the way they are:
-[docs/DECISIONS.md](docs/DECISIONS.md).
+[docs/DECISIONS.md](docs/DECISIONS.md). Adding a language or framework:
+[docs/ADDING-A-STACK.md](docs/ADDING-A-STACK.md).
 
 ## License
 

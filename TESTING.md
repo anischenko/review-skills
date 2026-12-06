@@ -262,6 +262,8 @@ Rules:
 3. Have the case author write cases for it under the rule in section 5.
 4. Run the new cases, and the canary on the existing stacks.
 
+Step by step, with every file to change: [docs/ADDING-A-STACK.md](docs/ADDING-A-STACK.md).
+
 ## 9. Checklist: a new subject area
 
 Examples: infrastructure as code, SQL migrations, mobile apps, data and ML
